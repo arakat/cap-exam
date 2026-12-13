@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>國中會考全範圍重點筆記｜數學科（20 單元）</title>
+<style>
+@page { size: A4; margin: 13mm 11mm; }
+body {
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  color: #1e293b; font-size: 11px; line-height: 1.5; margin: 0;
+}
+.cover {
+  background: #5b21b6; color: #fff;
+  padding: 20px 22px; border-radius: 14px; border: 2.5px solid #1e293b; margin-bottom: 12px;
+}
+.cover h1 { margin: 0 0 6px; font-size: 22px; }
+.cover p { margin: 0; font-size: 11.8px; opacity: 0.96; }
+.toc-box {
+  border: 2px solid #1e293b; border-radius: 12px; padding: 12px 14px;
+  background: #fffdf6; margin-bottom: 14px; break-inside: avoid;
+}
+.toc-box h2 { margin: 0 0 8px; font-size: 14px; color: #6d28d9; }
+.toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; }
+.toc-item { display: flex; align-items: center; gap: 6px; font-size: 10.2px; padding: 2px 0; border-bottom: 1px dashed #e2e8f0; }
+.toc-num {
+  background: #f3e8ff; color: #6d28d9; font-weight: 900; padding: 1px 5px;
+  border-radius: 5px; border: 1px solid #6d28d9; flex-shrink: 0; font-size: 9.5px;
+}
+.toc-title { font-weight: 800; color: #0f172a; }
+.toc-grp { margin-left: auto; font-size: 9px; color: #64748b; flex-shrink: 0; }
+.group-banner {
+  font-size: 15.5px; font-weight: 900; padding: 7px 13px;
+  border: 2px solid #1e293b; border-radius: 10px; margin: 12px 0 9px; page-break-after: avoid;
+}
+.unit-block {
+  border: 1.8px solid #1e293b; border-radius: 12px; padding: 10px 12px;
+  margin-bottom: 10px; background: #fffef9; break-inside: avoid;
+}
+.u-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.u-num {
+  width: 27px; height: 27px; border-radius: 8px; border: 1.8px solid #1e293b; background: #fde68a;
+  display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; flex-shrink: 0;
+}
+.u-head h3 { margin: 0; font-size: 14px; font-weight: 900; }
+.u-meta { font-size: 10px; color: #475569; }
+.badge { padding: 1px 6px; border-radius: 99px; border: 1px solid #1e293b; font-weight: 800; }
+.badge.hot { background: #fde68a; }
+.u-focus { font-size: 10.8px; margin-bottom: 6px; background: #eff6ff; padding: 5px 8px; border-radius: 6px; }
+.two-col { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; margin-bottom: 6px; }
+.col-box { border-radius: 8px; padding: 6px 8px; border: 1.2px solid #cbd5e1; }
+.col-box.ok { background: #f0fdf4; border-color: #86efac; }
+.col-box.trap { background: #fff1f2; border-color: #fda4af; color: #881337; }
+.col-box ul { margin: 3px 0 0; padding-left: 14px; }
+.col-box li { margin-bottom: 2px; }
+.notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mini-note {
+  background-color: #fffdf4;
+  border: 1.3px solid #94a3b8; border-left: 3.5px solid #6d28d9; border-radius: 8px; padding: 6px 8px;
+}
+.mn-title { font-weight: 900; font-size: 10.8px; margin-bottom: 3px; color: #6d28d9; }
+.mn-body { font-size: 9.8px; color: #334155; }
+.mn-sticky { margin-top: 4px; font-size: 9.5px; font-weight: 800; background: #fef08a; padding: 2px 6px; border-radius: 4px; display: inline-block; }
+
+/* === 極速手機／iPad 閱讀最佳化 === */
+html { scroll-behavior: smooth; }
+body {
+  max-width: 960px;
+  margin: 0 auto !important;
+  padding: 66px 14px 48px !important;
+  background: #edf4fb;
+  font-size: 14.5px !important;
+  line-height: 1.68 !important;
+  -webkit-text-size-adjust: 100%;
+}
+.reader-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 999;
+  background: rgba(15, 23, 42, 0.96);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  padding: max(8px, env(safe-area-inset-top)) 12px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-bottom: 2px solid #0284c7;
+}
+.reader-bar a, .reader-bar button {
+  flex-shrink: 0;
+  white-space: nowrap;
+  border: 1.5px solid #334155;
+  background: #1e293b;
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.reader-bar .r-home { background: #fde68a; color: #0f172a; border-color: #0f172a; }
+.reader-bar .r-pdf { background: #0284c7; color: #fff; border-color: #38bdf8; }
+.reader-search {
+  flex: 1 1 130px;
+  min-width: 110px;
+  max-width: 240px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #64748b;
+  background: #fff;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 700;
+  outline: none;
+}
+.toc-item-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 4px;
+  border-bottom: 1px dashed #cbd5e1;
+  border-radius: 6px;
+}
+.toc-item-link:active, .toc-item-link:hover { background: #fef9c3; }
+.u-head h3 { font-size: 17px !important; }
+.u-meta, .u-kicker { font-size: 12.5px !important; }
+.u-focus, .col-box, .mn-title, .mn-body, .a2-q, .f-title, .f-note, table.ref-tbl { font-size: 13.5px !important; }
+.f-eq { font-size: 13.5px !important; padding: 5px 9px !important; word-break: break-word; }
+.mn-sticky, .badge, .sec-tag { font-size: 12px !important; }
+.sec-head { font-size: 15.5px !important; }
+.toc-item, .toc-item-link { font-size: 13px !important; }
+.verb-grid { font-size: 12.5px !important; }
+.unit-block, .sec-card { scroll-margin-top: 72px; }
+.hidden-by-filter { display: none !important; }
+
+@media (max-width: 720px) {
+  .toc-grid, .two-col, .notes-grid, .f-grid { grid-template-columns: 1fr !important; }
+  .verb-grid { grid-template-columns: 1fr 1fr !important; }
+  .cover h1 { font-size: 19px !important; }
+  .cover p { font-size: 13px !important; }
+}
+@media (max-width: 440px) {
+  .verb-grid { grid-template-columns: 1fr !important; }
+}
+@media print {
+  .reader-bar { display: none !important; }
+  body { max-width: none !important; padding: 0 !important; background: #fff !important; font-size: 10.6px !important; line-height: 1.5 !important; }
+  .toc-grid, .two-col, .notes-grid, .f-grid { grid-template-columns: 1fr 1fr !important; }
+}
+
+</style>
+</head>
+<body>
+<div class="reader-bar">
+  <a class="r-home" href="../index.html">⬅️ 雙館首頁</a>
+  <input id="readerSearch" class="reader-search" type="search" placeholder="🔍 頁內快搜公式／單元..." />
+  <span id="readerCount" style="font-size:12px;color:#fde68a;font-weight:800;flex-shrink:0"></span>
+  <button type="button" onclick="window.print()">🖨️ 列印</button>
+  <a class="r-pdf" href="../handbooks/cap_std_math.pdf" target="_blank">📥 下載 PDF</a>
+</div>
+
+  <div class="cover">
+    <h1>[數] 國中教育會考全範圍重點筆記｜數學科（全 20 單元）</h1>
+    <p>108 課綱分科極速輕量 A4 手冊・包含必考核心觀念、最常選錯想法排雷與重點圖解筆記｜互動刷題＆語音請開啟「國中會考總複習互動網」</p>
+  </div>
+  <div class="toc-box">
+    <h2>■ 數學科 20 單元速查總目錄</h2>
+    <div class="toc-grid"><a class="toc-item-link" href="#u1"><span class='toc-num'>01</span><span class='toc-title'>★ 整數運算、科學記號與指數律</span><span class='toc-grp'>數學・國一數與代數</span></a><a class="toc-item-link" href="#u2"><span class='toc-num'>02</span><span class='toc-title'>★ 因數、倍數與分數四則</span><span class='toc-grp'>數學・國一數與代數</span></a><a class="toc-item-link" href="#u3"><span class='toc-num'>03</span><span class='toc-title'>★ 一元一次方程式與應用問題</span><span class='toc-grp'>數學・國一數與代數</span></a><a class="toc-item-link" href="#u4"><span class='toc-num'>04</span><span class='toc-title'>★ 二元一次聯立方程式與直角坐標</span><span class='toc-grp'>數學・國一數與代數</span></a><a class="toc-item-link" href="#u5"><span class='toc-num'>05</span><span class='toc-title'>★ 比例式、連比與正反比</span><span class='toc-grp'>數學・國一數與代數</span></a><a class="toc-item-link" href="#u6"><span class='toc-num'>06</span><span class='toc-title'>★ 一元一次不等式與統計圖表</span><span class='toc-grp'>數學・國一數與代數</span></a><a class="toc-item-link" href="#u7"><span class='toc-num'>07</span><span class='toc-title'>★ 乘法公式與多項式四則</span><span class='toc-grp'>數學・國二代數與幾何</span></a><a class="toc-item-link" href="#u8"><span class='toc-num'>08</span><span class='toc-title'>★ 平方根、畢氏定理與距離公式</span><span class='toc-grp'>數學・國二代數與幾何</span></a><a class="toc-item-link" href="#u9"><span class='toc-num'>09</span><span class='toc-title'>★ 因式分解與一元二次方程式</span><span class='toc-grp'>數學・國二代數與幾何</span></a><a class="toc-item-link" href="#u10"><span class='toc-num'>10</span><span class='toc-title'>★ 等差數列、等差級數與等比數列</span><span class='toc-grp'>數學・國二代數與幾何</span></a><a class="toc-item-link" href="#u11"><span class='toc-num'>11</span><span class='toc-title'>函數圖形與線型函數</span><span class='toc-grp'>數學・國二代數與幾何</span></a><a class="toc-item-link" href="#u12"><span class='toc-num'>12</span><span class='toc-title'>★ 三角形全等、中垂線與角平分線</span><span class='toc-grp'>數學・國二代數與幾何</span></a><a class="toc-item-link" href="#u13"><span class='toc-num'>13</span><span class='toc-title'>★ 平行線、平行四邊形與梯形</span><span class='toc-grp'>數學・國二代數與幾何</span></a><a class="toc-item-link" href="#u14"><span class='toc-num'>14</span><span class='toc-title'>★ 相似形與比例線段</span><span class='toc-grp'>數學・國三核心壓軸</span></a><a class="toc-item-link" href="#u15"><span class='toc-num'>15</span><span class='toc-title'>★ 圓的性質、切線與圓周角</span><span class='toc-grp'>數學・國三核心壓軸</span></a><a class="toc-item-link" href="#u16"><span class='toc-num'>16</span><span class='toc-title'>★ 三角形三心（外心、內心、重心）</span><span class='toc-grp'>數學・國三核心壓軸</span></a><a class="toc-item-link" href="#u17"><span class='toc-num'>17</span><span class='toc-title'>★ 二次函數圖形、頂點與最值</span><span class='toc-grp'>數學・國三核心壓軸</span></a><a class="toc-item-link" href="#u18"><span class='toc-num'>18</span><span class='toc-title'>★ 統計量與盒狀圖（四分位距）</span><span class='toc-grp'>數學・國三核心壓軸</span></a><a class="toc-item-link" href="#u19"><span class='toc-num'>19</span><span class='toc-title'>★ 機率與樹狀圖計算</span><span class='toc-grp'>數學・國三核心壓軸</span></a><a class="toc-item-link" href="#u20"><span class='toc-num'>20</span><span class='toc-title'>★ 立體圖形與會考非選題滿分攻略</span><span class='toc-grp'>數學・國三核心壓軸</span></a></div>
+  </div>
+  <div class="group-banner" style="background:#f3e8ff;border-left:6px solid #6d28d9">[數] 數學・國一數與代數</div>
+            <section class="unit-block" id="u1">
+              <div class="u-head">
+                <span class="u-num">1</span>
+                <div>
+                  <h3>整數運算、科學記號與指數律</h3>
+                  <div class="u-meta">1上 Ch1 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考先乘除後加減與負號括號（(-2)²=4 vs -2²=-4！）、科學記號大小比較與單位換算（微米/奈米/百萬），以及指數運算。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>絕對值 |a| ≥ 0（到原點距離）：數線上兩點距離 ＝ |A − B|；中點 ＝ (A + B) ÷ 2</li><li>次方負號大陷阱：(-2)² ＝ (-2)×(-2) ＝ +4；但 -2² ＝ -(2×2) ＝ -4！（沒括號負號不參與平方！）</li><li>指數律：aᵐ × aⁿ ＝ aᵐ⁺ⁿ；aᵐ ÷ aⁿ ＝ aᵐ⁻ⁿ；(aᵐ)ⁿ ＝ aᵐⁿ；任何非零數的 0 次方 a⁰ ＝ 1；負指數 a⁻ⁿ ＝ 1/aⁿ</li><li>科學記號標準式：a × 10ⁿ，嚴格規定 <b>1 ≤ a ＜ 10</b>！（例：35000 = 3.5 × 10⁴；0.0042 = 4.2 × 10⁻³）</li><li>科學記號比大小：先比「指數 n（越大越大）」；指數相同再比「前面係數 a」！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>把 -3² 算成 +9（錯！沒有括號時次方只管 3，答案是 -9！(-3)² 才是 +9！）</li><li>寫科學記號時把前面數字寫成 0.45×10⁵ 或 12×10³（錯！a 必須介於 1 與 10 之間！）</li><li>把 2³ + 2³ 算成 2⁶（大錯！那是乘法 2³×2³ 才變 2⁶；加法 2³+2³ = 2×2³ = 2⁴！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 指數律＆科學記號公式速查卡</div><div class='mn-body'><b>指數三大律</b>：乘加 aᵐ·aⁿ=aᵐ⁺ⁿ｜除減 aᵐ÷aⁿ=aᵐ⁻ⁿ（次方再次方 (aᵐ)ⁿ=aᵐⁿ；a⁰=1）<br/><b>負號陷阱</b>：(-2)² = +4 ｜ -2² = -4（沒括號先算次方再加負號！）<br/><b>科學記號</b>：a × 10ⁿ（必須 1 ≤ a ＜ 10）（1 萬=10⁴、1 億=10⁸、1 奈米=10⁻⁹m）</div><div class='mn-sticky'>▸ 絕對值 |A - B| ＝ 兩點距離；中點 ＝ (A + B) ÷ 2</div></div><div class='mini-note'><div class='mn-title'>[筆記] 四則運算與單位換算防呆</div><div class='mn-body'><b>運算順序鐵律</b>：①先算括號內 ②次方與絕對值 ③先乘除、後加減；同號相乘除得「正」、異號相乘除得「負」；分配律：a(b + c) = ab + ac（善用拆數好算！）<br/><b>常見科學單位換算</b>：1 公里(km) ＝ 10³ 公尺 ＝ 10⁵ 公分；1 毫米(mm) ＝ 10⁻³ 公尺；1 微米(μm) ＝ 10⁻⁶ 公尺；1 奈米(nm) ＝ 10⁻⁹ 公尺（晶片製程常考！）</div><div class='mn-sticky'>▸ 拆出 2×5 = 10 是速算大乘積的超級小撇步！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u2">
+              <div class="u-head">
+                <span class="u-num">2</span>
+                <div>
+                  <h3>因數、倍數與分數四則</h3>
+                  <div class="u-meta">1上 Ch2 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考質數（1 不是質數！2 是唯一偶質數！）、標準分解式取公因數（共有的取『小次方』）與公倍數（全都要取『大次方』），以及整除判別法。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>質數必記：1「不是」質數也不是合數！2 是最小且唯一的偶數質數（2, 3, 5, 7, 11, 13, 17, 19, 23, 29...）</li><li>倍數快速判別：3 的倍數＝各位數字和為 3 倍數；9 的倍數＝數字和為 9 倍數；4 的倍數＝末兩位為 4 倍數；11 的倍數＝(奇數位和 − 偶數位和)為 0 或 11 倍數！</li><li>標準分解式速求：①「最大公因數 (a, b)」＝只取『共同質因數』的『最小次方』②「最小公倍數 [a, b]」＝取『全部出現質因數』的『最大次方』！</li><li>應用題秒辨：要把東西「切小塊、平分裝盒」→ 找「公因數」；要把磚塊「拼成大正方形、兩人週期何時再相遇」→ 找「公倍數」！</li><li>重要公式：兩正整數乘積 a × b ＝ (a, b) × [a, b]；互質代表最大公因數 (a, b) ＝ 1！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為「1 是質數」（錯！質數定義是『恰有 1 與本身共兩個正因數』，1 只有一個因數，不是質數！）</li><li>以為「互質」的兩個數必須都是質數（錯！例如 8 和 9 都不是質數，但它們最大公因數是 1，所以 8 和 9『互質』！）</li><li>標準分解式求最大公因數時不小心取成『大次方』（口訣：公因數要『變小』→共有取小；公倍數要『變大』→全取大！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 公因數 vs 公倍數實戰分辨</div><div class='mn-body'><b>最大公因數 (a, b)</b>：分解式：找「共有質因數」取「最小次方」；題型：分裝水果禮盒、裁切最大正方塊、等距種樹；特色：答案必定 ≤ 原本較小的數<br/><b>最小公倍數 [a, b]</b>：分解式：「所有出現質因數」取「最大次方」；題型：排班同時休假、公車同時發車、拼大正方形；特色：答案必定 ≥ 原本較大的數</div><div class='mn-sticky'>▸ 1 不是質數！2 是唯一偶數質數！互質＝(a,b)=1</div></div><div class='mini-note'><div class='mn-title'>[筆記] 2・3・4・5・9・11 倍數快篩表</div><div class='mn-body'><b>2 與 5 的倍數</b>：2：個位偶數｜5：個位 0 或 5（同時為 10 倍數→個位必 0）<br/><b>3 與 9 的倍數</b>：各位數字總和為 3 或 9 倍數（例：738 → 7+3+8=18（9的倍數！））<br/><b>4 的倍數</b>：只要看「末兩位數」能被 4 整除（例：98716 → 16 可被 4 整除！）<br/><b>11 的倍數</b>：(奇數位和 − 偶數位和) = 0 或 11 倍數（例：1364 → (1+6)-(3+4)=0 ✔）</div><div class='mn-sticky'>▸ 公式：a × b ＝ 最大公因數 × 最小公倍數</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u3">
+              <div class="u-head">
+                <span class="u-num">3</span>
+                <div>
+                  <h3>一元一次方程式與應用問題</h3>
+                  <div class="u-meta">1上 Ch3 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考去分母同乘最小公倍數（每一項都要乘！）、移項變號，以及從題目抓出『不變的等量關係』列式。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>解方程式鐵律：去括號（注意前面有負號全部變號！）→ 去分母（等號左右『每一項』同乘最小公倍數，包括沒分母的常數項！）→ 移項合併 → 除以係數</li><li>四大經典等量關係：①「定價與折扣」：售價 ＝ 定價 × 折數；利潤 ＝ 售價 − 成本 ②「年齡問題」：兩人年齡差永遠不變！③「行程速率」：距離 ＝ 速率 × 時間 ④「分配盈虧」：總人數或總物品數相等！</li><li>設未知數技巧：題目問什麼就優先設它為 x，或設「較小／基準量」為 x（例：甲比乙多 3 倍 → 設乙為 x、甲為 4x）</li><li>解完務必「檢驗合理性」（人數與物品數必為正整數！）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>去分母時忘記幫「整數常數項」一起乘最小公倍數（例：(x/2) + 1 = x/3 同乘 6 變成 3x + 6 = 2x，千萬別漏乘把 1 留在那裡！）</li><li>把「打 8 折（×0.8）」跟「省下 8 折」搞混，或把「加三成（×1.3）」算錯！</li><li>把「(x-1)/2 - (x-3)/3」去括號時忘了第二個分子裡 `-(-3)` 要變 `+3`！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 應用題「文字翻譯成代數式」速對表</div><div class='mn-body'><b>倍數與加減</b>：「甲是乙的 3 倍多 5」（甲 ＝ 3乙 ＋ 5）<br/><b>定價與折扣</b>：成本 x 加三成再打九折（售價 ＝ x × 1.3 × 0.9）<br/><b>行程問題</b>：距離 ＝ 速率 × 時間（注意單位統一（分鐘換小時÷60））<br/><b>分配盈虧</b>：每人分 4 顆剩 5 顆＝每人 5 顆少 2 顆（4x + 5 ＝ 5x − 2（x＝人數））</div><div class='mn-sticky'>▸ 解出 x 後代回原題驗算只需 5 秒，零粗心神技！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 解一元一次方程式四大防錯步驟</div><div class='mn-body'><b>去分母（同乘最小公倍數）</b>：等號兩邊「每一項（含整數）」都要乘，分子加括號！<br/><b>去括號（小心負號！）</b>：括號前是負號，括號內每一項正負全反轉<br/><b>移項合併同類項</b>：未知數集中一邊、常數移另一邊（過等號必變號）<br/><b>同除係數並代回驗算</b>：確認解符合題目情境（正整數、非負數）</div><div class='mn-sticky'>▸ 「化簡要通分，解方程才去分母」——超愛考的經典差別！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u4">
+              <div class="u-head">
+                <span class="u-num">4</span>
+                <div>
+                  <h3>二元一次聯立方程式與直角坐標</h3>
+                  <div class="u-meta">1下 Ch1～Ch2 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考二元一次聯立方程式列式、坐標平面四象限正負號、點到 X 軸／Y 軸距離（別搞反！），以及求直線方程式 y = ax + b 與兩線交點。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>解聯立兩招：「代入消去法」（已有 y = ... 時最方便）與「加減消去法」（將 x 或 y 係數湊相等後相加減消去）</li><li>四象限正負：第一 (+,+)、第二 (−,+)、第三 (−,−)、第四 (+,−)；在「X 軸上」→ y = 0；在「Y 軸上」→ x = 0！（座標軸上的點『不屬於』任何象限！）</li><li>點到兩軸距離（大陷阱！）：點 P(a, b) 到「X 軸」距離 ＝ <b>|b|</b>（看 y 座標！）；到「Y 軸」距離 ＝ <b>|a|</b>（看 x 座標！）</li><li>點平移口訣：「右加左減改 x，上加下減改 y」</li><li>幾何意義核心：「兩條直線 L₁ 與 L₂ 的交點坐標」，就是「兩直線聯立方程式的唯一解 (x, y)」！（平行無交點＝無解；重合＝無限多組解！）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>問點 (-3, 5) 到「X 軸」的距離，誤答 3（錯！到 X 軸是看上下高度＝|y|＝5；到 Y 軸才是看左右＝|-3|＝3！）</li><li>以為直線 x = 3 是水平線（錯！x 永遠等於 3 是一條『鉛直線』平行 Y 軸；y = 3 才是『水平線』平行 X 軸！）</li><li>解出聯立的 x、y 後忘記核對題目最後問的是「x + y」還是「大杯比小杯貴多少」</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 直角坐標平面四大必背考點</div><div class='mn-body'><b>四象限＆軸上點</b>：I(+,+) II(-,+) III(-,-) IV(+,-)（X軸上 y=0；Y軸上 x=0（不屬象限））<br/><b>點到兩軸距離</b>：到 X 軸距離＝|y|；到 Y 軸距離＝|x|（記住「看對面座標取絕對值！」）<br/><b>直線＆交點</b>：設 y = ax + b 代入兩點求解（兩直線交點 ＝ 聯立方程式的解）<br/><b>截距求面積</b>：代 y=0 求 X 軸交點；代 x=0 求 Y 軸交點（與兩軸圍三角形面積 ＝ ½|x₀||y₀|）</div><div class='mn-sticky'>▸ x = k（鉛直線）｜y = k（水平線）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 二元一次聯立應用題解題口訣</div><div class='mn-body'><b>設兩個清楚未知數 x, y</b>：例：設大人票 x 張、學生票 y 張<br/><b>找兩個獨立等式</b>：通常一條「總數量」式（x+y=10）、一條「總金額」式（200x+100y=1600）<br/><b>加減消去法求解</b>：將第一式乘 100 相減消去 y，立刻得出 x=6、y=4！</div><div class='mn-sticky'>▸ 對稱大係數聯立 → 永遠先「兩式相加」＋「兩式相減」！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u5">
+              <div class="u-head">
+                <span class="u-num">5</span>
+                <div>
+                  <h3>比例式、連比與正反比</h3>
+                  <div class="u-meta">1下 Ch3 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考比例分配應用（飲料調配、模型縮放）、三數連比求法，以及從生活敘述精準辨別正比、反比或「既非正比也非反比」（如年齡和、面積固定長寬反比！）。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>比例式核心：a : b ＝ c : d ⇔ <b>內項積 ＝ 外項積（bc ＝ ad）</b>；比值 ＝ a/b</li><li>超萬用「設 r 大法」：看到 x : y ＝ 3 : 5（或 2x = 3y → x:y = 3:2），立刻設 <b>x = 3r、y = 5r (r ≠ 0)</b> 代入題目，百發百中！</li><li>連比湊中間：若 a : b ＝ 2 : 3、b : c ＝ 4 : 5 → 把共同項 b 湊最小公倍數 12 → a : b : c ＝ 8 : 12 : 15！</li><li>正比定義：<b>y = k × x（k ≠ 0）</b>，商（y/x）為定值，圖形必為「通過原點的斜直線」！（例：單價固定時總價與數量）</li><li>反比定義：<b>x × y = k（k ≠ 0）</b>，乘積為定值！（例：距離固定時速率與時間、長方形面積固定時長與寬！）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為「x 變大、y 也變大」就叫正比（大錯特錯！例如『買 100 元基本費再每小時加 20 元：y = 20x + 100』不通過原點，y/x 不是定值，『不是正比』！）</li><li>以為「x 變大、y 變小」就叫反比（大錯特錯！例如『一根 100cm 繩子剪成兩段：x + y = 100』是和固定不是積固定，『不是反比』！）</li><li>把 `3x = 4y` 寫成 `x : y = 3 : 4`（寫反了！交叉回來是 `x : y = 4 : 3`！代數字驗算：3×4 = 4×3！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 正比 vs 反比 vs 假正反比（會考超愛考陷阱！）</div><div class='mn-body'><b>✓ 真正的正比＆反比</b>：正比（y = kx）：單價固定時「總價與數量」、圓「周長與直徑」；反比（xy = k）：面積固定時「長與寬」、距離固定時「速率與時間」<br/><b>❌ 常見假陷阱（皆非正反比！）</b>：y = 3x + 5（有加常數，不通過原點 → 不是正比！）；周長固定時長與寬（x + y = k → 是和固定，不是反比！）；圓面積與半徑（A = πr² → 與半徑『平方』成正比，非半徑！）</div><div class='mn-sticky'>▸ 設 r 大法：a:b:c = 2:3:5 → 立刻寫 a=2r, b=3r, c=5r！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 比例式與連比必備公式</div><div class='mn-body'><b>外積＝內積</b>：a : b ＝ c : d ⇔ a×d ＝ b×c（比例解方程第一招）<br/><b>連比轉化</b>：2x = 3y = 5z → 同除 30（x : y : z ＝ 15 : 10 : 6）<br/><b>比例尺面積</b>：長度比 a:b → 面積比 a²:b²（邊長變 2 倍，面積變 4 倍！）</div><div class='mn-sticky'>▸ 連比湊「共同項的最小公倍數」最快最準！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u6">
+              <div class="u-head">
+                <span class="u-num">6</span>
+                <div>
+                  <h3>一元一次不等式與統計圖表</h3>
+                  <div class="u-meta">1下 Ch4～Ch5 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考不等式負號變號大魔王、數線實心(含等號)與空心(不含等號)圖示、文字轉符號（不超過＝≤、至少＝≥、超過＝＞），以及統計圖表判讀。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>不等式「唯一與方程式不同的死規定」：<b>兩邊同乘或同除一個『負數』時，不等號方向必須立刻反轉！（＞變＜、≤變≥）</b></li><li>中文轉不等號密碼：「超過／大於」＝ ＞；「未滿／低於／不到」＝ ＜；「至少／不低於／以上」＝ ≥；「至多／不超過／以下」＝ ≤！</li><li>數線畫法：含等號（≥、≤）畫「實心點 ●」；不含等號（＞、＜）畫「空心點 ○」；大於往右畫、小於往左畫！</li><li>整數解應用：若預算算出來 x ≤ 7.8 → 最多買 <b>7</b> 個（無條件捨去！）；若門檻算出來 x ≥ 4.2 → 至少要 <b>5</b> 個（無條件進位！）</li><li>統計圖表選用：圓形圖看「比例占比」、折線圖看「時間變化趨勢」、直方圖看「連續數值分組分布（長條緊連無空隙）」！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>解 `-2x > 6` 時忘記變號寫成 `x > -3`（大錯！同除負數 -2 必須變號成 `x < -3`！）</li><li>把「不超過 500 元」寫成 `< 500`（錯！不超過包含剛好 500 元，是 `≤ 500`！）</li><li>算完 `x > 6.1` 問至少買幾件時，習慣四捨五入選 6（錯！6 沒超過 6.1，至少要買 `7` 件！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 一元一次不等式「變號與取整」秘笈</div><div class='mn-body'><b>同加減（不變號）</b>：a > b → a ± c > b ± c（移項只變正負，絕不改不等號）<br/><b>同乘除正數（不變號）</b>：2x ≤ 10 → x ≤ 5（正數放心除！）<br/><b>同乘除負數（必反轉！）</b>：-2x ≤ 10 → x ≥ -5（最愛考失分點，畫星號警示！）<br/><b>數線實心 vs 空心</b>：≥ / ≤ 畫實心 ●；＞ / ＜ 畫空心 ○（大往右畫、小往左畫）</div><div class='mn-sticky'>▸ 預算上限「無條件捨去」；達標門檻「無條件進位」！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 四大統計圖表用途速記</div><div class='mn-body'><b>長條圖</b>：比較不同類別數量高低（長條間有空隙（離散類別））<br/><b>直方圖</b>：呈現連續數值分組次數（長條緊連無空隙（身高、分數））<br/><b>折線圖</b>：觀察隨時間升降趨勢（氣溫變化、月營收走勢）<br/><b>圓形圖</b>：強調各部分占整體比例（圓心角 ＝ 360° × 百分比）</div><div class='mn-sticky'>▸ 看到『以上含、未滿不含』：60～70 分組通常含 60 分、不含 70 分！</div></div></div>
+            </section>
+            <div class="group-banner" style="background:#f3e8ff;border-left:6px solid #6d28d9">[數] 數學・國二代數與幾何</div>
+            <section class="unit-block" id="u7">
+              <div class="u-head">
+                <span class="u-num">7</span>
+                <div>
+                  <h3>乘法公式與多項式四則</h3>
+                  <div class="u-meta">2上 Ch1 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考 (a+b)²、(a-b)²、(a+b)(a-b)=a²-b² 正反活用、多項式定義（x 不能在分母或絕對值／根號裡！），以及多項式長除法（被除式＝除式×商式＋餘式）。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>必背三大乘法公式：①和平方：(a + b)² ＝ a² + 2ab + b² ②差平方：(a − b)² ＝ a² − 2ab + b² ③平方差：<b>a² − b² ＝ (a + b)(a − b)</b>（會考最愛考！）</li><li>超強大數巧算：99.5² = (100 - 0.5)²；203 × 197 = (200 + 3)(200 - 3) = 40000 - 9 = 39991！</li><li>多項式禁區：未知數 x 絕對不能出現在「分母（1/x）、絕對值（|x|）、根號（√x）或指數（2ˣ）」中！</li><li>多項式加減乘除：做直式加減與長除法時，務必先「降冪排列」且「缺項補 0」！</li><li>除法原理：被除式 A ＝ 除式 B × 商式 Q ＋ 餘式 R（且餘式次數 ＜ 除式次數，或餘式為 0）！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>把 (a + b)² 寫成 a² + b²（少掉了超級關鍵的中間項 `+ 2ab`！全台灣學生最容易犯的錯！）</li><li>做多項式長除法忘記「缺項補 0」（例：x³ + 2x - 1 缺了 x² 項，要補 `+ 0x²`！）</li><li>減去一個多項式忘記加括號（例：A - (2x² - 3x + 1) = A - 2x² + 3x - 1，負號要分配到每一項！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 三大乘法公式＆變形金剛速查</div><div class='mn-body'><b>和平方</b>：(a + b)² ＝ a² + 2ab + b²（變形：a² + b² = (a+b)² − 2ab）<br/><b>差平方</b>：(a − b)² ＝ a² − 2ab + b²（變形：(a−b)² = (a+b)² − 4ab）<br/><b>平方差（最愛考！）</b>：(a + b)(a − b) ＝ a² − b²（199×201 = 200² − 1² = 39999）</div><div class='mn-sticky'>▸ 多項式除法：降冪排列 ＋ 缺項補 0 ＋ 餘式次數 ＜ 除式次數</div></div><div class='mini-note'><div class='mn-title'>[筆記] 多項式加減乘除避坑守則</div><div class='mn-body'><b>✔ 正確習慣</b>：減去多項式先加括號再變號；長除法前必先檢查有沒有缺項（補 0x² 或 0x）；常數 5 是 0 次多項式；0 是零多項式（無次數）<br/><b>✘ 四大不是多項式</b>：x 在分母：3/x + 1；x 在絕對值內：|x − 2|；x 在根號內：√x ＋ 3</div><div class='mn-sticky'>▸ 會考常考「不硬算直接代乘法公式化簡」！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u8">
+              <div class="u-head">
+                <span class="u-num">8</span>
+                <div>
+                  <h3>平方根、畢氏定理與距離公式</h3>
+                  <div class="u-meta">2上 Ch2 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考平方根有『正負兩個』 vs 根號 √a 永遠非負、同類方根才能加減、分母有理化，以及畢氏定理求斜邊／高／坐標兩點距離。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>平方根 vs 根號（超愛考陷阱！）：「9 的平方根」有正負兩個 ＝ <b>±3</b>；但符號 <b>√9 ＝ +3</b>（只取正的！）</li><li>根式運算：乘除直接合併（√a × √b = √ab）；加減必先化到「最簡根式」，唯有「同類方根」才可合併（例：√8 + √2 = 2√2 + √2 = 3√2）！</li><li>畢氏定理（直角三角形）：<b>股² ＋ 股² ＝ 斜邊²（a² + b² = c²）</b>；必背整數組：(3,4,5)、(5,12,13)、(7,24,25)、(8,15,17) 及其倍數！</li><li>必背兩組特殊角比例（貫穿國三與高中！）：① <b>30°-60°-90°</b> 邊長比 ＝ <b>1 : √3 : 2</b> ② <b>45°-45°-90°（等腰直角）</b> 邊長比 ＝ <b>1 : 1 : √2</b>！</li><li>坐標兩點距離公式：A(x₁, y₁) 與 B(x₂, y₂) 距離 ＝ √[(x₁−x₂)² + (y₁−y₂)²]（本質就是畢氏定理！）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>把 `√16` 寫成 `±4`（錯！√16 就是 `+4`！問『16 的平方根』才是 `±4`；問『√16 的平方根』是問 4 的平方根＝`±2`！）</li><li>把 `√2 + √3` 算成 `√5`（大錯特錯！不同類方根絕對不能把裡面相加！）</li><li>套畢氏定理時忘記看清楚哪一條才是「最長的斜邊」（若兩邊為 3 和 4，沒說 4 是股還是斜邊時，第三邊可能是 5 也可能是 √(4²-3²)=√7！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 畢氏定理與四大必背直角三角形</div><div class='mn-body'><b>整數四大家族</b>：(3,4,5)、(5,12,13)（(7,24,25)、(8,15,17) 與其倍數）<br/><b>30°-60°-90°</b>：邊長比 ＝ 1 : √3 : 2（正三角形切一半！面積=(√3/4)a²）<br/><b>45°-45°-90°</b>：邊長比 ＝ 1 : 1 : √2（正方形對角線＝√2 × 邊長）<br/><b>直角斜邊上的高</b>：面積法：兩股積 ＝ 斜邊 × 高（h ＝ (a × b) ÷ c（超常考！））</div><div class='mn-sticky'>▸ 兩點距離 ＝ √[(x₁−x₂)² + (y₁−y₂)²]</div></div><div class='mini-note'><div class='mn-title'>[筆記] 根式化簡三大鐵律</div><div class='mn-body'><b>✓ 合法運算</b>：乘法：√2 × √6 = √12 = 2√3；同類加減：√18 − √8 = 3√2 − 2√2 = √2；有理化：1/(√3−√2) = √3 + √2<br/><b>❌ 嚴禁犯錯</b>：√2 + √3 ≠ √5！（不同類不能合併！）；√(-5)² = |-5| = +5（絕不是 -5！）；√25 = 5（絕不是 ±5！）</div><div class='mn-sticky'>▸ 「A 的平方根」有 ± 兩個；「√A」永遠只有正的那一個！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u9">
+              <div class="u-head">
+                <span class="u-num">9</span>
+                <div>
+                  <h3>因式分解與一元二次方程式</h3>
+                  <div class="u-meta">2上 Ch3～Ch4 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考因式分解四招順序（提公因式→乘法公式→十字交乘→分組）、解一元二次方程式三法，以及用判別式 b²-4ac 判斷解的個數與應用題驗根（刪掉負邊長！）。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>因式分解必殺順序：①先「提公因式」（千萬別忘！）②看「乘法公式」（平方差／完全平方式）③用「十字交乘法」④四項試「分組分解」！</li><li>解一元二次方程式 ax² + bx + c = 0 (a ≠ 0) 三大武器：①因式分解法（最快！）②配方法（移常數→係數化 1→加『一次項係數一半的平方』！）③萬能公式解：<b>x ＝ [-b ± √(b² − 4ac)] ÷ (2a)</b>！</li><li>判別式 <b>D ＝ b² − 4ac</b>（超高頻！）：① D ＞ 0 → 兩相異實根 ② D ＝ 0 → 重根（兩相等實根，左邊必是完全平方式！）③ D ＜ 0 → 無實數解！</li><li>解出根後「應用題必驗根」：邊長、人數、時間皆須為正數（或合理範圍，常需捨去不合的負根或超過大長方形寬度的根！）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>解 `x² = 5x` 時兩邊直接把 `x` 約掉，只剩 `x = 5`（大錯！把 `x = 0` 這個解給約掉了！一定要移項 `x² - 5x = 0 → x(x-5) = 0 → x = 0 或 5`！）</li><li>解 `(x-2)(x-3) = 6` 時誤寫成 `x-2=6` 或 `x-3=6`（大錯！只有右邊等於 <b>0</b> 才能各自等於 0！必須先展開減 6 再重新因式分解！）</li><li>套公式解時忘記先把方程式整理成右邊等於 0 的標準式，導致 c 的正負號帶錯！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 一元二次方程式公式解＆判別式總卡</div><div class='mn-body'><b>萬能公式解</b>：x ＝ [−b ± √(b² − 4ac)] ÷ (2a)（十字交乘拆不出時立刻用！）<br/><b>判別式 D ＝ b² − 4ac</b>：D > 0 兩相異實根｜D = 0 重根｜D < 0 無解（重根即完全平方式）<br/><b>解方程鐵律</b>：右邊必先化為 0，嚴禁約掉未知數！（應用題解完必刪不合負根）</div><div class='mn-sticky'>▸ 因式分解四步：提公因式 → 乘法公式 → 十字交乘 → 分組</div></div><div class='mini-note'><div class='mn-title'>[筆記] 會考超愛考的「矩形走道平移法」</div><div class='mn-body'><b>遇田地中央十字走道（寬 x）</b>：不要傻傻扣兩條再補回中間小正方形重疊！<br/><b>直接把橫直走道推到最邊邊！</b>：剩下的草地立刻合成一塊完整的長方形：(長 − x)(寬 − x)！<br/><b>列式求解並檢驗 x ＜ 寬</b>：解出兩根後，超過原邊長的那個根必須捨去！</div><div class='mn-sticky'>▸ 兩根之和 ＝ −b/a；兩根之積 ＝ c/a（偶爾用來速驗解！）</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u10">
+              <div class="u-head">
+                <span class="u-num">10</span>
+                <div>
+                  <h3>等差數列、等差級數與等比數列</h3>
+                  <div class="u-meta">2下 Ch1 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考找規律（火柴棒、座位排數、堆疊方塊）、等差級數求和、等差中項與等比數列（aₙ = a₁ × rⁿ⁻¹、等比中項有正負兩個！）。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>等差數列第 n 項：<b>aₙ ＝ a₁ ＋ (n − 1)d</b>（任意兩項差：aₘ − aₙ ＝ (m − n)d，不用求首項就能立刻算公差！）</li><li>等差中項：若 a, b, c 成等差 → <b>2b ＝ a ＋ c</b>（b ＝ (a+c)/2）；對稱項相加必相等（例：a₁ + a₁₀ ＝ a₂ + a₉ ＝ a₃ + a₈）！</li><li>等差級數和（像算梯形面積！）：① <b>Sₙ ＝ n(a₁ + aₙ) ÷ 2</b> ② <b>Sₙ ＝ n[2a₁ + (n−1)d] ÷ 2</b> ③奇數項總和 ＝ 「項數 × 正中間那一項」（超快秒殺技！）</li><li>等比數列（108 課綱新增必考！）：公比 r ＝ aₙ₊₁ ÷ aₙ；第 n 項 <b>aₙ ＝ a₁ × rⁿ⁻¹</b>；等比中項：若 a, b, c 成等比 → <b>b² ＝ ac</b> → b ＝ <b>±√(ac)</b>（注意有正負兩個！）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>等差第 n 項多乘了一個 d（寫成 a₁ + nd，錯！第 1 項到第 n 項只有 `(n - 1)` 個間隔！）</li><li>求 4 與 9 的「等比中項」只寫 +6（大錯！4, -6, 9 公比為 -3/2 也是等比數列，答案是 <b>±6</b>！）</li><li>題目說「一數列前 n 項和最大」時，代表最後一項正數加完就該停（找出最後一個 `aₙ ≥ 0` 的項數 n！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 等差數列＆級數 vs 等比數列總表</div><div class='mn-body'><b>等差（相鄰「差」固定＝d）</b>：第 n 項：aₙ ＝ a₁ ＋ (n − 1)d；等差中項：b ＝ (a + c) ÷ 2（唯一）；總和 Sₙ ＝ n(a₁ + aₙ) ÷ 2 ＝ n[2a₁ + (n−1)d] ÷ 2<br/><b>等比（相鄰「比」固定＝r）</b>：第 n 項：aₙ ＝ a₁ × rⁿ⁻¹；等比中項：b² ＝ ac → b ＝ ±√(ac)（正負兩個！）；細胞分裂、複利計息、紙張對摺厚度皆屬等比！</div><div class='mn-sticky'>▸ 對稱性質：a₁ + a₉ ＝ a₂ + a₈ ＝ 2a₅！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 圖形規律應用題三步驟</div><div class='mn-body'><b>先寫出前 3 項數字</b>：數清楚圖(一)、圖(二)、圖(三)的總數：a₁, a₂, a₃<br/><b>相減看公差／相除看公比</b>：差一樣＝等差；比一樣＝等比<br/><b>分清問「第 n 排」還是「總共 n 排」</b>：單排用 aₙ；全部加總用 Sₙ！</div><div class='mn-sticky'>▸ 1 + 2 + 3 + ... + n ＝ n(n+1) ÷ 2（常背超好用！）</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u11">
+              <div class="u-head">
+                <span class="u-num">11</span>
+                <div>
+                  <h3>函數圖形與線型函數</h3>
+                  <div class="u-meta">2下 Ch2 ｜ <span class="badge ">會考每年約 1 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考讀懂線型函數折線／直線圖對應的真實意義（如計程車跳表、手機通話費率比較、水箱排水進水），以及兩函數圖形交點代表方案費用相同。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>函數定義（像自動販賣機！）：每一個輸入 x 只能對應「唯一一個」輸出 y！（一對一✔、多對一✔；『一對多✘、一對無✘』都不是函數！）</li><li>線型函數（圖形為一直線）：①「一次函數」y = ax + b (a ≠ 0，斜直線：a>0 左下到右上遞增、a<0 左上到右下遞減！) ②「常數函數」y = b (a = 0，水平直線，無論 x 是多少輸出都是 b！)</li><li>鉛直線 x = k「不是」y 是 x 的函數（因為單一個 x 對應無限多個 y＝一對多！）</li><li>生活方案比較題（超愛考！）：甲、乙兩種月租／計費方案的直線交點代表「用量剛好多少時，兩方案價錢一樣」；交點左側選較低的線，右側選另一條較低的線！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為「多對一（例如全班不同同學考到同一個分數 80 分，或常數函數 y = 5）」不是函數（錯！多對一『是』函數！只有同一個 x 同時吐出兩個不同 y 才不是函數！）</li><li>把「水平線 y = 3」和「鉛直線 x = 3」搞混誰是函數（水平線是多對一＝常數函數 ✔；鉛直線是一對多＝不是函數 ✘！）</li><li>算方案比較忘記加上「基本月租費（截距 b）」！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 函數定義＆線型函數圖形速辨</div><div class='mn-body'><b>✓ 合法函數（每個 x 唯一 y）</b>：一次函數 y = ax + b (a≠0)：斜直線；常數函數 y = b：水平線（多對一 ✔）；範例：年份→當年最高溫、身分證號→姓名<br/><b>❌ 不是函數（一對多／一對無）</b>：鉛直線 x = k（同一個 x 對應無限多個 y）；圓形 x² + y² = 1（鉛直線交上下兩點）；範例：平年的「天數 x → 對應月份 y」（31天對應7個月份＝一對多✘！）</div><div class='mn-sticky'>▸ a > 0 往右上（遞增）；a < 0 往右下（遞減）；b ＝ Y 軸截距</div></div><div class='mini-note'><div class='mn-title'>[筆記] 生活函數計費圖判讀三關鍵</div><div class='mn-body'><b>起點 (0, b)</b>：基本費／初始水量／原長（還沒開始用就要付的錢）<br/><b>斜率陡峭度 |a|</b>：每增加 1 單位的單價或速率（線越陡＝每分鐘越貴／漏越快）<br/><b>兩線交點 (x₀, y₀)</b>：兩方案剛好花費相同之轉折點（過交點後，較平緩那條勝出！）</div><div class='mn-sticky'>▸ 常數函數 f(x) = 7 → 不管代入 f(100) 還是 f(-99)，答案永遠是 7！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u12">
+              <div class="u-head">
+                <span class="u-num">12</span>
+                <div>
+                  <h3>三角形全等、中垂線與角平分線</h3>
+                  <div class="u-meta">2下 Ch3 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考內角和 180° 與外角定理（外角＝兩內對角和！）、多邊形內外角和、尺規作圖（中垂線／角平分線）應用，以及全等證明與邊角不等關係。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>多邊形角度：① n 邊形內角和 ＝ <b>(n − 2) × 180°</b> ② 任何凸多邊形「外角和」永遠等於 <b>360°</b>！（求正多邊形每內角：先算外角 360°/n，再用 180° 減最快！）③三角形外角 ＝ 兩內對角之和！</li><li>三角形全等五大性質：SSS、SAS（必為『夾角』！）、ASA、AAS、RHS（直角＋斜邊＋一股）；<b>「SSA」與「AAA」不能保證全等！</b></li><li>兩大神級作圖性質（幾何題超常藏在摺紙裡！）：①「中垂線性質」：中垂線上任一點到線段『兩端點』等距離 ②「角平分線性質」：角平分線上任一點到角『兩邊』等垂直距離！</li><li>三角形三邊關係：<b>兩邊和 ＞ 第三邊 ＞ 兩邊差</b>（最小兩邊相加＞最大邊就能構成三角形！）</li><li>大邊對大角、大角對大邊（同一三角形內；若兩邊相等則對角相等＝等腰三角形三線合一！）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>看到兩個三角形有「兩邊＋一個非夾角（SSA）」相等，就以為全等（大錯特錯！SSA 可能畫出鈍角與銳角兩個不同三角形，除非那個角是直角 RHS！）</li><li>把「中垂線（到『兩端點』等距）」跟「角平分線（到『兩邊』等垂直距離）」搞混！（口訣：線段中垂看兩端點；角平分看兩條邊！）</li><li>問正十二邊形一個內角，拿 (12-2)×180÷12 算半天還算錯（直接 360÷12 = 30° 外角 → 180° - 30° = 150° 只要 2 秒！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 中垂線 vs 角平分線超級對比</div><div class='mn-body'><b>中垂線（垂直平分線）</b>：性質：線上任一點到線段「兩端點」等距離（PA = PB）；逆性質：到兩端點等距的點必在中垂線上；常見考法：摺紙讓 A、B 重合；三角形「外心」就是三中垂線交點！<br/><b>角平分線</b>：性質：線上任一點到角的「兩邊」垂直距離相等；逆性質：到兩邊等距的點必在角平分線上；常見考法：摺紙讓兩邊重疊；三角形「內心」就是三角平分線交點！</div><div class='mn-sticky'>▸ 外角定理：∠外角 ＝ 兩個不相鄰的內角相加（省算 180° 步驟！）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 三角形全等性質與邊角關係速查</div><div class='mn-body'><b>五大全等性質</b>：SSS、SAS(夾角)、ASA、AAS、RHS（✘ 禁用 SSA 與 AAA！）<br/><b>三邊長關係</b>：兩邊和 ＞ 第三邊 ＞ 兩邊差（最短兩邊相加＞最長邊即成立）<br/><b>大邊對大角</b>：同三角形中，長邊對大角、短邊對小角（鈍角或直角一定是最大角，對邊必最長）<br/><b>正 n 邊形角度</b>：外角和恆為 360°（單一外角＝360°/n；內角＝180°−外角）</div><div class='mn-sticky'>▸ 「樞紐定理」＝ 兩三角形兩組對應邊等長時，夾角大 → 第三邊長！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u13">
+              <div class="u-head">
+                <span class="u-num">13</span>
+                <div>
+                  <h3>平行線、平行四邊形與梯形</h3>
+                  <div class="u-meta">2下 Ch4 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考平行線間折線角度（過折點作平行輔助線！）、平行線間同底等高三角形面積相等、梯形中線長＝(上底+下底)÷2，以及各四邊形對角線性質配對。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>平行線截角三定理：L₁ // L₂ ⇔ ①「同位角相等」（F 字型）②「內錯角相等」（Z 字型）③「同側內角互補＝180°」（U 字型）！</li><li>折線角度萬能輔助線：兩平行線中間出現閃電折角（M 字／W 字型）→ <b>直接過每一個折點畫一條平行線</b>，瞬間全變成內錯角相加！</li><li>平行四邊形性質：對邊平行且等長、對角相等、鄰角互補、對角線「互相平分」（判別必背：『一組對邊平行且相等』即成立！注意『一組平行＋另一組相等』不行，可能是等腰梯形！）</li><li>對角線神表（超愛考！）：①「對角線等長」：矩形、正方形、等腰梯形 ②「對角線互相垂直」：菱形、正方形、箏形（面積皆可直接算 `對角線乘積 ÷ 2`！）③「對角線互相平分」：所有平行四邊形家族（平、矩、菱、正）！</li><li>梯形兩腰中點連線（中線）：平行上下底，且長度 ＝ <b>(上底 ＋ 下底) ÷ 2</b>；梯形面積 ＝ 中線 × 高！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為「一組對邊平行、另一組對邊等長」的四邊形一定是平行四邊形（錯！等腰梯形也符合這個條件！必須是『同一組』對邊平行且等長才是！）</li><li>以為只要對角線互相垂直就是菱形（錯！箏形與任意垂直四邊形也可以，必須『互相垂直且平分』才是菱形！）</li><li>忘記「只要對角線互相垂直」的任何四邊形，面積都能直接用 `兩對角線相乘 ÷ 2` 算出！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 特殊四邊形「對角線特性」滿分總表</div><div class='mn-body'><b>平行四邊形</b>：對角線「互相平分」（判別：一組對邊平行且等長（同一組！））<br/><b>矩形（長方形）</b>：對角線「等長 ＋ 互相平分」（四個角皆 90°）<br/><b>菱形</b>：對角線「垂直 ＋ 互相平分」（四邊等長；面積＝對角線積÷2）<br/><b>正方形／箏形／等腰梯</b>：正：平分＋等長＋垂直全包！（箏形：僅垂直（一被平分）；等腰梯：僅等長）</div><div class='mn-sticky'>▸ 平行線截角：同位角＝、內錯角＝、同側內角相加 180°</div></div><div class='mini-note'><div class='mn-title'>[筆記] 梯形中線＆平行線面積變換</div><div class='mn-body'><b>梯形必背公式</b>：中線長 ＝ (上底 ＋ 下底) ÷ 2；梯形面積 ＝ 中線長 × 高；等腰梯形：兩底角等、對角互補、兩對角線等長<br/><b>平行四邊形面積平分術</b>：兩對角線把平行四邊形切成 4 塊「面積完全相等」的小三角形！；內部任一點 P 連四頂點：上＋下 面積 ＝ 左＋右 面積 ＝ 總面積一半！；過對角線交點的任意直線必把平行四邊形面積平分成兩半！</div><div class='mn-sticky'>▸ 遇平行線間折線 → 立刻過折點作平行輔助線！</div></div></div>
+            </section>
+            <div class="group-banner" style="background:#f3e8ff;border-left:6px solid #6d28d9">[數] 數學・國三核心壓軸</div>
+            <section class="unit-block" id="u14">
+              <div class="u-head">
+                <span class="u-num">14</span>
+                <div>
+                  <h3>相似形與比例線段</h3>
+                  <div class="u-meta">3上 Ch1 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考三角形相似三大判別（AA 最常用！SAS、SSS）、中點連線性質、測量樹高／河寬應用題，以及面積比＝對應邊平方比！</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>平行線截比例線段（DE // BC）：①上 : 下 ＝ 上 : 下（AD:DB = AE:EC）②<b>上 : 全 ＝ 上 : 全 ＝ 底 : 底（AD:AB = AE:AC = DE:BC）</b>（算中間底邊 DE 一定要用『上比全』！）</li><li>三角形相似三大判別：① <b>AA 相似</b>（兩組角相等就相似！會考 80% 幾何題靠這招！）② SAS 相似（兩邊成比例且夾角等）③ SSS 相似（三邊成比例）</li><li>相似形重要比例：<b>邊長比 ＝ 周長比 ＝ 對應高比 ＝ a : b</b>；但 <b>面積比 ＝ a² : b²</b>（平方比！）</li><li>三角形兩邊中點連線（中位線）：平行第三邊，且長度 ＝ 第三邊的 <b>1/2</b>！（切出的小三角形面積為原本的 <b>1/4</b>！）</li><li>直角三角形「子母相似」（斜邊作高 CD 垂足 D）：三個直角三角形全相似 → ① <b>CD² ＝ AD × BD</b> ② <b>AC² ＝ AD × AB</b> ③ <b>BC² ＝ BD × AB</b>！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>算平行線中間段 DE 長度時，拿「上 : 下（AD:DB）」去等於 DE:BC（大錯特錯！算底邊比必須用『小三角形邊 : 大三角形邊 ＝ 上 : 全』！）</li><li>以為相似三角形邊長變 3 倍，面積也只變 3 倍（錯！面積是二維，邊長變 3 倍 → 面積變 3² ＝ <b>9 倍</b>！）</li><li>以為「所有矩形」或「所有菱形」都彼此相似（錯！矩形邊長比例不同不相似、菱形角度不同不相似；只有『所有正多邊形（正三角形、正方形）與所有圓』才一定彼此相似！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 相似形兩大王者模型：A 字型＆ 8 字型</div><div class='mn-body'><b>A 字型（DE // BC）</b>：側邊比：AD : DB ＝ AE : EC（上:下＝上:下）；底邊必用「上 : 全」：AD : AB ＝ DE : BC！；面積比：△ADE : △ABC ＝ AD² : AB²<br/><b>8 字型（梯形兩對角線交叉）</b>：平行內錯角 → 上下兩三角形必 AA 相似！；上下邊長比 a : b → 上下兩塊面積比 a² : b²；超神速記：梯形四塊面積比 ＝ a² : ab : ab : b²！</div><div class='mn-sticky'>▸ 必相似家族：所有圓、所有正方形、所有正三角形、所有等腰直角三角形</div></div><div class='mini-note'><div class='mn-title'>[筆記] 直角「子母相似」三大乘積公式</div><div class='mn-body'><b>中間高平方</b>：CD² ＝ AD × BD（中線平方 ＝ 左段 × 右段）<br/><b>左股平方</b>：AC² ＝ AD × AB（左邊平方 ＝ 左段 × 全長）<br/><b>右股平方</b>：BC² ＝ BD × AB（右邊平方 ＝ 右段 × 全長）</div><div class='mn-sticky'>▸ 四邊形四邊中點依序連線 → 必形成「平行四邊形」（面積為原本一半！）</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u15">
+              <div class="u-head">
+                <span class="u-num">15</span>
+                <div>
+                  <h3>圓的性質、切線與圓周角</h3>
+                  <div class="u-meta">3上 Ch2 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考圓與直線位置（d<r 交兩點、d=r 相切、d>r 不相交）、圓周角／圓心角轉換、圓外切四邊形「對邊和相等」，以及弧長與扇形面積。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>弦心距性質：圓心到弦的垂直線必「平分該弦」→ 立刻形成「半徑² ＝ 弦心距² ＋ (半弦長)²」直角三角形！</li><li>圓心角 vs 圓周角（超愛考！）：①「圓心角 ＝ 所對弧度數」②「圓周角 ＝ 所對弧度數的 <b>一半（1/2）</b>」（同弧圓心角＝2 倍圓周角！）③「半圓（直徑）所對的圓周角永遠是 <b>90°</b>」！</li><li>圓內接四邊形（四頂點都在圓周上）：<b>對角互補（∠A + ∠C ＝ 180°）</b>，且任一外角等於其內對角！</li><li>切線兩大王牌：①圓心連切點必「垂直切線（90°）」②圓外一點 P 向圓作兩條切線 PA、PB → <b>切線段等長（PA ＝ PB）</b>！延伸：圓外切四邊形「<b>兩組對邊和相等（AB + CD ＝ AD + BC）</b>」！</li><li>弧長 ＝ 2πr × (θ/360°)；扇形面積 ＝ πr² × (θ/360°) ＝ ½ × 弧長 × r！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>忘記「圓周角是所對弧度數的『一半』」，直接把圓周角當弧度去算（切記：看頂點在『圓心』＝等於弧；頂點在『圓周』＝弧的一半！）</li><li>把「圓內接四邊形（對『角』互補 180°）」跟「圓外切四邊形（對『邊』相加相等）」搞混！</li><li>看到題目說「AB 為直徑」，忘了立刻把直徑對面的圓周角標上「90°」直角符號！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 圓的五大必考角度＆線段定理</div><div class='mn-body'><b>弦心距＋畢氏</b>：圓心垂線必平分弦（r² ＝ 弦心距² ＋ (弦/2)²）<br/><b>圓心角＆圓周角</b>：圓心角＝弧；圓周角＝½弧（直徑所對圓周角必為 90°！）<br/><b>切線兩定理</b>：半徑⊥切線；外點兩切線段等長（圓外切四邊形：對邊和相等）<br/><b>圓內接四邊形</b>：四頂點皆在圓周上（對角互補（∠A + ∠C = 180°））</div><div class='mn-sticky'>▸ 扇形面積 ＝ πr² × (θ/360) ＝ ½ × 弧長 × r</div></div><div class='mini-note'><div class='mn-title'>[筆記] 圓內接四邊形 vs 圓外切四邊形</div><div class='mn-body'><b>圓「內接」四邊形（圖形在圓裡面）</b>：四個頂點都落在圓周上；必考性質：「對角互補（相加 180°）」；推論：矩形、正方形、等腰梯形皆有外接圓（一般平行四邊形沒有！）<br/><b>圓「外切」四邊形（圖形包在圓外面）</b>：四條邊都與內切圓相切；必考性質：「兩組對邊相加相等（a+c = b+d）」；推論：菱形、正方形、箏形皆有內切圓！</div><div class='mn-sticky'>▸ 看到切點 → 連圓心畫 90°；看到直徑 → 連圓周畫 90°！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u16">
+              <div class="u-head">
+                <span class="u-num">16</span>
+                <div>
+                  <h3>三角形三心（外心、內心、重心）</h3>
+                  <div class="u-meta">3上 Ch3 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考外心（三中垂線、到三頂點等距、直角三角形外心＝斜邊中點！）、內心（三角平分線、到三邊等距、面積＝½rs、∠BIC=90°+½∠A）、重心（三中線、2:1、六塊面積全相等！）。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>外心 O（外接圓圓心）：三「中垂線」交點 → 到「三頂點」等距（OA=OB=OC=R）！位置：銳角在內、鈍角在外、<b>直角三角形外心就在『斜邊中點』（外接圓半徑 R ＝ 斜邊一半！）</b></li><li>內心 I（內切圓圓心）：三「角平分線」交點 → 到「三邊」垂直距離等長（＝內切圓半徑 r）！位置：永遠在三角形內部！兩大必背公式：① <b>△面積 ＝ ½ × r × 周長（s）</b> ② <b>∠BIC ＝ 90° ＋ ½∠A</b> ③ 直角三角形內切圓半徑 <b>r ＝ (兩股和 − 斜邊) ÷ 2</b>！</li><li>重心 G（物理平衡中心）：三「中線」交點 → 永遠在內部！兩大必背性質：① <b>頂點到重心 : 重心到對邊中點 ＝ 2 : 1</b>（中線長 2:1 切割！）② 三中線把三角形切成 <b>6 塊面積完全相等</b>的小三角形（△GAB = △GBC = △GCA = 總面積 1/3）！</li><li>正三角形：外心、內心、重心「三心合一」（同一點，外接圓半徑 R : 內切圓半徑 r ＝ 2 : 1）！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>把「外心（到三頂點等距）」跟「內心（到三邊等距）」搞反！（記圖法：外接圓包住三個『頂點』→外心到頂點等距；內切圓貼著三條『邊』→內心到三邊等距！）</li><li>忘記「直角三角形外心在斜邊中點」這把超級神鑰（例：6-8-10 直角三角形，外心到三頂點距離全是 10÷2 = 5，內切圓半徑 r = (6+8-10)÷2 = 2！）</li><li>把重心 2:1 方向搞反（永遠是靠近『頂點』那段較長占 2 份、靠近『底邊中點』那段較短占 1 份！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 三角形「外心・內心・重心」終極對照表</div><div class='mn-body'><b>外心 O（三中垂線）</b>：到「三頂點」等距（OA=OB=OC=R）（直角外心＝斜邊中點（R＝斜邊/2）；鈍角在外部！）<br/><b>內心 I（三角平分線）</b>：到「三邊」等距（r）；永在內部（面積＝½r×周長；∠BIC＝90°+½∠A；直角 r=(兩股和−斜)/2）<br/><b>重心 G（三中線）</b>：永在內部；頂點到G : G到中點 ＝ 2:1（三中線切 6 塊等面積；連三頂點切 3 塊等面積！）</div><div class='mn-sticky'>▸ 正三角形三心合一：外接圓半徑 R : 內切圓半徑 r ＝ 2 : 1</div></div><div class='mini-note'><div class='mn-title'>[筆記] 直角三角形三心速算全套（以 6-8-10 為例）</div><div class='mn-body'><b>斜邊中點 → R ＝ 10 ÷ 2 ＝ 5</b>：OA = OB = OC = 斜邊中線長 = 5<br/><b>r ＝ (6 + 8 − 10) ÷ 2 ＝ 2</b>：內切圓半徑＝2；面積＝½×2×24＝24（驗證正確！）<br/><b>在斜邊中線上，CG : GO ＝ 2 : 1</b>：CG = 5 × (2/3) = 10/3；外心與重心距離 OG = 5/3！</div><div class='mn-sticky'>▸ 平行四邊形中常考「對角線＋邊中點 → 製造出重心 2:1」！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u17">
+              <div class="u-head">
+                <span class="u-num">17</span>
+                <div>
+                  <h3>二次函數圖形、頂點與最值</h3>
+                  <div class="u-meta">3下 Ch1 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考讀懂 y = a(x-h)² + k 的頂點 (h, k) 與對稱軸 x = h、利用對稱性求兩點高度相同處、以及拋物線橋拱／投籃高度／商業定價最大利潤應用題。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>二次函數頂點式：<b>y ＝ a(x − h)² ＋ k</b>（a ≠ 0）→ ①頂點坐標＝<b>(h, k)</b>（小心括號內要變號！）②對稱軸＝<b>直線 x ＝ h</b>！</li><li>係數 a 決定開口：① <b>a ＞ 0</b>：開口朝上（微笑 ∪）→ 頂點有「<b>最小值 k</b>」 ② <b>a ＜ 0</b>：開口朝下（哭臉 ∩）→ 頂點有「<b>最大值 k</b>」 ③ <b>|a| 越大，開口越『小（越窄瘦）』</b>！</li><li>拋物線平移口訣（超愛考！）：將頂點 (h, k) 直接移動（<b>右移＋、左移−；上移＋、下移−</b>），形狀係數 <b>a 絕對不變</b>！</li><li>拋物線左右對稱神技：若拋物線上兩點高度（y 值）相同，其對稱軸 x ＝ h 就是兩點 x 坐標的「<b>中點 (x₁ + x₂) ÷ 2</b>」！</li><li>與 X 軸交點個數（看頂點位置與開口方向，或看判別式 b² − 4ac）：開口朝上且頂點在 X 軸下方（k<0）→ 交 2 點；頂點在 X 軸上（k=0）→ 交 1 點；頂點在上方（k>0）→ 無交點！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>把 `y = 2(x + 3)² − 5` 的頂點看成 `(3, -5)`（錯！括號裡 `+3` 要變號，頂點是 <b>`(-3, -5)`</b>！）</li><li>以為 `|a|` 越大開口越「大」（大錯特錯！y = 5x² 往上衝超快所以超瘦窄；y = 0.2x² 才很寬！口訣：`|a| 越大越瘦窄`！）</li><li>問拋物線平移時，把「向右移 2 單位」寫成括號內 `(x + 2)²`（大錯！頂點右移 h 變 h+2，放進式子是 `(x − (h+2))²`，即式子內『左加右減』！最保險的方法是<b>直接平移頂點坐標再寫回頂點式</b>！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 二次函數頂點式 y = a(x − h)² + k 全攻略</div><div class='mn-body'><b>係數 a（開口）</b>：a > 0 朝上（有最小值）；a < 0 朝下（有最大值）（|a| 越大開口越瘦窄！平移 a 不變）<br/><b>頂點 (h, k)</b>：括號內變號得 h，後面照抄得 k（y = -(x+2)² + 9 → 頂點 (-2, 9)）<br/><b>對稱軸 x ＝ h</b>：同高兩點 (x₁, y)、(x₂, y) 的中點（h ＝ (x₁ + x₂) ÷ 2（超好用！））<br/><b>與 X 軸交點</b>：看頂點位置＋開口方向畫草圖（例：a>0 且 k<0 → 必交 X 軸 2 點）</div><div class='mn-sticky'>▸ 平移永遠先動「頂點 (h, k)」，右+左-、上+下-，再代回頂點式！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 拋物線應用題「座標建立法」</div><div class='mn-body'><b>把最高點（頂點）設在 Y 軸上 (0, H)</b>：式子立刻簡化成超乾淨的 y = ax² + H！<br/><b>代入一個已知寬度邊界點求 a</b>：例：水面寬 8m → 代入右側點 (4, 0) 立刻解出 a！<br/><b>代回題目問的位置檢驗高度</b>：問船寬 4m 能否通過？代 x = 2 看 y 值有沒有高於船頂！</div><div class='mn-sticky'>▸ 對稱兩點求對稱軸 → (x₁ + x₂) ÷ 2，常免配方直接秒殺！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u18">
+              <div class="u-head">
+                <span class="u-num">18</span>
+                <div>
+                  <h3>統計量與盒狀圖（四分位距）</h3>
+                  <div class="u-meta">3下 Ch2 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考排序後找中位數與 Q₁/Q₃、極端值對平均數影響大（對中位數與四分位距幾乎沒影響！），以及判讀甲乙兩班盒狀圖比較成績分布。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>三大集中趨勢：①「算術平均數」＝總和÷個數（最容易被『極端大／極端小離群值』拉偏！）②「中位數（Q₂）」＝<b>由小到大排序</b>後的正中間數（偶數個取中間兩數平均！不受極端值影響！）③「眾數」＝出現次數最多的數（可能不只一個！）</li><li>四分位數求法（先由小排到大！共 n 個資料）：算 `n × (1/4)`（Q₁）與 `n × (3/4)`（Q₃）→ 若為「小數」直接無條件進位找該順位；若為「整數 k」，則取「第 k 個與第 k+1 個的平均」！（與中位數規則一致！）</li><li>離散程度指標：①「全距」＝ 最大值 − 最小值（易受極端值影響）②「四分位距（IQR）」＝ <b>Q₃ − Q₁</b>（中間 50% 資料的寬度，穩定不受極端值干擾！）</li><li>盒狀圖五個關鍵點：左端點（最小值）— 盒左邊（Q₁，25%）— 盒內線（中位數 Q₂，50%）— 盒右邊（Q₃，75%）— 右端點（最大值）！每一區間各占約 <b>25%</b> 的人數！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>找中位數或四分位數前「忘記先由小到大排序」直接拿原本順序切一半（整題直接陣亡！）</li><li>看著「盒狀圖」誤選『甲班的平均數高於乙班』或『甲班考 80 分以上的人數一定比乙班多』（大錯特錯！盒狀圖<b>完全看不出平均數</b>，也看不到兩班各自總人數，只看得到 25%/50%/75% 比例與五個關鍵分數！）</li><li>看到盒狀圖左半邊線很長、右半邊盒子很窄，以為左邊人數比較多（錯！每一段（Min~Q₁、Q₁~Q₂、Q₂~Q₃、Q₃~Max）人數比例都約是 <b>25% 一樣多</b>，線長只代表分數分散、線窄代表分數集中！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 盒狀圖五點結構＆四分位距圖解</div><div class='mn-body'><b>五數摘要</b>：Min — Q₁ — Q₂(中位) — Q₃ — Max（由左到右四區各占 25% 比例）<br/><b>全距 vs 四分位距</b>：全距 = Max − Min（怕極端值）（四分位距 IQR = Q₃ − Q₁（盒子寬度！））<br/><b>抗極端值雙雄</b>：中位數 Q₂ 與 四分位距 IQR（一兩個異常高／低分幾乎不影響它們）<br/><b>盒狀圖兩大盲區</b>：看不出「平均數」、看不出「總人數」（兩班比人數必先確認總人數是否相等！）</div><div class='mn-sticky'>▸ 求四分位數步驟：①先排序 ②算 n×(1/4) ③小數進位、整數取該位與下一位平均！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 資料全部「同加／同乘」對統計量的影響</div><div class='mn-body'><b>全班分數「同加 k 分」</b>：位置指標（平均、中位、眾數、Q₁、Q₃）：全部「＋ k」；分散指標（全距、四分位距 IQR）：「完全不變！」<br/><b>全班分數「同乘 c 倍」(c>0)</b>：位置指標（平均、中位、眾數、Q₁、Q₃）：全部「× c」；分散指標（全距、四分位距 IQR）：也一起「× c」！</div><div class='mn-sticky'>▸ 先排序！沒排序就找中位數是第一大粗心！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u19">
+              <div class="u-head">
+                <span class="u-num">19</span>
+                <div>
+                  <h3>機率與樹狀圖計算</h3>
+                  <div class="u-meta">3下 Ch2 ｜ <span class="badge hot">會考每年約 1 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考古典機率 P = (符合事件數 ÷ 全部等可能結果數)，特別注意『兩顆相同硬幣／骰子也要當成甲、乙不同顆來數』，才符合等可能性！</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>古典機率公式：<b>P(A) ＝ 符合條件的結果數 ÷ 所有「等可能」結果總數</b>（永遠介於 0 與 1 之間；必發生＝1、不可能＝0）</li><li>兩顆相同硬幣／骰子超級大陷阱：丟 2 枚相同硬幣，不是 {正正, 一正一反, 反反} 共 3 種！必須視為甲乙兩枚：{正正, 正反, 反正, 反反} 共 <b>4 種等可能結果</b>（一正一反機率是 2/4 = 1/2，不是 1/3！）</li><li>丟 2 顆骰子總共有 <b>6 × 6 ＝ 36</b> 種等可能結果！（點數和 7 機率最高 6/36 = 1/6；點數和 2 或 12 最低 1/36！）</li><li>抽球兩大模式：①「取後放回」：第二次分母不變 ②「取後不放回（或一次抽 2 顆）」：第二次分母減 1，且若兩顆同色分子也要減 1！</li><li>正難則反神技：問「至少出現 1 次正面／至少抽中 1 顆紅球」→ 直接算 <b>1 − P(全部都沒中)</b>，3 秒秒殺！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>把「丟兩枚相同硬幣出現一正一反」算成 1/3（大錯特錯！必須區分順序算成 4 種，機率是 2/4 = <b>1/2</b>！）</li><li>以為連續丟了 5 次硬幣都是正面，第 6 次出現反面的機率就會變高（錯！每次投擲獨立，第 6 次正反依然各 1/2！）</li><li>抽籤或抽球忘記看清題目寫「取後放回」還是「取後不放回」！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 古典機率三大防錯心法</div><div class='mn-body'><b>必分順序算等可能</b>：兩枚硬幣＝4 種；兩顆骰子＝36 種（絕不可把 (正,反) 和 (反,正) 併成 1 種！）<br/><b>放回 vs 不放回</b>：放回：分母固定；不放回：分母減 1（「一次抽 2 球」＝「連抽 2 球不放回」）<br/><b>正難則反（1 − 反）</b>：遇「至少 1 次…」立刻算反面「全不中」（P(至少 1 正) ＝ 1 − P(全反)）<br/><b>幾何面積機率</b>：飛鏢射中某區域機率（＝ 目標區域面積 ÷ 總面積）</div><div class='mn-sticky'>▸ 兩顆骰子和 2～12 種數：1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1（總計 36）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 樹狀圖標準畫法示範</div><div class='mn-body'><b>先畫第一層分支（第一次選擇）</b>：例：衣服有紅、白 2 種選擇<br/><b>每個分支再長出第二層（第二次選擇）</b>：例：褲子有黑、藍、灰 3 種（不放回則刪掉自己！）<br/><b>數最右端總葉子數＝分母</b>：圈出符合題意條件的葉子數＝分子 → 約分得解！</div><div class='mn-sticky'>▸ 機率值必在 0 ≤ P ≤ 1 之間，算出來大於 1 一定是分母漏算了！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u20">
+              <div class="u-head">
+                <span class="u-num">20</span>
+                <div>
+                  <h3>立體圖形與會考非選題滿分攻略</h3>
+                  <div class="u-meta">3下 Ch3 ＋ 非選擇題 2 題高分心法 ｜ <span class="badge hot">會考必考非選 2 題！</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考柱體與錐體體積／表面積（圓錐側面展開扇形弧長＝底圓周長！）、正方體展開圖相對面，以及數學非選題「寫出完整推論過程（不可只寫答案！）」。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>柱體（角柱、圓柱）：①體積 ＝ <b>底面積 × 高</b> ②表面積 ＝ <b>2 × 底面積 ＋ 底面周長 × 高</b></li><li>錐體（角錐、圓錐）：①體積 ＝ <b>⅓ × 底面積 × 高</b>（108 課綱延伸概念）②圓錐側面展開是一個扇形：<b>扇形半徑 ＝ 母線長 L；扇形弧長 ＝ 底圓周長 2πr</b> → 側面圓心角 θ ＝ 360° × (r / L)！</li><li>正方體展開圖找相對面（1-4-1 型等）：同一排「跳一格（間隔一個正方形）」必為相對面；Z 字型兩端也是相對面！</li><li>會考數學非選題評分（0～3 分/題）滿分鐵律：①「<b>寫清楚假設與算式邏輯</b>」（只寫最後數字答案幾乎拿 0～1 分！）②「<b>情境決策題必寫明確結論</b>」（例：『因為甲方案 480 元 ＜ 乙方案 520 元，故選擇甲方案較划算』！）③幾何題每一步引用性質要簡潔明確（例：『∵ DE // BC，∴ △ADE ~ △ABC (AA 相似)』）！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>算圓柱表面積時只算了一個底圓（忘了上下有「2 個」底圓！）或把圓錐母線長 L 當成垂直高 h！</li><li>算無蓋水箱／魚缸表面積時，反而多算了上面那個蓋子！</li><li>寫數學非選題看到覺得很簡單，直接寫個「答：甲方案」沒寫計算過程，結果 3 分變 0 分！（非選題給的是『過程分與策略分』！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 立體圖形體積與表面積公式卡</div><div class='mn-body'><b>所有柱體（角柱／圓柱）</b>：體積＝底面積×高；表面積＝2底＋底周長×高（無蓋容器只需算 1 個底面！）<br/><b>圓錐側面展開圖</b>：側面積＝πrL；圓心角＝360°×(r/L)（L 是母線長（斜邊），非垂直高！）<br/><b>正方體展開圖</b>：直排隔一格＝對面；Z 字兩端＝對面（畫圖折起來檢驗最保險）</div><div class='mn-sticky'>▸ 三視圖：前視圖（看長高）、右視圖（看寬高）、上視圖（看長寬）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 會考數學非選題「穩拿 6/6 分」四步SOP</div><div class='mn-body'><b>先寫『設…』或標明『由題意知…』</b>：定義每個符號代表什麼，避免憑空冒出未知數 x<br/><b>算式分行寫，每步寫清單位與依據</b>：幾何題寫明『∵… ∴… (SAS 全等 / AA 相似 / 畢氏定理)』<br/><b>決策比較題必寫「大小比較式」</b>：例：「∵ 450 ＜ 480，∴ 選擇方案 A 較省錢」<br/><b>最後獨立一行寫『答：…』絕不留白</b>：檢查有沒有漏答第二小題，卡關也把會的步驟寫上去拿部分分！</div><div class='mn-sticky'>▸ 非選題 2 題占總加權 15%，絕對值得留足 20 分鐘細心書寫！</div></div></div>
+            </section>
+            
+
+<script>
+(function() {
+  const input = document.getElementById("readerSearch");
+  const cntEl = document.getElementById("readerCount");
+  const blocks = Array.from(document.querySelectorAll("section.unit-block, section.sec-card"));
+  if (input && blocks.length) {
+    input.addEventListener("input", () => {
+      const kw = input.value.trim().toLowerCase();
+      let shown = 0;
+      blocks.forEach((el) => {
+        const hit = !kw || el.textContent.toLowerCase().includes(kw);
+        el.classList.toggle("hidden-by-filter", !hit);
+        if (hit) shown++;
+      });
+      if (cntEl) cntEl.textContent = kw ? `找到 ${shown} 節` : "";
+    });
+  }
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("../sw.js").catch(() => {});
+  }
+})();
+</script>
+
+</body>
+</html>

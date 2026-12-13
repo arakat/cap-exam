@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>國中會考全範圍重點筆記｜社會科（48 單元）</title>
+<style>
+@page { size: A4; margin: 13mm 11mm; }
+body {
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  color: #1e293b; font-size: 11px; line-height: 1.5; margin: 0;
+}
+.cover {
+  background: #c2410c; color: #fff;
+  padding: 20px 22px; border-radius: 14px; border: 2.5px solid #1e293b; margin-bottom: 12px;
+}
+.cover h1 { margin: 0 0 6px; font-size: 22px; }
+.cover p { margin: 0; font-size: 11.8px; opacity: 0.96; }
+.toc-box {
+  border: 2px solid #1e293b; border-radius: 12px; padding: 12px 14px;
+  background: #fffdf6; margin-bottom: 14px; break-inside: avoid;
+}
+.toc-box h2 { margin: 0 0 8px; font-size: 14px; color: #c2410c; }
+.toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; }
+.toc-item { display: flex; align-items: center; gap: 6px; font-size: 10.2px; padding: 2px 0; border-bottom: 1px dashed #e2e8f0; }
+.toc-num {
+  background: #ffedd5; color: #c2410c; font-weight: 900; padding: 1px 5px;
+  border-radius: 5px; border: 1px solid #c2410c; flex-shrink: 0; font-size: 9.5px;
+}
+.toc-title { font-weight: 800; color: #0f172a; }
+.toc-grp { margin-left: auto; font-size: 9px; color: #64748b; flex-shrink: 0; }
+.group-banner {
+  font-size: 15.5px; font-weight: 900; padding: 7px 13px;
+  border: 2px solid #1e293b; border-radius: 10px; margin: 12px 0 9px; page-break-after: avoid;
+}
+.unit-block {
+  border: 1.8px solid #1e293b; border-radius: 12px; padding: 10px 12px;
+  margin-bottom: 10px; background: #fffef9; break-inside: avoid;
+}
+.u-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.u-num {
+  width: 27px; height: 27px; border-radius: 8px; border: 1.8px solid #1e293b; background: #fde68a;
+  display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; flex-shrink: 0;
+}
+.u-head h3 { margin: 0; font-size: 14px; font-weight: 900; }
+.u-meta { font-size: 10px; color: #475569; }
+.badge { padding: 1px 6px; border-radius: 99px; border: 1px solid #1e293b; font-weight: 800; }
+.badge.hot { background: #fde68a; }
+.u-focus { font-size: 10.8px; margin-bottom: 6px; background: #eff6ff; padding: 5px 8px; border-radius: 6px; }
+.two-col { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; margin-bottom: 6px; }
+.col-box { border-radius: 8px; padding: 6px 8px; border: 1.2px solid #cbd5e1; }
+.col-box.ok { background: #f0fdf4; border-color: #86efac; }
+.col-box.trap { background: #fff1f2; border-color: #fda4af; color: #881337; }
+.col-box ul { margin: 3px 0 0; padding-left: 14px; }
+.col-box li { margin-bottom: 2px; }
+.notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mini-note {
+  background-color: #fffdf4;
+  border: 1.3px solid #94a3b8; border-left: 3.5px solid #c2410c; border-radius: 8px; padding: 6px 8px;
+}
+.mn-title { font-weight: 900; font-size: 10.8px; margin-bottom: 3px; color: #c2410c; }
+.mn-body { font-size: 9.8px; color: #334155; }
+.mn-sticky { margin-top: 4px; font-size: 9.5px; font-weight: 800; background: #fef08a; padding: 2px 6px; border-radius: 4px; display: inline-block; }
+
+/* === 極速手機／iPad 閱讀最佳化 === */
+html { scroll-behavior: smooth; }
+body {
+  max-width: 960px;
+  margin: 0 auto !important;
+  padding: 66px 14px 48px !important;
+  background: #edf4fb;
+  font-size: 14.5px !important;
+  line-height: 1.68 !important;
+  -webkit-text-size-adjust: 100%;
+}
+.reader-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 999;
+  background: rgba(15, 23, 42, 0.96);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  padding: max(8px, env(safe-area-inset-top)) 12px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-bottom: 2px solid #0284c7;
+}
+.reader-bar a, .reader-bar button {
+  flex-shrink: 0;
+  white-space: nowrap;
+  border: 1.5px solid #334155;
+  background: #1e293b;
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.reader-bar .r-home { background: #fde68a; color: #0f172a; border-color: #0f172a; }
+.reader-bar .r-pdf { background: #0284c7; color: #fff; border-color: #38bdf8; }
+.reader-search {
+  flex: 1 1 130px;
+  min-width: 110px;
+  max-width: 240px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #64748b;
+  background: #fff;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 700;
+  outline: none;
+}
+.toc-item-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 4px;
+  border-bottom: 1px dashed #cbd5e1;
+  border-radius: 6px;
+}
+.toc-item-link:active, .toc-item-link:hover { background: #fef9c3; }
+.u-head h3 { font-size: 17px !important; }
+.u-meta, .u-kicker { font-size: 12.5px !important; }
+.u-focus, .col-box, .mn-title, .mn-body, .a2-q, .f-title, .f-note, table.ref-tbl { font-size: 13.5px !important; }
+.f-eq { font-size: 13.5px !important; padding: 5px 9px !important; word-break: break-word; }
+.mn-sticky, .badge, .sec-tag { font-size: 12px !important; }
+.sec-head { font-size: 15.5px !important; }
+.toc-item, .toc-item-link { font-size: 13px !important; }
+.verb-grid { font-size: 12.5px !important; }
+.unit-block, .sec-card { scroll-margin-top: 72px; }
+.hidden-by-filter { display: none !important; }
+
+@media (max-width: 720px) {
+  .toc-grid, .two-col, .notes-grid, .f-grid { grid-template-columns: 1fr !important; }
+  .verb-grid { grid-template-columns: 1fr 1fr !important; }
+  .cover h1 { font-size: 19px !important; }
+  .cover p { font-size: 13px !important; }
+}
+@media (max-width: 440px) {
+  .verb-grid { grid-template-columns: 1fr !important; }
+}
+@media print {
+  .reader-bar { display: none !important; }
+  body { max-width: none !important; padding: 0 !important; background: #fff !important; font-size: 10.6px !important; line-height: 1.5 !important; }
+  .toc-grid, .two-col, .notes-grid, .f-grid { grid-template-columns: 1fr 1fr !important; }
+}
+
+</style>
+</head>
+<body>
+<div class="reader-bar">
+  <a class="r-home" href="../index.html">⬅️ 雙館首頁</a>
+  <input id="readerSearch" class="reader-search" type="search" placeholder="🔍 頁內快搜公式／單元..." />
+  <span id="readerCount" style="font-size:12px;color:#fde68a;font-weight:800;flex-shrink:0"></span>
+  <button type="button" onclick="window.print()">🖨️ 列印</button>
+  <a class="r-pdf" href="../handbooks/cap_std_social.pdf" target="_blank">📥 下載 PDF</a>
+</div>
+
+  <div class="cover">
+    <h1>[社] 國中教育會考全範圍重點筆記｜社會科（全 48 單元）</h1>
+    <p>108 課綱分科極速輕量 A4 手冊・包含必考核心觀念、最常選錯想法排雷與重點圖解筆記｜互動刷題＆語音請開啟「國中會考總複習互動網」</p>
+  </div>
+  <div class="toc-box">
+    <h2>■ 社會科 48 單元速查總目錄</h2>
+    <div class="toc-grid"><a class="toc-item-link" href="#u1"><span class='toc-num'>01</span><span class='toc-title'>★ 史前文化與原住民族</span><span class='toc-grp'>社會・歷史</span></a><a class="toc-item-link" href="#u2"><span class='toc-num'>02</span><span class='toc-title'>★ 大航海時代各方勢力</span><span class='toc-grp'>社會・歷史</span></a><a class="toc-item-link" href="#u3"><span class='toc-num'>03</span><span class='toc-title'>原住民族與外來者的互動</span><span class='toc-grp'>社會・歷史</span></a><a class="toc-item-link" href="#u4"><span class='toc-num'>04</span><span class='toc-title'>清帝國時期的行政治理</span><span class='toc-grp'>社會・歷史</span></a><a class="toc-item-link" href="#u5"><span class='toc-num'>05</span><span class='toc-title'>★ 清帝國時期的農商發展</span><span class='toc-grp'>社會・歷史</span></a><a class="toc-item-link" href="#u6"><span class='toc-num'>06</span><span class='toc-title'>★ 清帝國時期的社會文化</span><span class='toc-grp'>社會・歷史</span></a><a class="toc-item-link" href="#u7"><span class='toc-num'>07</span><span class='toc-title'>★ 日治時期的統治政策</span><span class='toc-grp'>社會・歷史</span></a><a class="toc-item-link" href="#u8"><span class='toc-num'>08</span><span class='toc-title'>★ 日治時期的經濟發展</span><span class='toc-grp'>社會・歷史</span></a><a class="toc-item-link" href="#u9"><span class='toc-num'>09</span><span class='toc-title'>★ 日治時期的社會文化</span><span class='toc-grp'>社會・歷史</span></a><a class="toc-item-link" href="#u10"><span class='toc-num'>10</span><span class='toc-title'>★ 戰後的政治、兩岸與經濟</span><span class='toc-grp'>社會・歷史</span></a><a class="toc-item-link" href="#u11"><span class='toc-num'>11</span><span class='toc-title'>★ 商周至秦漢的國家與制度</span><span class='toc-grp'>社會・歷史</span></a><a class="toc-item-link" href="#u12"><span class='toc-num'>12</span><span class='toc-title'>★ 魏晉南北朝與隋唐的交流</span><span class='toc-grp'>社會・歷史</span></a><a class="toc-item-link" href="#u13"><span class='toc-num'>13</span><span class='toc-title'>★ 宋元商業與明清海禁</span><span class='toc-grp'>社會・歷史</span></a><a class="toc-item-link" href="#u14"><span class='toc-num'>14</span><span class='toc-title'>★ 晚清變局與清末自強改革</span><span class='toc-grp'>社會・歷史</span></a><a class="toc-item-link" href="#u15"><span class='toc-num'>15</span><span class='toc-title'>★ 中華民國建立與戰後東亞</span><span class='toc-grp'>社會・歷史</span></a><a class="toc-item-link" href="#u16"><span class='toc-num'>16</span><span class='toc-title'>★ 古希臘羅馬與三大宗教</span><span class='toc-grp'>社會・歷史</span></a><a class="toc-item-link" href="#u17"><span class='toc-num'>17</span><span class='toc-title'>★ 中古歐洲、文藝復興與宗教改革</span><span class='toc-grp'>社會・歷史</span></a><a class="toc-item-link" href="#u18"><span class='toc-num'>18</span><span class='toc-title'>★ 地理大發現與啟蒙革命</span><span class='toc-grp'>社會・歷史</span></a><a class="toc-item-link" href="#u19"><span class='toc-num'>19</span><span class='toc-title'>★ 工業革命與新帝國主義</span><span class='toc-grp'>社會・歷史</span></a><a class="toc-item-link" href="#u20"><span class='toc-num'>20</span><span class='toc-title'>★ 兩次世界大戰與冷戰格局</span><span class='toc-grp'>社會・歷史</span></a><a class="toc-item-link" href="#u21"><span class='toc-num'>01</span><span class='toc-title'>★ 位置、地圖與座標系統</span><span class='toc-grp'>社會・地理</span></a><a class="toc-item-link" href="#u22"><span class='toc-num'>02</span><span class='toc-title'>★ 臺灣的地形與海岸</span><span class='toc-grp'>社會・地理</span></a><a class="toc-item-link" href="#u23"><span class='toc-num'>03</span><span class='toc-title'>★ 臺灣的氣候與水文</span><span class='toc-grp'>社會・地理</span></a><a class="toc-item-link" href="#u24"><span class='toc-num'>04</span><span class='toc-title'>★ 臺灣的人口與聚落</span><span class='toc-grp'>社會・地理</span></a><a class="toc-item-link" href="#u25"><span class='toc-num'>05</span><span class='toc-title'>★ 臺灣的產業與區域特色</span><span class='toc-grp'>社會・地理</span></a><a class="toc-item-link" href="#u26"><span class='toc-num'>06</span><span class='toc-title'>環境保育與臺灣地名文化</span><span class='toc-grp'>社會・地理</span></a><a class="toc-item-link" href="#u27"><span class='toc-num'>07</span><span class='toc-title'>★ 中國的地形、氣候與人口</span><span class='toc-grp'>社會・地理</span></a><a class="toc-item-link" href="#u28"><span class='toc-num'>08</span><span class='toc-title'>★ 中國的產業、區域與轉型</span><span class='toc-grp'>社會・地理</span></a><a class="toc-item-link" href="#u29"><span class='toc-num'>09</span><span class='toc-title'>★ 東北亞（日本與朝鮮半島）</span><span class='toc-grp'>社會・地理</span></a><a class="toc-item-link" href="#u30"><span class='toc-num'>10</span><span class='toc-title'>★ 東南亞與南亞</span><span class='toc-grp'>社會・地理</span></a><a class="toc-item-link" href="#u31"><span class='toc-num'>11</span><span class='toc-title'>★ 西亞與北非（伊斯蘭世界）</span><span class='toc-grp'>社會・地理</span></a><a class="toc-item-link" href="#u32"><span class='toc-num'>12</span><span class='toc-title'>★ 漠南非洲</span><span class='toc-grp'>社會・地理</span></a><a class="toc-item-link" href="#u33"><span class='toc-num'>13</span><span class='toc-title'>★ 歐洲與俄羅斯</span><span class='toc-grp'>社會・地理</span></a><a class="toc-item-link" href="#u34"><span class='toc-num'>14</span><span class='toc-title'>★ 北美洲（美國與加拿大）</span><span class='toc-grp'>社會・地理</span></a><a class="toc-item-link" href="#u35"><span class='toc-num'>15</span><span class='toc-title'>★ 中南美洲</span><span class='toc-grp'>社會・地理</span></a><a class="toc-item-link" href="#u36"><span class='toc-num'>16</span><span class='toc-title'>★ 大洋洲、兩極與全球化議題</span><span class='toc-grp'>社會・地理</span></a><a class="toc-item-link" href="#u37"><span class='toc-num'>01</span><span class='toc-title'>★ 自我成長、家庭與學校</span><span class='toc-grp'>社會・公民</span></a><a class="toc-item-link" href="#u38"><span class='toc-num'>02</span><span class='toc-title'>★ 社區、部落與多元文化</span><span class='toc-grp'>社會・公民</span></a><a class="toc-item-link" href="#u39"><span class='toc-num'>03</span><span class='toc-title'>★ 社會規範、人權與平等</span><span class='toc-grp'>社會・公民</span></a><a class="toc-item-link" href="#u40"><span class='toc-num'>04</span><span class='toc-title'>★ 社會安全制度與公共意見</span><span class='toc-grp'>社會・公民</span></a><a class="toc-item-link" href="#u41"><span class='toc-num'>05</span><span class='toc-title'>★ 國家組成、民主與中央政府</span><span class='toc-grp'>社會・公民</span></a><a class="toc-item-link" href="#u42"><span class='toc-num'>06</span><span class='toc-title'>★ 地方政府、選舉與政黨政治</span><span class='toc-grp'>社會・公民</span></a><a class="toc-item-link" href="#u43"><span class='toc-num'>07</span><span class='toc-title'>★ 憲法、依法行政與行政救濟</span><span class='toc-grp'>社會・公民</span></a><a class="toc-item-link" href="#u44"><span class='toc-num'>08</span><span class='toc-title'>★ 民法契約、侵權與權利救濟</span><span class='toc-grp'>社會・公民</span></a><a class="toc-item-link" href="#u45"><span class='toc-num'>09</span><span class='toc-title'>★ 刑法、兒少保護與少年事件處理</span><span class='toc-grp'>社會・公民</span></a><a class="toc-item-link" href="#u46"><span class='toc-num'>10</span><span class='toc-title'>★ 機會成本、需求供給與價格機能</span><span class='toc-grp'>社會・公民</span></a><a class="toc-item-link" href="#u47"><span class='toc-num'>11</span><span class='toc-title'>★ 分工貿易、比較利益與匯率</span><span class='toc-grp'>社會・公民</span></a><a class="toc-item-link" href="#u48"><span class='toc-num'>12</span><span class='toc-title'>★ 貨幣、理財、勞動權益與全球化</span><span class='toc-grp'>社會・公民</span></a></div>
+  </div>
+  <div class="group-banner" style="background:#ffedd5;border-left:6px solid #c2410c">[社] 社會・歷史</div>
+            <section class="unit-block" id="u1">
+              <div class="u-head">
+                <span class="u-num">1</span>
+                <div>
+                  <h3>史前文化與原住民族</h3>
+                  <div class="u-meta">1上 歷史 L1 ｜ <span class="badge hot">會考 10 年 8 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考「沒有文字」叫史前時代、同一考古地層出土多物要看「最進步的那一樣」判斷時代，以及平埔族（母系／遷徙漢化）與高山族祭典。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>史前時代＝沒有文字記載，靠「考古遺址」認識；舊石器（打製石器、已知用火、無農耕陶器）：臺東長濱文化、臺南左鎮人</li><li>新石器（磨製石器、燒製陶器、開始農耕）：大坌坑（粗繩紋陶）、圓山（貝塚）、卑南（石板棺、玉器）</li><li>金屬器（會煉鐵、與海外貿易）：新北「十三行文化」（出土煉鐵爐、中國銅錢、瑪瑙玻璃珠！）</li><li>考古地層鐵律：同一層挖到石器＋陶器＋鐵器，要以「最進步的（鐵器）」判定為金屬器時代；有文字的就不是史前！</li><li>原住民族屬「南島語族」（語言分布最北端就是台灣）；賽夏族矮靈祭、達悟族飛魚祭、布農族打耳祭、排灣／魯凱貴族階級</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為金屬器時代就不使用石器和陶器了（錯！十三行文化仍用陶器石器，判斷時代要看『最進步的技術』！）</li><li>看到十三行文化挖出中國唐代銅錢，就以為當時台灣已經被中國統治或進入歷史時代（錯！那是海外貿易交換來的！）</li><li>把「圓山文化（貝塚）」和「卑南文化（石板棺、玉器）」張冠李戴</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 臺灣五大史前文化地圖與口訣</div><div class='mn-body'><b>長濱文化（舊石器）</b>：臺東八仙洞：打製石器、已知用火（採集漁獵、無農耕無陶器）<br/><b>大坌坑（新石器早）</b>：粗繩紋陶、開始農業與磨製石器（分布全台沿海河口）<br/><b>圓山＆卑南（新石器）</b>：圓山＝貝塚；卑南＝石板棺、玉器（展現定居聚落與工藝）<br/><b>十三行（金屬器）</b>：新北八里：會煉鐵、煉鐵作坊（有外來中國銅錢與玻璃珠）</div><div class='mn-sticky'>▸ 南島語族分布：北起臺灣、南至紐西蘭、西達馬達加斯加、東至復活節島</div></div><div class='mini-note'><div class='mn-title'>[筆記] 看地層出土物判斷時代</div><div class='mn-body'><b>卑南文化展（新石器）會看到</b>：✔ 磨製石器、陶罐、精美玉玦與玉環；✔ 石板棺（俯身／仰身葬陪葬玉器）；✘ 不會出現鐵製農具、銅錢、甲骨文<br/><b>十三行文化（金屬器）會看到</b>：✔ 鐵刀、鐵渣、煉鐵爐（自行煉鐵技術！）；✔ 外來中國銅錢、瑪瑙與玻璃珠（海外貿易）；✔ 同時仍保留陶罐與石器（工具不會一夕全汰換）</div><div class='mn-sticky'>▸ 記住：打製＝舊石器；磨製＋陶＋農耕＝新石器；煉鐵＝金屬器</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u2">
+              <div class="u-head">
+                <span class="u-num">2</span>
+                <div>
+                  <h3>大航海時代各方勢力</h3>
+                  <div class="u-meta">1上 歷史 L2 ｜ <span class="badge hot">會考 10 年 6 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考荷蘭東印度公司（VOC）據台南（熱蘭遮城、普羅民遮城）、西班牙據北台灣（聖薩爾瓦多城、聖多明哥城）、以及鄭成功與鄭經時期的軍屯與轉口貿易。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>1624 年荷蘭人從澎湖轉進大員（臺南安平），建「熱蘭遮城（安平古堡）」與「普羅民遮城（赤崁樓）」，展開 38 年統治（1624～1662）</li><li>1626 年西班牙占基隆（聖薩爾瓦多城）、淡水（聖多明哥城＝紅毛城前身），目的在對抗荷蘭與赴中國／日本傳教貿易；1642 年被荷蘭趕走！</li><li>荷蘭時期台灣是東亞轉口貿易中心：出口台灣「鹿皮（銷日本）、蔗糖（銷日本與波斯）」，轉運中國生絲瓷器與南洋香料</li><li>荷蘭招募漢人來台開墾（耕牛、農具），土地全歸公司（王田）；以「新港文書」（羅馬拼音拼寫西拉雅語）傳教簽契約，1652 年爆發郭懷一事件</li><li>1661～1662 鄭成功攻台驅荷（改大員為安平、設承天府）；鄭經（陳永華輔政）建全台首座「孔廟」、實行「寓兵於農（軍屯）」、與英國東印度公司簽通商條約並走私抗清海禁</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>搞混荷蘭與西班牙據點：荷蘭一開始就在「南部（臺南）」、西班牙在「北部（基隆、淡水）」，後來荷蘭才北上趕走西班牙！</li><li>以為「新港文書」是漢字或西班牙文寫的（錯！是荷蘭傳教士用『羅馬字母』拼寫平埔族西拉雅語，一直用到清代簽土地契約！）</li><li>以為全台第一座孔廟是清朝蓋的（錯！是鄭經時期陳永華在臺南建的「全臺首學」！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 17 世紀大航海時代臺灣三大階段</div><div class='mn-body'><b>荷蘭占南臺（38年）</b>：建熱蘭遮城、出口鹿皮蔗糖、創「新港文書」、郭懷一事件<br/><b>西班牙占北臺（16年）</b>：占基隆、淡水建城傳教；1642 年遭荷蘭驅逐<br/><b>鄭成功驅荷入臺（22年）</b>：反清復明、軍屯拓墾（左營／新營）、陳永華建孔廟、與英通商<br/><b>施琅攻臺入清版圖</b>：澎湖海戰敗鄭克塽，1684 年正式設臺灣府隸屬福建省</div><div class='mn-sticky'>▸ 看到地名「○○營」（左營、新營、林鳳營）＝鄭氏軍屯遺址！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 荷蘭 vs 鄭氏時期特色對照</div><div class='mn-body'><b>荷蘭統治時期（1624～1662）</b>：統治單位：荷蘭東印度公司（VOC）；經濟：轉口貿易、出口鹿皮與蔗糖、招漢人墾殖（王田）；文化：基督新教、新港文書（羅馬拼音）<br/><b>鄭氏治臺時期（1662～1683）</b>：目標：反清復明（改熱蘭遮城為安平鎮）；經濟：軍屯自給（官田／私田／營盤田）、與英日東南亞貿易；文化：陳永華建全台首座孔廟、設學校辦科舉</div><div class='mn-sticky'>▸ 荷蘭賣「鹿皮、糖」；清末開港賣「茶、糖、樟腦」；日治賣「米、糖」！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u3">
+              <div class="u-head">
+                <span class="u-num">3</span>
+                <div>
+                  <h3>原住民族與外來者的互動</h3>
+                  <div class="u-meta">1上 歷史 L3 ｜ <span class="badge ">會考 10 年 4 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考荷蘭「贌社制度」、清代「熟番（納稅服勞役）vs 生番（劃界封山）」、牡丹社事件後改採開山撫番，以及平埔族土地流失原因。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>荷蘭時期：先用武力征服麻豆社，再召開「地方會議」分封長老權杖，並採「贌社制度」（漢商投標取得與原住民獨家交易鹿皮權）</li><li>清代前期：把原住民分為「熟番」（納稅服役，多平埔族）、「生番」（住山區，不納稅）；為防漢番衝突設「番界（土牛溝／紅線）」禁止漢人越界入山</li><li>平埔族土地流失：清代漢人透過通婚、租佃（漢人出錢租地開墾）、詐騙或強占取得土地，迫使西部平埔族集體遷徙至「埔里盆地」或花東</li><li>1874 年「牡丹社事件」（琉球船民遇難、日本出兵恆春）→ 清廷驚覺無主地危機，派「沈葆楨」廢除渡臺禁令與劃界封山，改採「開山撫番」修築北中南三路通往後山！</li><li>日治時期：對原住民實施「理蕃政策」（隘勇線、沒收槍枝、集團移住），引發 1930 年莫那・魯道「霧社事件」</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為清朝「劃界封山」真的成功保護了原住民土地（錯！漢人偷越番界嚴重，土牛界線不斷往東移動！）</li><li>搞混清代「開山撫番（沈葆楨，1874 牡丹社事件後）」與日治「五年理蕃計畫（佐久間左馬太）」！</li><li>以為「贌社制度」是清朝才有的（源自荷蘭時期，清代延續演變）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 各時期政權對原住民政策演變</div><div class='mn-body'><b>地方會議＋贌社＋新港文書</b>：武力服麻豆社、招標獨占鹿皮貿易、羅馬字傳教<br/><b>劃界封山（土牛溝）</b>：分熟番／生番，禁漢越界；但漢人仍漸進取得平埔土地<br/><b>開山撫番（1874 沈葆楨）</b>：牡丹社事件後開三路入後山、設番學堂（劉銘傳）<br/><b>理蕃政策→霧社事件</b>：設隘勇線、禁出草獵槍、集團移住；1930 霧社事件</div><div class='mn-sticky'>▸ 土地契約留「番仔契（新港文書）」＝漢人與平埔族互動實證</div></div><div class='mini-note'><div class='mn-title'>[筆記] 原住民族面臨的土地與文化變遷</div><div class='mn-body'><b>鹿場變農田</b>：漢人大量開墾水田（破壞原本平埔族狩獵場）<br/><b>租佃與借貸</b>：漢人以租地或高利貸典當（土地所有權逐漸落入漢人手中）<br/><b>集體遷徙</b>：從西部平原遷入內山（南投埔里盆地、宜蘭、花東）</div><div class='mn-sticky'>▸ 戰後 1994 年修憲正式將「山胞」正名為「原住民」</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u4">
+              <div class="u-head">
+                <span class="u-num">4</span>
+                <div>
+                  <h3>清帝國時期的行政治理</h3>
+                  <div class="u-meta">1上 歷史 L4 ｜ <span class="badge ">會考 10 年 4 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考施琅《恭陳臺灣棄留疏》、渡臺禁令（禁攜眷→羅漢腳多、男女比例失衡）、行政區劃隨拓墾與事件演變，以及清末沈葆楨與劉銘傳現代化建設。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>1684 年清廷採納施琅建議將台灣納入版圖（隸屬福建省），設「一府三縣」（臺灣府＋臺灣、鳳山、諸羅縣），採消極「為防臺而治臺」政策</li><li>渡臺禁令：須辦照、禁攜家眷 → 造成單身男子（羅漢腳）多、社會動盪；至 1875 年沈葆楨才徹底廢除！</li><li>行政區演變口訣：一府三縣（1684）→ 朱一貴事件後增設彰化縣、淡水廳 → 吳沙開蘭後設噶瑪蘭廳 → 牡丹社事件後沈葆楨增設「臺北府」（北重心崛起！）→ 清法戰爭後 1885 年「臺灣建省」（首任巡撫劉銘傳）！</li><li>沈葆楨建設（1874 牡丹社後）：億載金城（二鯤鯓砲臺）、廢渡臺禁令、開山撫番、設臺北府、建延平郡王祠</li><li>劉銘傳現代化建設（1885 建省後）：基隆到新竹「鐵路」（全台最早）、新式郵政電報、電燈、西學堂、清賦（增加稅收）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>把「臺灣建省（1885）」的原因搞錯：牡丹社事件（1874）後設的是「臺北府」（沈葆楨）；『清法戰爭（1884～1885）』法軍封鎖台灣攻基隆淡水後，才正式「建省」（首任巡撫劉銘傳）！</li><li>搞混沈葆楨與劉銘傳的建設：蓋億載金城、廢渡臺禁令＝沈葆楨；蓋鐵路、電報、郵政、電燈＝劉銘傳！</li><li>以為清朝一開始就設了「臺北府」（錯！早期重心在台南，直到清末北部茶與樟腦起飛＋牡丹社事件後，1875 年才設臺北府！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 清代治臺四大轉折點時間軸</div><div class='mn-body'><b>設臺灣府（一府三縣）</b>：隸屬福建、頒渡臺禁令、劃界封山（消極防臺）<br/><b>開港通商（四大港）</b>：英法聯軍後開安平、淡水、打狗、雞籠 → 北部茶樟腦崛起<br/><b>牡丹社事件 → 沈葆楨</b>：廢禁令、開山撫番、建億載金城、增設臺北府<br/><b>清法戰爭 → 建省（劉銘傳）</b>：首任臺灣巡撫：鐵路、電報、郵政、西學堂、清賦</div><div class='mn-sticky'>▸ 沈葆楨＝億載金城＋臺北府＋開山撫番；劉銘傳＝首任巡撫＋鐵路郵電</div></div><div class='mini-note'><div class='mn-title'>[筆記] 沈葆楨 vs 劉銘傳超級比一比</div><div class='mn-body'><b>沈葆楨（1874 牡丹社事件後）</b>：身分：欽差大臣（此時尚未建省）；國防：興建臺南「億載金城」；行政：增設臺北府、廢除渡臺禁令<br/><b>劉銘傳（1885 清法戰爭後）</b>：身分：臺灣建省首任「臺灣巡撫」；交通：興建基隆—新竹鐵路、新式郵政、電報；教育：設西學堂、電報學堂、番學堂</div><div class='mn-sticky'>▸ 渡臺禁令禁攜眷 → 導致「有唐山公，無唐山媽」與羅漢腳現象</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u5">
+              <div class="u-head">
+                <span class="u-num">5</span>
+                <div>
+                  <h3>清帝國時期的農商發展</h3>
+                  <div class="u-meta">1上 歷史 L5 ｜ <span class="badge hot">會考 10 年 7 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考清代合資開墾（墾號，如金廣福）、商業行郊（對大陸貿易）、1860 開港四大港口（安平、淡水、打狗、雞籠），以及開港後「北部（茶、樟腦）崛起超越南部（糖）」。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>清代三大民間／官民水利：北部「瑠公圳（台北）」、中部「八堡圳（彰化，施世榜）」、南部「曹公圳（高雄鳳山，曹謹）」→ 稻米產量大增！</li><li>清代前期對中國大陸貿易：台灣賣「米、糖」，買大陸「紡織品、日常用品」；商人組成同業公會「郊（行郊）」；出現三大港市「一府（臺南）二鹿（鹿港）三艋舺（萬華）」</li><li>1860 年英法聯軍《北京條約》後台灣「開港通商」，開放四港：安平、打狗（高雄）、淡水、雞籠（基隆）</li><li>開港後三大出口商品：「茶葉（北部丘陵，銷歐美，烏龍茶！）」、「樟腦（中部山區／北部，做賽璐珞膠片與火藥）」、「蔗糖（南部）」</li><li>開港重大影響：①外商來台設「洋行」（如德記、英商德記、寶順），傳統「郊」式微 ②北部（大稻埕、淡水）因茶葉與樟腦暴富，政治經濟重心正式北移！③西方傳教士來台（馬偕在北、馬雅各在南）！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>把「嘉南大圳」當成清代水利工程（錯！嘉南大圳是『日治時期』八田與一建的！清代是瑠公圳、八堡圳、曹公圳！）</li><li>把「郊（行郊）」跟「洋行」搞混：『郊』是清代前期跟中國大陸做生意的台灣商人公會；『洋行』是 1860 開港後歐美外商設的貿易公司！</li><li>以為開港後台灣北部經濟起飛靠的是「蔗糖」（錯！蔗糖在南部！北部靠的是『茶葉』與『樟腦』！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 1860 開港通商前後大對比</div><div class='mn-body'><b>開港前（1684～1860）</b>：貿易對象：主要與「中國大陸」對渡；出口主力：稻米、蔗糖（南台灣強勢）；商業組織：本土商人公會「郊（行郊）」<br/><b>開港後（1860～1895）</b>：貿易對象：納入「世界貿易體系（歐美日）」；出口主力：「茶葉、樟腦（北）」＋ 蔗糖（南）；商業組織：歐美「洋行」進駐、傳統郊衰落</div><div class='mn-sticky'>▸ 清代三大水圳：北瑠公、中八堡、南曹公（嘉南大圳是日治！）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 清末來臺傳教士與醫療教育貢獻</div><div class='mn-body'><b>北部：馬偕（加拿大長老教會）</b>：據點：淡水（娶台灣妻張聰明）；醫療：滬尾偕醫館（今馬偕醫院前身），幫人拔牙行醫；教育：牛津學堂（理學堂大書院）、淡水女學堂（全台最早女子學校！）<br/><b>南部：馬雅各＆巴克禮（英國長老教會）</b>：據點：臺南府城；馬雅各：設看西街醫館（今新樓醫院前身，全台首座西醫館）；巴克禮：創辦《臺灣府城教會報》（全台第一份報紙，白話字印刷！）</div><div class='mn-sticky'>▸ 「北馬偕（淡水）、南馬雅各＆巴克禮（臺南）」</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u6">
+              <div class="u-head">
+                <span class="u-num">6</span>
+                <div>
+                  <h3>清帝國時期的社會文化</h3>
+                  <div class="u-meta">1上 歷史 L6 ｜ <span class="badge hot">會考 10 年 6 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考清代移墾社會「三年一小反、五年一大亂」（朱一貴、林爽文、戴潮春）、原鄉信仰與在地有應公／媽祖信仰，以及從「唐山祖」轉為「開臺祖」的定居本土認同。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>三大民變（反抗官府貪腐）：朱一貴（康熙）、林爽文（乾隆，規模最大！）、戴潮春（同治）</li><li>分類械鬥（民間因水源、土地、祖籍利益衝突）：閩粵械鬥、泉漳械鬥（頂下郊拚）→ 促使同鄉更團結、形成防禦聚落</li><li>原鄉信仰（依祖籍分）：泉州→保生大帝、清水祖師；漳州→開漳聖王；客家→三山國王、義民爺（在地形成！）</li><li>跨族群共同信仰：媽祖（航海護佑）、土地公（保佑農作土地）、王爺（驅瘟疫）、有應公／大眾爺（祭祀無主羅漢腳孤魂）</li><li>社會轉型（土著化／在地化）：早期祭祀大陸祖先「唐山祖」→ 後來落地生根，改以共同來台第一代祖先組成「開臺祖」宗族，並興建書院（如藍田、磺溪）培養科舉士紳（如霧峰林家、板橋林家）！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>把「民變（反官府）」跟「分類械鬥（民間族群互打）」混為一談！林爽文是民變；漳泉械鬥、閩粵械鬥才是分類械鬥！</li><li>以為「義民爺」是從廣東原鄉帶來的神明（錯！義民爺是在林爽文等動亂中保鄉衛土犧牲的客籍先民，是台灣『本土形成』的信仰！三山國王才是原鄉神！）</li><li>搞反「唐山祖」與「開臺祖」的先後順序：早期不穩定祭「唐山祖」（無血緣關係，出錢湊份子）→ 後來定居穩定才祭有真實血緣的「開臺祖」！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 清代神明信仰地圖（會考超愛考！）</div><div class='mn-body'><b>泉州人原鄉神</b>：保生大帝、清水祖師（台北大龍峒保安宮、三峽祖師廟）<br/><b>漳州人原鄉神</b>：開漳聖王（宜蘭、桃園、內湖常見）<br/><b>客家人信仰</b>：三山國王（原鄉）＋義民爺（本土）（新竹新埔義民廟）<br/><b>全臺共同信仰</b>：媽祖、土地公、王爺、有應公（無祖籍之分；有應公祭孤魂）</div><div class='mn-sticky'>▸ 三大民變：朱一貴、林爽文（最大，諸羅改嘉義）、戴潮春</div></div><div class='mini-note'><div class='mn-title'>[筆記] 移墾社會 → 定居社會（土著化）</div><div class='mn-body'><b>清代前期（移墾社會）</b>：渡臺禁令造成男多女少、單身「羅漢腳」充斥；宗族：祭祀「唐山祖」（同姓集資，無親血緣）；特徵：民變與分類械鬥頻仍、尚武好鬥<br/><b>清代中後期（土著化定居）</b>：落地生根、族群認同逐漸由原鄉轉向臺灣本地；宗族：改祭「開臺祖」（真實血緣家族）；特徵：豪族興書院重科舉，文治士紳穩定社會</div><div class='mn-sticky'>▸ 唐山祖（前）→ 開臺祖（後）＝台灣土著化最佳指標！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u7">
+              <div class="u-head">
+                <span class="u-num">7</span>
+                <div>
+                  <h3>日治時期的統治政策</h3>
+                  <div class="u-meta">1下 歷史 L1 ｜ <span class="badge hot">會考 10 年 10 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考乙未割台（臺灣民主國）、前期武裝抗日（噍吧哖／西來庵事件為漢人最後大型武裝抗日）、三階段時期總督特色（田健治郎首任文官總督）與皇民化四大運動。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>1895 年甲午戰敗《馬關條約》割臺 → 台灣人成立「臺灣民主國」（總統唐景崧、藍地黃虎旗），不久失敗進入 50 年日治（1895～1945）</li><li>總督專權基礎：「六三法」（總督集行政、立法、司法、軍事大權於一身）；基層控制：「警察制度 ＋ 保甲制度（連坐法）＋ 壯丁團」</li><li>日治三大時期（必背！）：①前期武官總督・無方針主義（1895～1919）：鎮壓抗日、後藤新平生物學原則 ②文官總督・內地延長主義（1919～1937）：受民族自決影響，首任文官總督田健治郎推行同化 ③後期武官總督・皇民化運動（1937～1945）：中日戰爭爆發，把台人變皇民去打仗！</li><li>漢人武裝抗日最後一場大規模事件：1915 年余清芳「噍吧哖事件（西來庵事件）」→ 此後改採「非武裝政治社會運動」（如臺灣文化協會）！</li><li>皇民化運動四大措施（1937～1945）：說國語（國語家庭）、改日本姓名、拜日本神社（廢漢人寺廟）、徵兵（志願兵→徵兵制，台籍日本兵）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>把「內地延長主義（1919～1937，文官總督）」跟「皇民化運動（1937～1945，中日開戰後恢復武官）」時期搞混！改日本姓名、拜神社、當兵都是 1937 之後的『皇民化』！</li><li>以為臺灣民主國真的獨立建國很久（其實是為爭取國際干涉並宣示效忠清廷，短短數月即瓦解！）</li><li>搞混最後一場「漢人」武裝抗日（1915 西來庵／噍吧哖）與「原住民」武裝抗日（1930 霧社事件）！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 日治五十年「三階段統治」全景圖</div><div class='mn-body'><b>前期武官・無方針（～1919）</b>：六三法專權、警察＋保甲、鎮壓武裝抗日（1915 噍吧哖為最後漢人大型起義）<br/><b>中期文官・內地延長（～1937）</b>：受一戰後民族自決影響；首任文官總督田健治郎：同化、日台共學、非武裝自治運動興起<br/><b>後期武官・皇民化（～1945）</b>：中日戰爭爆發：說日語、改日本姓、拜神社、徵兵南進！</div><div class='mn-sticky'>▸ 1895 臺灣民主國（藍地黃虎旗、唐景崧）→ 台灣抗日開端</div></div><div class='mini-note'><div class='mn-title'>[筆記] 武裝抗日 vs 非武裝抗日分水嶺</div><div class='mn-body'><b>前期：武裝抗日（1895～1915）</b>：1895 臺灣民主國與各地義軍抗日；1913 苗栗事件（羅福星，受辛亥革命鼓舞）；1915 噍吧哖／西來庵事件（余清芳，宗教號召、漢人最後大規模武裝抗日）<br/><b>1920 年代：非武裝政治社會運動</b>：林獻堂、蔣渭水發起「臺灣議會設置請願運動」（14 年 15 次）；1921 成立「臺灣文化協會」（辦演講、發行《臺灣民報》啟蒙）；1927 蔣渭水創立「臺灣民眾黨」（台灣第一個合法政黨！）</div><div class='mn-sticky'>▸ 台灣第一政黨＝1927 臺灣民眾黨（蔣渭水）</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u8">
+              <div class="u-head">
+                <span class="u-num">8</span>
+                <div>
+                  <h3>日治時期的經濟發展</h3>
+                  <div class="u-meta">1下 歷史 L2 ｜ <span class="badge hot">會考 10 年 6 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考基礎建設（土地林野調查、專賣制度、縱貫鐵路、基隆高雄港）、米糖相剋與糖業剝削（第一憨種甘蔗給會社磅），以及 1930 年代後南進工業化。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>經濟前期口號（1895～1930s）：「工業日本、農業臺灣」——台灣負責供應「稻米（蓬萊米）」與「蔗糖」給日本本土！</li><li>基礎建設（財政獨立關鍵）：土地與林野調查（清查隱田、擴增國有林地）、人口普查、統一度量衡與幣制（臺灣銀行）、專賣制度（鴉片、樟腦、鹽、菸、酒）</li><li>農業大突破：①「嘉南大圳與烏山頭水庫」（八田與一設計，三年輪作制）②「蓬萊米」（磯永吉培育，符合日本人口味大量外銷）③新式製糖會社（「第一憨，種甘蔗予會社磅」反映蔗農受日本糖廠剝削！）</li><li>交通建設：1908 年「西部縱貫鐵路（基隆—高雄）」全線通車（南北一日生活圈形成！）、擴建基隆港與高雄港</li><li>1930 年代後期轉型：「工業臺灣、農業南洋」（配合南進戰爭！）→ 1934 年完工「日月潭水力發電廠」提供充沛電力，發展鋁、化學、軍需等重工業！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為台灣整個日治 50 年都只搞農業（錯！1930 年代因發動對外戰爭與南進政策，在日月潭發電廠完工後已轉向「工業臺灣、農業南洋」發展軍事工業！）</li><li>把「嘉南大圳」跟清代的八堡圳／曹公圳搞混（嘉南大圳＝日治八田與一！）</li><li>以為「鴉片專賣」是立刻全面禁止吸食（後藤新平採『漸禁政策』：只發牌給老癮君子並由政府專賣，一方面賺龐大專賣收入、一方面讓吸食人數逐年自然減少！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 日治經濟發展：前期農業 → 後期工業</div><div class='mn-body'><b>前期：工業日本、農業臺灣</b>：基礎建設：土地林野調查、專賣制度、臺灣銀行；交通：1908 西部縱貫鐵路、基隆＆高雄港；水利與品種：嘉南大圳（八田與一）、蓬萊米（磯永吉）<br/><b>1930s 後期：工業臺灣、農業南洋</b>：背景：日本發動對華與太平洋戰爭（南進基地）；電力核心：1934 日月潭水力發電廠完工；產業：發展煉鋁、化學肥料、紡織、軍需工業</div><div class='mn-sticky'>▸ 八田與一＝嘉南大圳；磯永吉＝蓬萊米；後藤新平＝調查＋專賣＋保甲</div></div><div class='mini-note'><div class='mn-title'>[筆記] 專賣制度與基礎調查清單</div><div class='mn-body'><b>五大專賣品</b>：鴉片（漸禁）、樟腦、食鹽、菸、酒（佔總督府財政收入極大比例）<br/><b>土地＆林野調查</b>：釐清地權、查出隱田、山林國有化（方便課稅與資本家投資）<br/><b>1908 縱貫鐵路</b>：基隆直達高雄，串聯全島（南北貨運加速、孕育現代時間觀）</div><div class='mn-sticky'>▸ 「第一憨，種甘蔗予會社磅」＝反映日治糖廠對台灣蔗農的剝削</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u9">
+              <div class="u-head">
+                <span class="u-num">9</span>
+                <div>
+                  <h3>日治時期的社會文化</h3>
+                  <div class="u-meta">1下 歷史 L3 ｜ <span class="badge hot">會考 10 年 7 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考日治教育制度不平等（重實業醫農師範、不鼓勵台人唸法政）、1922 日台共學、衛生與守時現代化生活，以及美術（陳澄波、黃土水）與新文學（賴和）。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>初等教育差別待遇：日本人讀「小學校」、台灣漢人讀「公學校」、原住民讀「蕃人公學校（蕃童教育所）」→ 1941 皇民化時統一改稱「國民學校」！</li><li>中高等教育：重「實業、師範、醫科」（醫科與師範是台人最易晉升菁英之路！如蔣渭水、賴和皆為醫師）；1915 年台人林獻堂等自行募款創設全台首座供台人就讀的中學「臺中中學校（今臺中一中）」！</li><li>1922 年內地延長主義推行「日台共學制」（中等以上學校開放共學），但台灣人名額競爭依然激烈；1928 設臺北帝國大學（今台大，主要服務日人與南進研究）</li><li>現代化社會變遷：推「放足（廢纏足）斷髮（剪辮子）」、建立「守時觀念（星期制、標準時間、火車時刻）」、改善「公共衛生（自來水、下水道、預防注射，大幅降傳染病）」</li><li>新文化與藝術：賴和（臺灣新文學之父）、黃土水（雕塑《水牛群像》）、陳澄波（油畫入選帝展）、鄧雨賢（《雨夜花》《望春風》）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>搞混「小學校（日人讀）」與「公學校（台人讀）」！直到 1941 年才統一改叫「國民學校」</li><li>以為台灣人念醫科與師範是因為日本人特別重視台灣人權（錯！是不鼓勵台人念法政培養政治反抗意識，才引導台人往實用醫農師範發展！）</li><li>以為 1928 年創設的「臺北帝國大學」主要是為了照顧台灣學生（錯！台人錄取比例極低，主要供在台日人與配合南進研究！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 日治教育制度與差別待遇</div><div class='mn-body'><b>初等教育分流</b>：日人讀「小學校」；台人讀「公學校」（原住民讀蕃人公學校；1941 統稱國民學校）<br/><b>專業取向限制</b>：鼓勵台人讀「師範、醫科、農商」（避免台人讀法政；許多領袖是醫師！）<br/><b>臺中中學（1915）</b>：林獻堂等台人募款興建（首座專收台人之普通中學（今臺中一中））<br/><b>臺北帝大（1928）</b>：今臺灣大學前身（以日人學生為主，配合南進研究）</div><div class='mn-sticky'>▸ 1943 年實施六年義務教育，讓台灣識字率大幅提高</div></div><div class='mini-note'><div class='mn-title'>[筆記] 日治時期的現代生活與文化風華</div><div class='mn-body'><b>現代化生活習慣養成</b>：放足（不纏足）＋ 斷髮（剪掉清朝長辮）；守時觀念：導入星期制、火車時刻表、標準時間；公共衛生：建自來水廠、下水道、定期大掃除與疫苗<br/><b>1920～30 年代藝文黃金期</b>：新文學：賴和（《一桿稱仔》）、楊逵（白話反映底層）；美術：臺展（1927）催生陳澄波、郭雪湖、廖繼春；雕塑：黃土水《水牛群像》</div><div class='mn-sticky'>▸ 「放足斷髮」讓婦女走出家庭，投入採茶、工廠與護理等工作！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u10">
+              <div class="u-head">
+                <span class="u-num">10</span>
+                <div>
+                  <h3>戰後的政治、兩岸與經濟</h3>
+                  <div class="u-meta">1下 歷史 L4～L6 ｜ <span class="badge hot">會考 10 年 11 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考二二八事件、戒嚴時期動員戡亂與白色恐怖、1987 解嚴與開放大陸探親、1971 退出聯合國與 1979 美斷交，以及土地改革（三七五減租、耕者有其田）與十大建設。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>1945 戰後接收 → 1947「二二八事件」（官民衝突、查緝私菸導火線）→ 1949 頒布「戒嚴令」（長達 38 年，禁黨禁報、白色恐怖）與中華民國政府遷臺</li><li>民主化關鍵年：1979「美麗島事件」（黨外覺醒）→ 1986 民進黨成立 → 1987 蔣經國宣布「解除戒嚴」並開放赴大陸探親！→ 1991 終止動員戡亂 → 1996「首次總統直選」→ 2000 首次政黨輪替！</li><li>外交與兩岸：1950 韓戰爆發→美國派第七艦隊協防台灣、提供「美援」（1951-1965）→ 1971 退出聯合國 → 1979 美國與中共建交（美訂《臺灣關係法》）→ 1987 開放探親、1991 設海基會／海協會交流</li><li>經濟奇蹟四階段：①1950s 土地改革（三七五減租→公地放領→耕者有其田）＋進口替代（保護紡織輕工業）②1960s 出口導向（高雄加工出口區，台灣變代工王國）③1970s 十大建設（因應石油危機，重化工業與中山高）④1980s 高科技產業（新竹科學園區、晶圓代工半導體！）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>把「1950 韓戰」和「1971 退出聯合國」的影響搞反：1950 韓戰是美國『開始協防與美援』台灣；1971 退出聯合國與 1979 台美斷交則是『務實外交』的轉折點！</li><li>搞混「進口替代（1950s，賣給國內自己用）」與「出口導向（1960s，設加工出口區狂賣外國賺外匯）」！</li><li>以為 1987 解嚴當年就立刻總統直選（錯！1987 解嚴，1996 年才是首次公民直選總統！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 戰後臺灣民主化關鍵時間軸</div><div class='mn-body'><b>二二八事件 → 戒嚴＆政府遷臺</b>：頒動員戡亂條款與戒嚴令（38年），限制集會結社與言論<br/><b>美麗島事件（高雄）</b>：黨外人士爭民主爆發衝突，激發台灣社會民主覺醒<br/><b>解除戒嚴 ＋ 開放大陸探親</b>：報禁黨禁解除（1986 民進黨成立），兩岸民間交流解凍<br/><b>首次總統直選（2000 政黨輪替）</b>：1991 終止動員戡亂、國會全面改選，落實主權在民</div><div class='mn-sticky'>▸ 1950 韓戰＝美援開始；1971 退出聯合國；1979 台美斷交（臺灣關係法）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 戰後臺灣經濟奇蹟四部曲</div><div class='mn-body'><b>土地改革 ＋ 進口替代</b>：三七五減租→耕者有其田；保護國內紡織、麵粉等民生輕工業（配美援）<br/><b>出口導向（加工出口區）</b>：1966 高雄加工出口區：廉價勞力加工成衣、玩具、電子外銷賺外匯<br/><b>十大建設（抗石油危機）</b>：中山高、桃園機場、中鋼、中船、核電廠，轉向基礎與重化工業<br/><b>產業升級・高科技園區</b>：1980 新竹科學園區成立，邁向資訊電腦與半導體晶圓代工！</div><div class='mn-sticky'>▸ 1950s 麵粉袋衣＝美援；1960s 家庭客廳即工廠＝出口導向！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u11">
+              <div class="u-head">
+                <span class="u-num">11</span>
+                <div>
+                  <h3>商周至秦漢的國家與制度</h3>
+                  <div class="u-meta">2上 歷史 L1～L2 ｜ <span class="badge hot">會考 10 年 6 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考西周封建（血緣分封）→ 秦始皇郡縣（中央集權）轉變、儒道法墨思想配對，以及漢代絲路交流與佛教傳入。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>商朝：甲骨文（占卜紀錄，中國最早成熟文字）、精美青銅器；西周：「封建制度＋宗法制度（嫡長子繼承）」配禮樂維繫階級</li><li>春秋戰國（封建崩解、布衣卿相）：百家爭鳴——儒家（孔子仁愛、孟子性善）、道家（老莊順應自然無為）、墨家（兼愛非攻）、法家（韓非、商鞅嚴刑峻法中央集權→助秦統一！）</li><li>秦始皇統一（前 221 年）：廢封建改「郡縣制」（中央直派官員）、統一文字（小篆）、貨幣、度量衡與車軌、築長城、焚書坑儒</li><li>西漢漢武帝：罷黜百家「獨尊儒術」（設太學讀五經）、推鹽鐵專賣、派「張騫通西域」打通「絲路」（葡萄苜蓿胡蘿蔔傳入中國，絲綢傳西方）</li><li>東漢：蔡倫改良造紙術（知識大普及）、佛教沿絲路傳入中國並建洛陽白馬寺</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為「造紙術」是蔡倫憑空發明的（西漢已有粗糙植物纖維紙，東漢蔡倫是『改良造紙術』使其輕薄廉價大量普及！）</li><li>搞混西周「封建制」（血緣世襲諸侯）與秦朝「郡縣制」（皇帝直接任免官員、不世襲、中央集權）！</li><li>以為秦始皇靠儒家統一六國（錯！秦國靠『商鞅變法』與『法家』富國強兵統一，直到『漢武帝』才獨尊儒術！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 商周 → 秦 → 漢 制度演變總覽</div><div class='mn-body'><b>甲骨文・封建宗法</b>：商代占卜青銅；西周血緣封建＋嫡長子繼承＋禮樂制度<br/><b>百家爭鳴・布衣卿相</b>：鐵器牛耕興起、封建瓦解；法家助秦商鞅變法富強<br/><b>中央集權大一統（前221）</b>：皇帝稱號、廢封建行郡縣、統一度量衡貨幣文字（小篆）<br/><b>獨尊儒術・絲路・造紙</b>：漢武帝獨尊儒術、張騫通西域開絲路、東漢蔡倫改良造紙與佛教傳入</div><div class='mn-sticky'>▸ 選官演變：漢察舉 → 魏晉九品官人法 → 隋唐科舉！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 春秋戰國四大學派速記</div><div class='mn-body'><b>儒家（孔・孟・荀）</b>：仁愛禮義、有教無類（影響後世科舉與家庭倫理最深）<br/><b>道家（老子・莊子）</b>：道法自然、無為而治（漢初休養生息政策依據）<br/><b>墨家（墨子）</b>：兼愛（無差等之愛）、非攻、節葬（反對貴族浪費與侵略戰爭）<br/><b>法家（商鞅・韓非）</b>：明法重刑、強化君權（秦國變法與統一的核心思想）</div><div class='mn-sticky'>▸ 張騫通西域（絲路）→ 葡萄、胡瓜、石榴、佛教傳入中國</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u12">
+              <div class="u-head">
+                <span class="u-num">12</span>
+                <div>
+                  <h3>魏晉南北朝與隋唐的交流</h3>
+                  <div class="u-meta">2上 歷史 L3 ｜ <span class="badge hot">會考 10 年 5 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考魏晉世族門第（九品官人法→上品無寒門）與民族融合、隋朝開科舉打破世族壟斷、唐代成為東亞文化圈中心（漢字、律令、儒學、佛教傳日韓越）。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>魏晉南北朝：政治分裂、民族大融合；「九品官人法」演變為世族壟斷（「上品無寒門，下品無世族」）；北方游牧民族入主中原（如「北魏孝文帝」遷都洛陽、禁胡服胡語、改漢姓、鼓勵通婚→胡漢融合！）</li><li>經濟重心開始南移：北方戰亂（永嘉之禍）使大量人口南遷，加速「江南開發」（六朝古都建康／南京）</li><li>隋朝兩大遺產：①開鑿「大運河」（貫通南北經濟動脈，成為唐宋繁榮基礎）②創辦「科舉制度」（憑考試取才，打破世族門第壟斷，促成社會階層流動！）</li><li>唐代盛世（貞觀之治、開元之治）：胡風盛行、宗教寬容（佛教、景教、伊斯蘭教並存）；玄奘赴印度取經著《大唐西域記》</li><li>東亞文化圈（漢字文化圈）：日本派「遣唐使」推行「大化革新」、創假名；新羅（朝鮮）、越南全面吸收唐代「漢字、儒家、佛教、律令制度」</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為「科舉制度」是唐太宗發明的（錯！是『隋朝（隋文帝／隋煬帝設進士科）』創辦的，唐朝發揚光大！）</li><li>以為「日本大化革新」是學宋朝或清朝（錯！是 7 世紀全面向『唐朝』學習律令與漢字！）</li><li>把「怛羅斯之役（751 年唐與阿拉伯帝國大食交戰）」結果搞反：唐敗，但意外讓中國『造紙術』經阿拉伯人西傳歐洲！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 魏晉南北朝 → 隋唐的關鍵大轉變</div><div class='mn-body'><b>魏晉南北朝（分裂與融合）</b>：選官：九品官人法 → 世族壟斷（「上品無寒門」）；北方：胡人入主、北魏孝文帝全力漢化（胡漢融合）；南方：衣冠南渡，長江流域江南經濟加速開發<br/><b>隋唐時期（統一與國際盛世）</b>：選官：隋創「科舉制」、唐完善 → 寒門子弟出頭；建設：隋大運河貫通南北經濟動脈；對外：日本遣唐使（大化革新）、玄奘取經、長安國際大都會</div><div class='mn-sticky'>▸ 東亞文化圈四大要素：漢字、儒家、佛教、律令制度</div></div><div class='mini-note'><div class='mn-title'>[筆記] 中國歷代選官制度演變圖</div><div class='mn-body'><b>封建世襲制</b>：看血緣出身，貴族世襲官爵<br/><b>察舉制</b>：地方官員推薦品行優良人才（舉孝廉）<br/><b>九品官人法</b>：淪為看家世門第，世族壟斷（「上品無寒門」）<br/><b>科舉制度（至 1905 廢）</b>：公開筆試取士，打破階級限制，沿用 1300 年！</div><div class='mn-sticky'>▸ 造紙術西傳＝751 怛羅斯之役（唐 vs 阿拉伯）</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u13">
+              <div class="u-head">
+                <span class="u-num">13</span>
+                <div>
+                  <h3>宋元商業與明清海禁</h3>
+                  <div class="u-meta">2上 歷史 L4～L5 ｜ <span class="badge hot">會考 10 年 7 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考宋代打破坊市與宵禁制度、市舶司海外貿易、蒙古帝國歐亞大通道（馬可波羅）、鄭和下西洋（宣揚國威朝貢貿易），以及明末清初「美洲白銀與玉米番薯」流入中國。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>宋代「商業革命」：打破唐代「坊（住宅）市（商業）分離」與宵禁→出現「夜市、瓦子、行會」；四川出現世界最早紙幣「交子」；設「市舶司」收海外關稅，經濟重心徹底移至南方（「蘇湖熟，天下足」）！</li><li>宋代科技三大突破：畢昇發明「活字印刷術」、指南針用於航海、火藥用於軍事 → 經「元朝蒙古西征」大量西傳歐洲，改寫世界史！</li><li>元朝（蒙古建立）：版圖橫跨歐亞、交通驛站發達，吸引義大利商人「馬可波羅」來華著《馬可波羅遊記》（激起後來歐洲人對東方黃金的嚮往！）；制度採「行省制」與四等人歧視</li><li>明代「鄭和下西洋」（1405～1433，明成祖派七次，最遠到東非）：目的在「宣揚國威、推行朝貢貿易」（非為殖民掠奪！），促進華人移居東南亞（南洋華僑）</li><li>明清「海禁政策」與全球白銀貿易：明中後期雖有海禁與倭寇，但民間走私仍盛，透過馬尼拉大帆船貿易，大量「美洲白銀」流入中國（促成明代『一條鞭法』改收白銀稅！），並引入「番薯、玉米、花生、馬鈴薯」高產美洲作物→清代人口大爆發！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為「夜市」和「紙幣」在唐朝就有了（錯！唐朝嚴格宵禁且坊市分離，直到『宋朝』才打破坊市與宵禁出現夜市與紙幣『交子』！）</li><li>把「鄭和下西洋」跟「歐洲地理大發現」的目的搞混：鄭和是官方『宣揚國威、厚往薄來朝貢貿易』（花大錢不久就停辦）；歐洲哥倫布／達伽馬是『追求香料黃金利潤與殖民』！</li><li>搞錯作物傳入年代：葡萄胡蘿蔔＝漢代絲路；「玉米、番薯、馬鈴薯、辣椒、菸草」＝明清時期（16 世紀地理大發現後從美洲傳入）！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 宋・元・明・清 經濟與世界連結圖</div><div class='mn-body'><b>商業革命與科技高峰</b>：破坊市與宵禁（夜市）、紙幣「交子」、市舶司、活字印刷／指南針／火藥<br/><b>橫跨歐亞與東西大交流</b>：驛站交通、馬可波羅來華、中國三大發明西傳歐洲、行省制<br/><b>鄭和下西洋 → 海禁 → 白銀流入</b>：鄭和朝貢遠航至東非；後期美洲白銀流入促成「一條鞭法」<br/><b>美洲作物人口爆＋廣州一口通商</b>：玉米番薯推升人口；乾隆後僅留「廣州十三行」一口通商（埋下鴉片戰爭伏筆）</div><div class='mn-sticky'>▸ 唐坊市分離 → 宋打破坊市有夜市與交子！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 外來農作物「朝代分類表」</div><div class='mn-body'><b>漢代絲路傳入（西域中亞）</b>：葡萄、石榴、胡蘿蔔、胡瓜（黃瓜）、核桃、苜蓿；記憶技巧：很多帶「胡」字的都是漢唐西域傳入！<br/><b>明末清初傳入（大航海美洲作物）</b>：番薯（地瓜）、玉米、馬鈴薯、花生、番茄、辣椒、菸草；記憶技巧：很多帶「番」字的都是 16 世紀後從美洲傳入！</div><div class='mn-sticky'>▸ 宋代經濟重心徹底南移：「蘇湖熟，天下足」</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u14">
+              <div class="u-head">
+                <span class="u-num">14</span>
+                <div>
+                  <h3>晚清變局與清末自強改革</h3>
+                  <div class="u-meta">2下 歷史 L1～L2 ｜ <span class="badge hot">會考 10 年 8 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考鴉片戰爭《南京條約》（五口通商、割香港、協定關稅）、英法聯軍《北京條約》（台灣開港、傳教）、甲午戰爭《馬關條約》（割台灣、准設廠！）、八國聯軍《辛丑和約》（駐軍京津）。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>五戰五條約速記：①1840 鴉片戰爭→《南京條約》（割香港島、五口通商、協定關稅、領事裁判權）②1858-60 英法聯軍→《天津／北京條約》（台灣開港、內地傳教、火燒圓明園）③1894 甲午戰爭→《馬關條約》（割臺澎、賠款二億兩、允許列強在通商口岸『設廠製造』→重創中國民族工業！）④1900 義和團→八國聯軍《辛丑和約》（巨額賠款、准列強在京津駐軍！）</li><li>中國現代化改革「三層次漸進」（必考！）：</li><li>①器物層次（1861～1894）：「自強運動（洋務運動）」（曾國藩、李鴻章、左宗棠）——師夷長技以制夷，只買船砲建軍工廠、譯書，甲午戰敗宣告失敗！</li><li>②制度層次（1898～1911）：「戊戌變法（百日維新）」（康有為、梁啟超、光緒帝→慈禧政變失敗）→ 八國聯軍後慈禧推動「庚子新政與立憲運動」（1905 廢科舉！），但皇族內閣令立憲派失望轉向革命！</li><li>③推翻帝制：孫中山組興中會→1905 同盟會（三民主義）→ 1911「武昌起義（辛亥革命）」→ 1912 中華民國建立，結束中國兩千多年帝制！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>把「外國人在中國口岸設廠製造」記成南京條約（錯！那是 1895 甲午戰後《馬關條約》才開放的，直接引發列強瓜分中國與重創本土工廠！）</li><li>把改革順序搞反：一定是「器物（自強運動）→ 制度（戊戌變法／立憲／辛亥革命）→ 思想文化（民初新文化運動）」由淺入深！</li><li>以為「領事裁判權」代表外國領事可以審判中國人（錯！是指外國人在中國犯罪不受中國法律管轄，改由該國領事依外國法律審判，破壞中國司法主權！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 清末現代化「由淺入深三層次」</div><div class='mn-body'><b>器物層次：自強運動（1861～1894）</b>：英法聯軍後：設江南製造局、北洋艦隊、同文館 → 甲午戰敗宣告不足！<br/><b>制度層次：戊戌變法＆立憲＆革命</b>：1898 戊戌（百日維新敗）→ 1905 廢科舉 → 1911 辛亥革命推翻帝制！<br/><b>思想層次：新文化運動（1915～）</b>：胡適、陳獨秀《新青年》：反舊禮教、提倡「白話文、民主（德先生）、科學（賽先生）」！</div><div class='mn-sticky'>▸ 南京(港/關稅) → 北京(台開港) → 馬關(割台/設廠) → 辛丑(駐軍)</div></div><div class='mini-note'><div class='mn-title'>[筆記] 清末四大不平等條約速查</div><div class='mn-body'><b>1842 南京條約</b>：鴉片戰爭敗給英國（割香港島、五口通商、協定關稅、領事裁判權）<br/><b>1860 北京條約</b>：英法聯軍火燒圓明園（台灣四港開港、外國人內地傳教遊歷）<br/><b>1895 馬關條約</b>：甲午戰爭敗給日本（割臺澎、外人可在華設廠、朝鮮獨立）<br/><b>1901 辛丑和約</b>：義和團引八國聯軍（巨額庚子賠款、准列強駐軍京津要道）</div><div class='mn-sticky'>▸ 1911 武昌起義（辛亥革命）→ 1912 中華民國成立</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u15">
+              <div class="u-head">
+                <span class="u-num">15</span>
+                <div>
+                  <h3>中華民國建立與戰後東亞</h3>
+                  <div class="u-meta">2下 歷史 L3～L6 ｜ <span class="badge hot">會考 10 年 8 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考民初軍閥與新文化運動（德先生民主、賽先生科學、白話文）、1919 五四愛國運動、1937 盧溝橋抗戰與廢除不平等條約，以及戰後中共毛澤東時期 vs 鄧小平改革開放。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>民初思想解放：1915 陳獨秀辦《新青年》、胡適倡「白話文運動」、提倡「民主（德先生）與科學（賽先生）」→ 1919 年因巴黎和會將德國在「山東」特權轉讓日本，爆發「五四運動」（外爭主權，內除國賊！）</li><li>國民政府時期：1926～1928 蔣中正北伐完成全國形式統一 → 1928～1937「十年建設（黃金十年）」收回部分關稅自主、推法幣；但同時面臨中共（瑞金→長征至延安）與日本步步進逼（1931 九一八事變占東北）</li><li>八年對日抗戰（1937～1945）：1937 盧溝橋事變全面爆發 → 1941 珍珠港事變後中國與美英蘇結成同盟國（1943 美英率先「廢除百年不平等條約」＆《開羅宣言》確認台澎歸還中華民國！）→ 1945 日本投降</li><li>國共內戰與中共建政（1949）：毛澤東推「大躍進（人民公社、土法煉鋼→大饑荒）」與「文化大革命（1966-1976，紅衛兵破四舊、知識分子浩劫）」</li><li>1978 年「鄧小平改革開放」：設深圳等「經濟特區」、引進外資與市場經濟（一改毛時期計畫經濟），使中國經濟快速崛起成為世界工廠，但政治仍維持一黨專政（1989 六四天安門事件）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>搞混「新文化運動（1915，思想啟蒙：白話文、民主科學）」與「五四運動（1919，導火線是『巴黎和會山東問題』的學生愛國遊行）」！</li><li>以為中國是在 1912 民國成立時就廢除了不平等條約（錯！是在二戰「1943 年」美英為聯合中國對日作戰，才正式簽約廢除百年不平等條約！）</li><li>把中共毛澤東時期（人民公社、文革、封閉計畫經濟）跟 1978 年後鄧小平「改革開放（設經濟特區、引外資）」混在一起！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 民國建立 → 抗戰 → 當代中國時間軸</div><div class='mn-body'><b>新文化運動 ＆ 五四運動</b>：胡適白話文、民主科學；1919 巴黎和會山東問題爆五四愛國運動<br/><b>北伐統一 → 十年建設</b>：內憂中共、外患日本（1931 九一八占東北、1936 西安事變）<br/><b>八年對日抗戰</b>：1937 盧溝橋→1941 結盟美英→1943 廢不平等條約＆開羅宣言→1945 勝利<br/><b>中共建政 → 文革 → 1978 改革開放</b>：1958 大躍進、1966-76 文革浩劫 → 1978 鄧小平設經濟特區經濟崛起</div><div class='mn-sticky'>▸ 白話文＋德先生（民主）＋賽先生（科學）＝新文化運動！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 毛澤東時代 vs 鄧小平改革開放</div><div class='mn-body'><b>毛澤東時期（1949～1976）</b>：經濟：土地公有、人民公社、大躍進（土法煉鋼→大饑荒）；政治運動：1966～1976「文化大革命」（紅衛兵、破四舊）；結果：經濟瀕臨崩潰、傳統文化與教育遭受十年重創<br/><b>鄧小平改革開放（1978 起）</b>：口號：「不管黑貓白貓，會抓老鼠就是好貓」；經濟：設深圳、珠海、廈門等「經濟特區」，引進台商與外資；特色：「經濟開放市場化，政治維持一黨專政」（1989 六四事件）</div><div class='mn-sticky'>▸ 1950 韓戰 → 救了台灣（美援），也帶飛日本（軍需特需景氣）！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u16">
+              <div class="u-head">
+                <span class="u-num">16</span>
+                <div>
+                  <h3>古希臘羅馬與三大宗教</h3>
+                  <div class="u-meta">3上 歷史 L1～L2 ｜ <span class="badge hot">會考 10 年 6 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考兩河（楔形文字、漢摩拉比法典）與埃及（象形文字、金字塔）、希臘城邦政治、亞歷山大希臘化文化、羅馬帝國與基督教國教化，以及伊斯蘭教穆罕默德與天方夜譚。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>古文明配對：兩河（蘇美楔形文字、巴比倫《漢摩拉比法典》以牙還牙）｜埃及（尼羅河定期氾濫→太陽曆、幾何測量、金字塔、象形文字）｜印度（種姓制度四階級、釋迦牟尼創佛教反種姓！）</li><li>古希臘（多山多島→獨立「城邦」）：雅典＝「直接民主」（但限成年男性公民，婦女、外邦人、奴隸無權！）；斯巴達＝嚴格軍事尚武教育</li><li>亞歷山大帝國：橫跨歐亞非，融合希臘與波斯／埃及／印度文化，形成「希臘化文化」（例：印度『犍陀羅佛像』帶希臘雕塑五官！）</li><li>古羅馬：王政 → 共和（元老院、公民大會、《十二銅表法》）→ 帝國（屋大維開啟羅馬和平；建設圓形競技場、萬神殿、引水道、條條大路通羅馬）；《羅馬法》奠定西方法學基礎！</li><li>三大世界宗教：佛教（古印度，眾生平等反種姓）｜基督教（西亞巴勒斯坦，耶穌→羅馬帝國由迫害轉為國教，分天主教與東正教）｜伊斯蘭教（7 世紀阿拉伯半島，穆罕默德，信真主阿拉、《古蘭經》、五功、不拜偶像、禁吃豬肉；「耶路撒冷」是猶太、基督、伊斯蘭三教共同聖地！）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為古雅典民主是『全民普選』（錯！雅典是直接民主，但「婦女、外邦人、奴隸」全被排除在外！）</li><li>把「阿拉伯數字」當成阿拉伯人發明的（錯！是『古印度人』發明的，經由『阿拉伯人』傳播到歐洲才被誤稱阿拉伯數字！）</li><li>搞混《漢摩拉比法典》（古巴比倫、強調以牙還牙且貴族平民不平等）與《十二銅表法》（古羅馬最早成文法，保障平民知法權益）！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 古代大河文明與希羅文明速查</div><div class='mn-body'><b>兩河流域</b>：楔形文字、60進位（時分秒）（《漢摩拉比法典》以眼還眼）<br/><b>古埃及（尼羅河）</b>：象形文字、太陽曆、木乃伊（金字塔、紙草紙）<br/><b>古希臘城邦</b>：雅典直接民主 vs 斯巴達尚武（哲學三傑、奧運、亞歷山大希臘化）<br/><b>古羅馬帝國</b>：共和→帝國；重法律與工程（《十二銅表法》、競技場、引水道）</div><div class='mn-sticky'>▸ 阿拉伯數字＝古印度發明、阿拉伯人西傳！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 世界三大宗教與發源對照</div><div class='mn-body'><b>佛教（前 6 世紀）</b>：古印度・釋迦牟尼（反對種姓制度、主張眾生平等與輪迴解脫）<br/><b>基督教（1 世紀）</b>：西亞巴勒斯坦・耶穌（《聖經》、博愛救贖；後成羅馬國教）<br/><b>伊斯蘭教（7 世紀）</b>：阿拉伯半島・穆罕默德（《古蘭經》、唯一真主阿拉、五功（朝聖麥加））</div><div class='mn-sticky'>▸ 猶太教、基督教、伊斯蘭教共同聖地＝耶路撒冷！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u17">
+              <div class="u-head">
+                <span class="u-num">17</span>
+                <div>
+                  <h3>中古歐洲、文藝復興與宗教改革</h3>
+                  <div class="u-meta">3上 歷史 L3～L4 ｜ <span class="badge hot">會考 10 年 6 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考西歐封建（契約主從關係，非西周血緣！）與農奴莊園、十字軍東征促成商業城市與王權崛起、文藝復興回歸古希羅以人為本，以及 16 世紀馬丁路德《九十五條論綱》催生基督新教。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>中古西歐（476 西羅馬亡～15 世紀）：政治「封建制度」（領主與附庸的『權利義務契約』，不是血緣！）、經濟「莊園制度」（農奴耕作、自給自足）、宗教「天主教會至上」（教宗權威凌駕國王）</li><li>十字軍東征（11～13 世紀，天主教奪回耶路撒冷）：軍事雖敗，卻意外「削弱封建貴族勢力（王權趁機壯大）」「活絡地中海東西貿易（義大利威尼斯、佛羅倫斯暴富！）」「帶回阿拉伯與古希臘學術」</li><li>文藝復興（14～16 世紀，發源於『義大利』！）：以「人文主義（以人為本、肯定現世生活）」取代中古神本主義；復興古希臘羅馬精神！代表：達文西、米開朗基羅、拉斐爾、莎士比亞、但丁（用方言寫《神曲》！）</li><li>印刷術推波助瀾：德國「古騰堡改良活字印刷術」（15 世紀）讓書籍廉價大量印行，大幅加速文藝復興與宗教改革傳播！</li><li>宗教改革（1517 德國馬丁・路德）：不滿羅馬教會兜售「贖罪券」→ 發表《九十五條論綱》，主張「因信稱義」與用德語翻譯《聖經》→ 基督教分裂出「新教（路德派、喀爾文派、英國國教）」！天主教則以「耶穌會（羅耀拉）」向海外（含亞洲中國！）傳教回應！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為中古西歐封建跟西周封建一樣靠「血緣宗法」（錯！西歐封建是領主給土地、騎士效忠打仗的『契約關係』！）</li><li>以為文藝復興是「反對基督教、變成無神論」（錯！達文西《最後的晚餐》、米開朗基羅《大衛》《創世紀》仍畫大量聖經題材，只是改以『歌頌人性與寫實美感』表現！）</li><li>以為馬丁路德是想推翻基督教（錯！他反對的是羅馬天主教會腐敗與贖罪券，主張回歸《聖經》本身，創立「基督新教」！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 中古歐洲 → 近代歐洲三大推手</div><div class='mn-body'><b>封建契約・莊園・教會獨尊</b>：西羅馬亡後政治分裂、莊園自給自足、一切以神為中心<br/><b>十字軍東征（11～13 世紀）</b>：貴族死傷→王權壯大；義大利城邦貿易暴富；東西文化交流<br/><b>文藝復興（義大利・人文主義）</b>：以人為本、寫實透視（達文西／米開朗基羅／莎士比亞）＋古騰堡印刷<br/><b>宗教改革（馬丁路德・贖罪券）</b>：因信稱義、基督新教誕生；天主教組「耶穌會」海外傳教（利瑪竇來華）</div><div class='mn-sticky'>▸ 耶穌會屬於「天主教」改革派（西班牙、葡萄牙也是天主教）！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 文藝復興 vs 宗教改革快速分辨</div><div class='mn-body'><b>文藝復興（14～16 世紀）</b>：發源地：義大利佛羅倫斯等商業城邦；關鍵詞：人文主義、以人為本、復興古希臘羅馬、方言文學；人物：但丁、達文西、米開朗基羅、拉斐爾、莎士比亞<br/><b>宗教改革（16 世紀・1517 起）</b>：發源地：日耳曼（德國）；關鍵詞：反贖罪券、《九十五條論綱》、因信稱義、方言聖經；人物：馬丁路德、喀爾文、英王亨利八世、耶穌會羅耀拉</div><div class='mn-sticky'>▸ 中古商業復甦後，城市裡出現保護同業品質與價格的組織叫「行會（基爾特）」！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u18">
+              <div class="u-head">
+                <span class="u-num">18</span>
+                <div>
+                  <h3>地理大發現與啟蒙革命</h3>
+                  <div class="u-meta">3上 歷史 L5～L6 ｜ <span class="badge hot">會考 10 年 7 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考西葡帶頭尋找東方新航路（避開鄂圖曼土耳其壟斷）、哥倫布(1492)與麥哲倫、洛克／孟德斯鳩／盧梭啟蒙思想如何落實於美國憲法與法國《人權宣言》，以及拿破崙傳播自由平等與民族主義。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>地理大發現背景：1453 鄂圖曼土耳其滅東羅馬，壟斷傳統東西商路 → 葡萄牙（達伽馬繞非洲好望角抵印度）＆西班牙（1492 哥倫布抵美洲、麥哲倫船隊完成環球航行）尋找海路買香料黃金！</li><li>哥倫布大交換＆三角貿易：美洲「玉米、番薯、馬鈴薯、白銀」流向歐亞；歐洲「天花等傳染病」導致美洲印第安人劇減、古文明（阿茲特克、印加）覆滅 → 歐洲改從非洲販賣「黑奴」至美洲種甘蔗棉花（大西洋三角貿易）！</li><li>科學革命（16～17 世紀）：哥白尼「日心說」、伽利略望遠鏡、牛頓「萬有引力與運動定律」→ 相信自然界有理性規律，直接啟發 18 世紀「啟蒙運動」！</li><li>啟蒙三傑（反專制、倡理性）：洛克「天賦人權（生命自由財產）」、孟德斯鳩「三權分立（行政立法司法制衡）」、盧梭「主權在民（社會契約）」；亞當斯密《國富論》倡「自由放任市場經濟」</li><li>兩大民主革命：①1776 美國獨立（抗議英國「無代表不納稅」→《獨立宣言》＋1787 落實三權分立聯邦憲法！）②1789 法國大革命（第三等級不滿不平等稅負→攻占巴士底監獄→《人權宣言》→拿破崙頒《拿破崙法典》，征戰歐洲意外激發各國『民族主義』！）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>搞混哥倫布、達伽馬、麥哲倫：達伽馬（葡，繞非洲到印度）、哥倫布（西，1492 到美洲但以為是印度）、麥哲倫（西，船隊首次環繞地球一圈證實地圓說）！</li><li>搞混啟蒙三傑主張：天賦人權＝洛克；三權分立＝孟德斯鳩；主權在民＝盧梭！（口訣：『洛權、孟三、盧主民』！）</li><li>以為拿破崙稱帝就讓法國大革命理念全部消失（錯！《拿破崙法典》保留了法律面前人人平等與保障私有財產，並隨拿破崙大軍傳遍全歐洲！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 大航海時代「哥倫布大交換」</div><div class='mn-body'><b>美洲 → 舊世界（歐亞非）</b>：高產糧食：玉米、馬鈴薯、番薯、花生、可可、番茄、辣椒；貴金屬：大量美洲白銀流入歐洲與明清中國；影響：大幅推升歐亞人口成長、促成全球貿易網<br/><b>舊世界（歐亞非） → 美洲</b>：歐洲殖民者帶來：馬匹、牛羊、小麥、甘蔗、天主教；致命衝擊：天花等傳染病與掠奪使阿茲特克、印加帝國覆滅；勞力替代：從非洲販運數百萬「黑奴」至美洲（三角貿易）</div><div class='mn-sticky'>▸ 達伽馬（繞非抵印）、哥倫布（1492 抵美）、麥哲倫（船隊環球）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 科學革命 → 啟蒙運動 → 美法革命</div><div class='mn-body'><b>科學革命（16～17 世紀）</b>：哥白尼日心說、伽利略、牛頓萬有引力 → 打破教會權威，建立理性實證<br/><b>啟蒙運動（18 世紀）</b>：洛克（天賦人權）、孟德斯鳩（三權分立）、盧梭（主權在民）、亞當斯密<br/><b>美國獨立（1776）</b>：反重稅獨立；1787 聯邦憲法成為史上首部落實「三權分立」的成文憲法！<br/><b>法國大革命（1789）＆拿破崙</b>：攻巴士底獄、《人權宣言》；《拿破崙法典》將自由平等與民族主義散播全歐！</div><div class='mn-sticky'>▸ 英國 1688 光榮革命《權利法案》＝和平確立「君主立憲（國王統而不治）」！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u19">
+              <div class="u-head">
+                <span class="u-num">19</span>
+                <div>
+                  <h3>工業革命與新帝國主義</h3>
+                  <div class="u-meta">3下 歷史 L1～L2 ｜ <span class="badge hot">會考 10 年 8 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考工業革命帶來的都市化、貧富差距、童工與勞工運動（社會主義興起），以及列強因需要『原料、廉價勞力、傾銷市場與投資地』掀起新帝國主義狂潮。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>工業革命（18 世紀中葉發源於『英國』！）：條件＝政局穩定（光榮革命）、圈地運動提供大量勞力、豐富煤鐵礦、廣大海外殖民地與市場！</li><li>關鍵動力與影響：紡織業率先機械化 → 「瓦特改良蒸氣機」（脫離水力地理限制，工廠與鐵路汽船大爆發！）→ 工廠制度取代家庭手工、人口湧入都市（都市化）、中產階級壯大</li><li>工業革命的陰暗面與回應：工時極長、僱用廉價童工女工、貧富懸殊、環境汙染 → 勞工組織工會爭取立法保障；馬克思提出「社會主義／共產主義」（主張消滅私有財產、解決資本家剝削）！</li><li>19 世紀民族主義統一建國：義大利（加富爾、加里波底）與「德意志（鐵血宰相俾斯麥，1871 統一成德國）」！</li><li>新帝國主義（19 世紀後半）：工業革命後列強急需「工業原料、廉價勞力、商品傾銷市場、資金投資地」＋「社會達爾文主義（白人優越論）」→ 瘋狂瓜分「非洲」（柏林會議，僅衣索比亞、賴比瑞亞獨立）與亞洲（東南亞幾乎全淪陷，僅「泰國」當英法緩衝區保住獨立、「日本」靠明治維新躍升列強！）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為瓦特「發明」了蒸氣機（嚴格來說是『改良』蒸氣機大幅提升效率，讓它能普遍用於工廠、火車與輪船！）</li><li>搞混 16 世紀「舊帝國主義（重商主義、搜刮黃金香料、以西葡為主）」與 19 世紀後半「新帝國主義（工業革命推動、搶原料＋市場＋資本輸出，以英法德美日為主）」！</li><li>考東南亞哪國沒被殖民：只有「泰國（暹羅）」靠外交手腕充當英、法兩大殖民帝國間的緩衝國而維持獨立！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 工業革命的正面奇蹟與負面代價</div><div class='mn-body'><b>重大進步與繁榮</b>：發源英國紡織業 → 瓦特改良蒸氣機（擺脫水力限制）；交通革命：火車鐵路、汽船大幅縮短世界距離；工廠制度量產商品，中產階級壯大、人口都市化<br/><b>社會問題與新思潮</b>：血汗工時、僱用廉價童工女工、空氣與河川嚴重汙染；貧富差距極大化 → 工人組工會罷工爭立法保護；催生馬克思「社會主義」批判資本主義剝削</div><div class='mn-sticky'>▸ 英國首先爆發 → 傳至歐陸、美國 → 亞洲由日本明治維新率先工業化</div></div><div class='mini-note'><div class='mn-title'>[筆記] 19 世紀末新帝國主義全球瓜分地圖</div><div class='mn-body'><b>核心動力</b>：搶原料、搶市場、資金投資（加上「社會達爾文主義」合理化侵略）<br/><b>瓜分非洲</b>：1884 柏林會議切蛋糕式劃界（不顧部落分布，埋下現代非洲內戰禍根！）<br/><b>亞洲殖民版圖</b>：英(印度馬來)、法(越寮柬)、荷(印尼)（美占菲律賓；僅「泰國」當緩衝、「日本」西化獨立）</div><div class='mn-sticky'>▸ 德意志統一（1871 俾斯麥鐵血政策）→ 後來急起直追爭殖民地，埋下一次大戰導火線！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u20">
+              <div class="u-head">
+                <span class="u-num">20</span>
+                <div>
+                  <h3>兩次世界大戰與冷戰格局</h3>
+                  <div class="u-meta">3下 歷史 L3～L6 ｜ <span class="badge hot">會考 10 年 9 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考一戰（1914-1918）與國聯失敗、1929 美國經濟大恐慌→羅斯福新政 vs 德義日極權擴張、二戰（1939 德攻波蘭、1941 珍珠港、1945 原子彈與聯合國成立），以及冷戰兩極對抗到全球化。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>第一次世界大戰（1914～1918）：同盟國（德、奧匈）vs 協約國（英、法、俄→1917 俄退出改由『美國參戰』決定勝負！）；導火線＝「巴爾幹火藥庫・塞拉耶佛事件」；戰後《凡爾賽條約》嚴懲德國，埋下德國復仇種子！國際聯盟（美未加入、無軍隊→失敗）</li><li>1929 經濟大恐慌（紐約華爾街崩盤席捲全球）：美國採「羅斯福新政」（政府介入救經濟、辦公共工程）；德國（希特勒納粹）、義大利（墨索里尼法西斯）、日本（軍國主義）則走上「極權與對外侵略」！</li><li>第二次世界大戰（1939～1945）：軸心國（德義日）vs 同盟國（美英蘇中）；1939 德國閃擊波蘭開戰 → 1941 日本偷襲「珍珠港」（美國正式參戰！）→ 1944 諾曼第登陸 → 1945 德降、美投廣島長崎原子彈→日降！戰後成立「聯合國」（具安理會維和部隊）</li><li>冷戰時期（1947～1991）：以美國為首「資本主義民主陣營（北約 NATO、馬歇爾計畫）」vs 以蘇聯為首「共產陣營（華沙公約）」——無美蘇直接核戰，但在亞歐爆發「柏林圍牆（東西德分裂）、韓戰（1950）、越戰、古巴飛彈危機（1962 最接近核戰！）」</li><li>冷戰結束：1989「柏林圍牆倒塌」（兩德統一）、1991「蘇聯解體」→ 邁向「全球化與區域整合（歐盟 EU、WTO）」！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>搞混一戰與二戰導火線：一戰（1914）＝巴爾幹半島『塞拉耶佛事件（奧匈皇儲遇刺）』；二戰（1939）＝德國閃擊『波蘭』！</li><li>搞混「國際聯盟（一戰後，美國沒加入、無武力失敗）」與「聯合國（二戰後 1945 成立，五大常任理事國有否決權、有維和部隊）」！</li><li>以為美國總統「羅斯福新政」是放任市場不管（錯！剛好相反！是打破自由放任，改由『政府強力介入擴大公共建設、提供失業救濟』來挽救 1929 經濟大恐慌！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 20 世紀三大階段：一戰 → 二戰 → 冷戰</div><div class='mn-body'><b>第一次世界大戰</b>：塞拉耶佛引爆、1917 俄革命＆美參戰 →《凡爾賽條約》嚴懲德國、國聯成立<br/><b>全球經濟大恐慌</b>：美國羅斯福新政救市 vs 德（納粹）義（法西斯）日（軍國）極權崛起<br/><b>第二次世界大戰</b>：德攻波蘭、1941 日襲珍珠港、諾曼第登陸、原子彈終戰 → 1945 聯合國成立<br/><b>美蘇冷戰對峙</b>：北約 vs 華約；柏林圍牆、韓戰、越戰、古巴危機 → 1989 拆牆、1991 蘇聯解體</div><div class='mn-sticky'>▸ 一戰後＝國際聯盟（弱）；二戰後＝聯合國（強）！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 冷戰美蘇兩極陣營對照表</div><div class='mn-body'><b>美國陣營（民主資本主義）</b>：軍事同盟：北大西洋公約組織（NATO）；經濟援助：馬歇爾計畫（重建西歐抗共）；亞洲防線：協防日本、南韓、中華民國（臺灣）<br/><b>蘇聯陣營（共產極權主義）</b>：軍事同盟：華沙公約組織（東歐共產鐵幕）；經濟體系：計畫經濟互助會；1980s 末戈巴契夫改革 → 1989 東歐劇變、1991 蘇聯解體！</div><div class='mn-sticky'>▸ 1962 古巴飛彈危機＝人類史上最逼近核子大戰的 13 天！</div></div></div>
+            </section>
+            <div class="group-banner" style="background:#ffedd5;border-left:6px solid #c2410c">[社] 社會・地理</div>
+            <section class="unit-block" id="u21">
+              <div class="u-head">
+                <span class="u-num">1</span>
+                <div>
+                  <h3>位置、地圖與座標系統</h3>
+                  <div class="u-meta">1上 地理 L1 ｜ <span class="badge hot">會考 10 年 9 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考用位置與經緯度找地點、北回歸線（23.5°N 過嘉義花蓮）、經度差 15° 差 1 小時（往東加、往西減）、南北半球季節相反，以及比例尺大小比較。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>相對位置（在誰的東邊、旁邊）與絕對位置（經緯度、門牌號碼）分清楚</li><li>緯線（東西向、平行、赤道最長、分南北半球 0°～90°）vs 經線（南北向、極點相交、每條等長、分東西半球 0°～180°）</li><li>北回歸線 23.5°N 經過臺灣嘉義與花蓮（以南為熱帶、以北為副熱帶）；南北半球季節完全相反！</li><li>時區換算：地球自西向東轉，經度每差 15° 時差 1 小時，「越往東時間越早（加小時）、越往西越晚（減小時）」！（臺灣＝東經 120°E＝UTC+8）</li><li>比例尺大小：分母越大＝小比例尺（涵蓋範圍大、內容簡略，如世界地圖）；分母越小＝大比例尺（範圍小、內容詳細，如校園地圖）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為「示意圖（例如捷運路線圖）」可以直接拿尺量距離與方向（錯！示意圖簡化了距離和彎曲方向，不能量實際距離！）</li><li>搞反大比例尺與小比例尺（記住比例尺是『分數』：1/5000 ＞ 1/500000，分母小的大比例尺＝看得越詳細！）</li><li>算跨國班機時間時，忘了東加西減（例如台北 UTC+8 早上 10 點，倫敦 UTC+0 才是凌晨 2 點；東京 UTC+9 已經早上 11 點！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 經線與緯線比較圖（附地球座標）</div><div class='mn-body'><b>經線（子午線）</b>：方向：南北向，在南北極點相交；長度：每一條都一樣長（半圓）；度數：本初經線 0° 往東為東經 E、往西為西經 W，各到 180°<br/><b>緯線（平行圈）</b>：方向：東西向，互相平行不相交；長度：赤道 0° 最長，越往兩極越短；度數：赤道往北為北緯 N、往南為南緯 S，各到 90°</div><div class='mn-sticky'>▸ 記住時差口訣：「東加西減、15 度 1 小時」</div></div><div class='mini-note'><div class='mn-title'>[筆記] 地圖四要素、比例尺與等高線</div><div class='mn-body'><b>地圖四要素</b>：圖名、方向標、比例尺、圖例（沒畫方向標預設「上北下南」）<br/><b>大比例尺（分母小）</b>：例：1:5,000（分數大）（涵蓋範圍小、巷弄建築最詳細）<br/><b>小比例尺（分母大）</b>：例：1:1,000,000（分數小）（涵蓋範圍廣、內容簡略）<br/><b>等高線判讀</b>：線密＝陡坡、線疏＝緩坡（V 尖端指高處＝山谷（河流）；指低處＝山脊）</div><div class='mn-sticky'>▸ GIS 疊圖分析＝把地形、人口、交通圖層疊加找最佳開店或防災位置</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u22">
+              <div class="u-head">
+                <span class="u-num">2</span>
+                <div>
+                  <h3>臺灣的地形與海岸</h3>
+                  <div class="u-meta">1上 地理 L2 ｜ <span class="badge hot">會考 10 年 8 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考板塊擠壓造成台灣山脈呈南北走向且東陡西緩、盆地／台地／平原代表地點，以及四種海岸對應產業（西養殖曬鹽、北天然良港、南觀光、東蘇花斷崖）與火山／珊瑚礁／大陸島分類。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>臺灣五大山脈由東到西：海岸山脈、中央山脈（最長、脊梁）、雪山山脈、玉山山脈（最高 3952m）、阿里山山脈（東陡西緩！）</li><li>著名地形區：台北／台中／埔里「盆地」；林口／桃園（埤塘）／大肚／八卦「台地」；嘉南平原（最大）、屏東平原、蘭陽平原（三角洲）、花東縱谷平原</li><li>臺灣四面海岸必背：①北部（岬灣海岸：岩岸曲折、基隆港良港、野柳海蝕）②西部（沙岸：平直水淺、沙洲潟湖、七股鹽田蚵棚養殖）③南部（珊瑚礁海岸：墾丁裙礁生態觀光）④東部（斷層海岸：清水斷崖、坡陡水深無腹地）</li><li>臺灣離島三種成因（超愛考！）：①火山島（澎湖玄武岩方山、蘭嶼、綠島、龜山島、基隆嶼）②珊瑚礁島（小琉球、東沙、南沙太平島）③大陸島（金門、馬祖——花崗岩構成，原與中國大陸相連！）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>把「澎湖」跟「金門馬祖」成因搞反：澎湖是『玄武岩火山島』（熔岩方山）；金門、馬祖是『花崗岩大陸島』；小琉球才是『珊瑚礁島』！</li><li>以為西部沙岸很適合蓋深水商港（錯！西部沙岸水淺易淤積，高雄港也是靠人工疏濬開挖潟湖而成的；北部基隆港才是天然岬灣良港！）</li><li>搞混「蘭陽平原（三角洲平原）」與「花東縱谷平原（板塊擠壓縫合谷地）」的位置！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 臺灣四面海岸與人類利用地圖</div><div class='mn-body'><b>北部・岬灣海岸</b>：海蝕地形多、港闊水深（野柳女王頭、基隆天然良港）<br/><b>西部・沙岸</b>：海岸平直水淺、沙洲與潟湖（七股潟湖、蚵棚養殖、曬鹽、海埔地）<br/><b>南部・珊瑚礁海岸</b>：溫暖清澈淺海珊瑚礁發達（墾丁裙礁、生態旅遊與浮潛）<br/><b>東部・斷層海岸</b>：山脈逼近太平洋、懸崖峭壁（蘇花清水斷崖、缺乏寬廣腹地）</div><div class='mn-sticky'>▸ 離島三類：火山（澎/綠/蘭/龜）｜珊瑚礁（小琉球/太平）｜大陸（金/馬）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 臺灣五大地形與地勢特徵</div><div class='mn-body'><b>山脈・丘陵・台地</b>：五大山脈（呈南北走向）：中央、雪山、玉山、阿里山、海岸；丘陵：竹苗丘陵（茶園、客庄）；台地：桃園（埤塘）、林口、大肚、八卦（地勢高平坦但缺水）<br/><b>盆地・平原</b>：三大盆地：台北（政經中心）、台中、埔里（四周高、中間低）；主要平原：嘉南（最大）、屏東、蘭陽（三角形）、花東縱谷；特色：人口與都市高度集中在西部平原與盆地！</div><div class='mn-sticky'>▸ 台灣地勢「東高西低」→ 主要大河多向西流入台灣海峽</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u23">
+              <div class="u-head">
+                <span class="u-num">3</span>
+                <div>
+                  <h3>臺灣的氣候與水文</h3>
+                  <div class="u-meta">1上 地理 L3～L4 ｜ <span class="badge hot">會考 10 年 9 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考讀氣溫雨量圖判斷城市（看冬季雨量與年溫差！）、降雨三類型（地形雨、對流雨、鋒面雨）、台灣河川短促坡陡流量季節懸殊（唯淡水河較穩定），以及水資源匱乏原因。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>臺灣氣候分界：北回歸線（23.5°N）以北＝「副熱帶季風氣候」、以南＝「熱帶季風氣候」；受「地形高度」影響，海拔每升高 1000 公尺氣溫下降約 6°C（高山呈溫帶／寒帶！）</li><li>降雨圖一秒認城市（超高頻！）：①「北部（基隆、宜蘭）」：冬季受東北季風迎風影響，『終年有雨、冬雨多』 ②「中南部（高雄、台南、嘉義）」：夏雨冬乾極明顯（雨季集中在 5～9 月，冬季幾乎沒雨！）③「中部（台中）」：氣溫宜人、雨量相對最少</li><li>臺灣四大降雨來源：5-6 月梅雨（滯留鋒面雨）、7-9 月颱風雨與午後雷陣雨（對流雨）、冬季北部東北季風（地形雨）</li><li>臺灣河川特徵：分水嶺＝中央山脈，河川「短小流急、坡陡侵蝕強、流量季節變化極大（南部多『荒溪型』夏洪冬枯）」，唯獨北部「淡水河」因全年有雨，水量較穩（早期可行帆船至大稻埕！）</li><li>臺灣年雨量高達 2500mm 卻仍「缺水」主因：雨量時空分布不均 ＋ 山高坡陡河川短急（大多迅速流入大海）＋ 人口密集人均分得少！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>看到台北／基隆冬天雨量柱狀圖比夏天還高或一樣高，誤以為是南半球地中海氣候（錯！那是台灣東北部迎『東北季風』造成的地形冬雨！）</li><li>以為臺灣年雨量遠高於世界平均所以不缺水（錯！台灣反而被列為世界缺水區之一，因為留不住水＋人口密度極高！）</li><li>搞混最長河流「濁水溪」與流域面積最大河流「高屏溪」！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 臺灣四區氣候圖判讀神器</div><div class='mn-body'><b>北＆東北部（基隆、宜蘭、台北）</b>：氣候：副熱帶季風（冬季 1 月較涼約 15°C）；雨季：「終年有雨」（冬迎東北季風地形雨、夏有颱風對流雨）；河流水文：淡水河水量穩定，具早期航運價值<br/><b>西南部（嘉義、台南、高雄、屏東）</b>：氣候：熱帶季風（冬季 1 月溫暖約 18~20°C、年溫差小）；雨季：「夏雨冬乾」極明顯（90% 雨量集中 5～9 月！）；河流水文：典型「荒溪型」（夏暴漲、冬乾涸見底）</div><div class='mn-sticky'>▸ 高度遞減率：海拔每上升 1000 公尺，降溫約 6°C</div></div><div class='mini-note'><div class='mn-title'>[筆記] 三大降雨類型圖解記憶</div><div class='mn-body'><b>對流雨（西北雨）</b>：夏季午後地面炙熱、熱空氣劇烈上升（短時間大雷雨、下完就放晴）<br/><b>地形雨（迎風坡）</b>：潮濕季風遇高山被迫爬升（基隆宜蘭冬雨；背風坡乾燥／焚風）<br/><b>鋒面雨（梅雨）</b>：冷暖氣團相遇、暖空氣被抬升（台灣 5～6 月滯留鋒連日綿雨）</div><div class='mn-sticky'>▸ 最長＝濁水溪；流域最大＝高屏溪；水量最穩＝淡水河</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u24">
+              <div class="u-head">
+                <span class="u-num">4</span>
+                <div>
+                  <h3>臺灣的人口與聚落</h3>
+                  <div class="u-meta">1下 地理 L1～L2 ｜ <span class="badge hot">會考 10 年 7 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考讀人口金字塔與扶養比公式、超高齡社會（65 歲以上 ≥ 20%）、新住民與移工貢獻、都市化與城鄉差距，以及北部散村（水源充足）vs 南部集村（缺水防盜）。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>人口成長 ＝ 自然增加（出生率 − 死亡率）＋ 社會增加（移入率 − 移出率）！臺灣近年已進入「生不如死（自然負成長）」！</li><li>人口金字塔三大類型：金字塔底寬頂尖（成長型，發展中國家）→ 鐘型（靜止型）→ 底窄頂寬倒三角／縮減型（少子化＋高齡化，臺灣、日本現況！）</li><li>高齡社會指標（65 歲以上人口比例）：≥ 7% 高齡化社會 → ≥ 14% 高齡社會 → ≥ 20%「超高齡社會」（臺灣 2025～2026 邁入超高齡社會！）</li><li>扶養比 ＝ [(幼年 0-14 歲 ＋ 老年 65+ 歲) ÷ 壯年 15-64 歲] × 100%（扶養比越高，青壯年負擔越重！）</li><li>鄉村聚落型態：臺灣「南部」冬季乾旱缺水＋早期拓墾防盜 → 集中在井水／大圳旁形成「集村」；「北部丘陵與宜蘭」全年有雨取水容易 → 農舍分散田間形成「散村」！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>算扶養比時把分母放成「總人口」（大錯！分母一定是『15～64 歲青壯年工作人口』！）</li><li>看到某鄉鎮「自然增加為負」，就以為該鄉鎮總人口一定減少（錯！如果大量人口移入，『社會增加』夠大，總人口還是可能正成長，例如新竹竹北、桃園！）</li><li>搞反台灣南北聚落：南部缺水→集中住一起（集村）；北部多雨→到處有水隨便蓋（散村）！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 臺灣人口金字塔與高齡少子化衝擊</div><div class='mn-body'><b>人口總成長</b>：自然增加(生−死) ＋ 社會增加(入−出)（台灣目前自然負成長）<br/><b>扶養比公式</b>：(幼年 + 老年) ÷ 壯年(15~64) × 100%（分母一定是壯年人口！）<br/><b>超高齡紅線</b>：7% 高齡化 → 14% 高齡 → 20% 超高齡（長照需求急增、勞動力短缺）</div><div class='mn-sticky'>▸ 推力（偏鄉工作少）＋ 拉力（都市薪資高醫療好）→ 人口移入都市</div></div><div class='mini-note'><div class='mn-title'>[筆記] 集村 vs 散村（臺灣南北聚落對照）</div><div class='mn-body'><b>散村（房舍分散在農田間）</b>：常見區：北部丘陵、桃園台地、蘭陽平原；原因：終年有雨、處處可取水、丘陵耕地零碎；優點：住家緊鄰農田，方便就近下田耕作<br/><b>集村（房舍緊密聚集成聚落）</b>：常見區：嘉南平原、澎湖（避風）、早期開墾區；原因：冬季缺水需共用水井／水圳、早期防盜禦敵；優點：守望相助、共享水源與公共設施</div><div class='mn-sticky'>▸ 新住民（婚姻移民）與移工已成為台灣多元文化與勞動的重要力量</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u25">
+              <div class="u-head">
+                <span class="u-num">5</span>
+                <div>
+                  <h3>臺灣的產業與區域特色</h3>
+                  <div class="u-meta">1下 地理 L3～L5 ｜ <span class="badge hot">會考 10 年 8 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考精緻農業與休閒農業、台灣工業區位判斷（例：水泥在花蓮＝原料、麵包在都市＝市場、鋼鐵石化在高雄港＝交通、半導體在竹科＝技術集聚），以及國際貿易入超／出超。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>三級產業演變：第一級（農林漁牧）→ 第二級（製造工業）→ 第三級（服務業，現今占台灣就業人口與 GDP 最高！）</li><li>現代農業轉型：加入 WTO 後面對廉價進口農產品衝擊 → 改推「精緻農業（蘭花、高接梨、茶）」「產銷履歷」「休閒觀光農業（草莓園、農場）」</li><li>工業區位六大因素（會考年年考！）：①原料（笨重易腐：水泥廠在花蓮、糖廠在甘蔗田旁）②市場（易碎易腐保鮮：麵包、鮮奶、飲料、報社在都市）③交通（大宗進口原料：高雄臨海鋼鐵石化港區）④勞力（勞力密集紡織成衣外移東南亞）⑤動力（煉鋁靠電廠）⑥技術與集聚（新竹／中部／南部科學園區：靠近大學與上下游供應鏈！）</li><li>臺灣四大區域特色：北部（政經金融＋竹科高科技、人口最多）；中部（精密機械、農業花卉、中科）；南部（重化鋼鐵石化、最大農業穀倉、高雄港、南科半導體）；東部（好山好水、大理石水泥、有機農業與觀光，交通曾受中央山脈阻隔）</li><li>貿易順差（出超）＝ 出口 ＞ 進口（賺進外匯，臺灣長期呈現出超，主力為積體電路／資通訊電子！）；貿易逆差（入超）＝ 進口 ＞ 出口</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>搞混「出超（順差：賣出去多＝出口＞進口）」與「入超（逆差：買進來多＝進口＞出口）」！（口訣：『出』去的多叫『出』超！）</li><li>把「高雄鋼鐵廠、石化廠」當成原料區位（錯！台灣不產鐵礦石也不產原油，設在高雄港是為了海運進口大宗原料方便，屬於『交通（海港）區位』！）</li><li>以為台灣農業因為就業人數變少就不重要（農業轉型高附加價值精緻農業與糧食安全仍極關鍵！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 工業區位選擇六大天王（會考必出！）</div><div class='mn-body'><b>原料區位</b>：原料笨重失重或極易腐敗（花蓮水泥廠、甘蔗糖廠、魚罐頭）<br/><b>市場區位</b>：成品增重、易碎或需新鮮（汽水飲料、麵包烘焙、玻璃、報紙）<br/><b>交通區位</b>：大宗原料全靠海運進口（高雄臨海鋼鐵廠、煉油石化廠）<br/><b>技術＆集聚</b>：重研發人才與上下游分工（竹科、中科、南科半導體聚落）</div><div class='mn-sticky'>▸ 出超（順差）＝出口＞進口；入超（逆差）＝進口＞出口</div></div><div class='mini-note'><div class='mn-title'>[筆記] 臺灣區域特色與空間革命</div><div class='mn-body'><b>北部區域</b>：政經金融中心＋竹科高科技（人口最多、基隆港、桃園國際機場）<br/><b>中部區域</b>：精密機械、花卉蔬果、中科（彰化田尾花鄉、台中港）<br/><b>南部區域</b>：重化工業＋農漁大倉＋南科（高雄港、台南科技廊帶）<br/><b>東部區域</b>：原民文化、有機農業、觀光（太魯閣、花東縱谷、花蓮大理石）</div><div class='mn-sticky'>▸ 三級產業現況：台灣「第三級服務業」占比最高！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u26">
+              <div class="u-head">
+                <span class="u-num">6</span>
+                <div>
+                  <h3>環境保育與臺灣地名文化</h3>
+                  <div class="u-meta">1下 地理 L6 ｜ <span class="badge ">會考 10 年 4 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考台灣地名密碼（自然地形 vs 歷史拓墾），以及土石流防範、濕地保育（黑面琵鷺）與永續發展觀念。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>地形與自然地名密碼：「崙／崁」＝沙丘／高地（二崙、大崁）；「湖／潭／坑／窩」＝山間凹地或谷地（內湖、竹湖、三坑、九芎窩，未必真的有水！）；「澳／港／鯤鯓」＝海灣或沙洲（蘇澳、鹿港、七鯤鯓）</li><li>歷史開發地名密碼：「營」＝鄭氏軍屯（左營、新營）；「結／圍」＝宜蘭吳沙拓墾防禦組織（五結、頭圍／頭城）；「股／張犁」＝清代合股開墾面積（五股、六張犁、七股）；「寮／厝」＝簡陋工寮屋舍（大寮、腦寮＝採樟腦！）；「隘／土牛」＝清代防原住民界線（三貂嶺隘口、土牛）</li><li>原住民語音譯地名：艋舺（萬華，獨木舟）、打狗（高雄，竹林）、雞籠（基隆）、大員（臺灣）、宜蘭（噶瑪蘭）</li><li>土石流三要件：大量鬆散土石 ＋ 陡峭坡度 ＋ 豪雨集中沖刷（山坡過度超限種檳榔高山茶會破壞水土保持！）</li><li>國家公園與生態保育：臺南七股曾文溪口濕地＝保育瀕危「黑面琵鷺」（台江國家公園）；雪霸＝櫻花鉤吻鮭；墾丁＝熱帶珊瑚礁</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>看到地名有「湖」（如苗栗大湖、台北內湖、陽明山竹子湖），誤以為以前一定都是大湖泊（其實客家與閩南語常把『四周山圍繞的盆狀凹地』稱作湖！）</li><li>看到「頭城、五結、壯圍」不知道是宜蘭的開發組織（宜蘭吳沙拓墾特有地名！）</li><li>把「腦寮」當成醫院（錯！那是清代山區提煉『樟腦』的工寮！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 臺灣地名密碼速查表（會考超愛考！）</div><div class='mn-body'><b>拓墾制度地名</b>：左營（軍屯）、五股／七股（合股）（六張犁（耕地面積）、五結／頭圍（宜蘭））<br/><b>產業與防禦地名</b>：腦寮（樟腦）、糖廍（舊式糖廠）（鹽埕（曬鹽）、土牛／隘寮（番界防線））<br/><b>自然地形地名</b>：鯤鯓（沙洲）、崙（沙丘）、澳（港灣）（內湖／竹子湖（盆地凹谷）、窩（山谷））<br/><b>原民語音譯地名</b>：艋舺（獨木舟）、打狗（竹林）（大員（台灣）、噶瑪蘭（宜蘭））</div><div class='mn-sticky'>▸ 看到「糖廍」＝清代傳統甘蔗製糖廠；「腦寮」＝採樟腦！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 臺灣常見環境災害與保育</div><div class='mn-body'><b>山坡與河川災害</b>：地震多地質鬆 ＋ 颱風暴雨 ＋ 濫墾淺根作物 → 土石流；水庫集水區濫墾 → 泥沙淤積縮短水庫壽命；河川盜採砂石 → 橋墩裸露危及安全<br/><b>沿海與濕地保育</b>：西南沿海超抽地下水 → 地層下陷、海水倒灌；保育七股濕地 → 守護黑面琵鷺、天然滯洪淨水；劃設 9 座國家公園與保護區，兼顧生態與永續發展</div><div class='mn-sticky'>▸ 黑面琵鷺＝台南台江／七股濕地；櫻花鉤吻鮭＝雪霸國家公園</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u27">
+              <div class="u-head">
+                <span class="u-num">7</span>
+                <div>
+                  <h3>中國的地形、氣候與人口</h3>
+                  <div class="u-meta">2上 地理 L1～L3 ｜ <span class="badge hot">會考 10 年 7 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考中國地形三級階梯（青藏高原→黃土內蒙新疆→東部平原）、季風氣候 vs 溫帶乾燥／高地氣候、水土資源「南澇北旱（南水北調）」，以及東南密西北疏的人口分布。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>地勢「西高東低，呈三級階梯」：①第一級：青藏高原（世界屋脊，平均＞4000m，長江黃河發源地！）②第二級：蒙古高原、黃土高原、新疆盆地、四川盆地、雲貴高原 ③第三級：東北、華北、長江中下游平原（人口農業最集中！）→ 大河皆由西向東入太平洋！</li><li>中國最重要地理分界線：「秦嶺—淮河」（超級必考！）：1 月均溫 0°C 等溫線、年雨量 750mm 等雨線 → 以南（副熱帶／熱帶季風、稻米、河運船隻、水田、不結冰）；以北（溫帶季風、小麥雜糧、馬車陸運、旱田、冬季結冰）！</li><li>乾燥氣候（西北內陸新疆／內蒙）：距海遙遠＋山脈阻擋水氣 → 降水稀少、年溫差與日溫差極大（「早穿皮襖午穿紗，圍著火爐吃西瓜」），農業靠高山雪水「坎兒井」綠洲灌溉！</li><li>人口分布界線：「黑河—騰衝線」（由東北斜畫至西南）→ 東南部占約 94% 人口（平原多、季風雨量足、經濟發達）；西北部占僅 6%（高原沙漠乾冷）！</li><li>人口政策轉折：1979「一胎化」壓低出生率但也造成「性別比失衡（重男輕女）、嚴重少子化與未富先老」→ 2016 改二孩、2021 開放三孩！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>把「秦嶺—淮河（南北氣候農業分界）」跟「黑河—騰衝線（東西人口疏密分界）」搞混！</li><li>以為新疆瓜果特別甜是因為下雨很多（錯！是因為乾燥晴朗『日照足』＋『日夜溫差大』，白天光合猛造糖、晚上天冷呼吸消耗少，糖分全累積在果實裡！）</li><li>把「黃土高原（風力堆積黃土、千溝萬壑水土流失嚴重，黃河泥沙來源！）」跟「雲貴高原（石灰岩喀斯特地形、崎嶇多溶洞！）」搞混！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 秦嶺—淮河：中國南北大對比</div><div class='mn-body'><b>秦嶺—淮河以北（北方）</b>：氣候：溫帶季風（1 月 ＜ 0°C、雨 ＜ 750mm）；農業：旱田、種小麥與雜糧（一年一穫～兩年三穫）；水文＆飲食：冬季河流結冰、麵食為主（北麵）<br/><b>秦嶺—淮河以南（南方）</b>：氣候：副熱帶／熱帶季風（1 月 ＞ 0°C、雨 ＞ 750mm）；農業：水田、種水稻與茶葉（一年二～三穫）；水文＆飲食：終年不結冰可行船、米食為主（南米）</div><div class='mn-sticky'>▸ 四大高原特色：青藏(最高)｜內蒙(草原平緩)｜黃土(水土流失)｜雲貴(喀斯特溶洞)</div></div><div class='mini-note'><div class='mn-title'>[筆記] 中國三大自然區域速記</div><div class='mn-body'><b>東部季風區</b>：黑河—騰衝線以東，雨熱同期（占 94% 人口，農業與都會核心）<br/><b>西北乾燥區</b>：距海遠＋高山擋水氣，溫差極大（新疆坎兒井綠洲瓜果、內蒙游牧）<br/><b>青藏高寒區</b>：平均海拔 ＞4000m，空氣稀薄（犛牛、青稞、青藏鐵路克服凍土）</div><div class='mn-sticky'>▸ 人口分界＝黑河—騰衝線；南北氣候農業分界＝秦嶺—淮河</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u28">
+              <div class="u-head">
+                <span class="u-num">8</span>
+                <div>
+                  <h3>中國的產業、區域與轉型</h3>
+                  <div class="u-meta">2上 地理 L4～L6 ｜ <span class="badge hot">會考 10 年 6 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考改革開放由東南沿海經濟特區向內陸推進、東部(外貿科技) vs 中部(農礦能源) vs 西部(能源開發與西部大開發)、以及工資上漲引發外資轉往東南亞或內陸。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>改革開放空間推演（1978 起）：率先開放「東南沿海」設經濟特區（深圳毗鄰香港、廈門毗鄰台灣）→ 形成三大核心經濟圈：①「珠江三角洲」（深圳廣州香港：最早電子代工與港資台商基地）②「長江三角洲」（上海蘇州：金融外貿科技龍頭）③「環渤海」（北京天津：政治科技重工業）！</li><li>經濟角色轉變：早期憑「龐大廉價勞力＋土地便宜＋政策優惠」成為「世界工廠」→ 近年沿海工資與環保成本飆升，改朝自動化高科技升級，同時因 14 億人口消費力壯大而成為「世界市場」！</li><li>區域失衡與民工潮：東部富裕、中西部落後 → 龐大「農民工」湧向東部沿海打工（造成春運奇觀與農村留守兒童），政府遂推「西部大開發」（西氣東輸、西電東送、青藏鐵路）與「一帶一路」</li><li>三大環境危機：①「霧霾／酸雨」（燃煤發電與工廠汽車排放）②「土地沙漠化與沙塵暴」（西北過度放牧開墾，甚至隨東北季風吹來台灣！）③「長江三峽大壩爭議」（優：防洪、水力發電、改善航運；缺：百萬移民、淹沒古蹟、下游泥沙減與生態改變）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>搞混三大經濟圈特色：最早靠「香港鄰近優勢」起飛的經濟特區深圳＝「珠江三角洲」；中國金融航運最大樞紐上海＝「長江三角洲」！</li><li>以為「西氣東輸、西電東送」是東部把能源送去西部（錯！字面寫得很清楚：是『西部』把天然氣與電力輸送給極度缺能源的『東部』沿海都市與工廠！）</li><li>以為沙塵暴是夏天吹來的（錯！中國西北沙塵暴多發生在『冬末春初』，隨強勁北方季風／冷鋒南下影響華北甚至台灣！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 中國三大經濟地帶互補架構</div><div class='mn-body'><b>東部沿海地帶</b>：珠三角、長三角、環渤海（資金、技術、港口、外貿核心（但缺能源土地貴））<br/><b>中部地帶</b>：糧食農業基地＋能源煤礦（承接東部產業轉移、農民工主要來源）<br/><b>西部地帶</b>：地廣人稀、石油天然氣水力豐（西氣東輸、西電東送、青藏鐵路開發）</div><div class='mn-sticky'>▸ 深圳鄰香港（珠三角）；廈門鄰台灣；上海居長江口（長三角）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 中國經濟崛起伴隨的環境代價</div><div class='mn-body'><b>大氣與生態問題</b>：霧霾（PM2.5）＆酸雨：高度依賴燃煤發電與重工業；沙漠化＆沙塵暴：西北過度放牧開墾，冬春隨季風吹至日韓台灣<br/><b>水資源與工程爭議</b>：黃河過去曾因中上游過度引水與氣候變遷發生「斷流」；南水北調解華北缺水；三峽大壩兼具發電防洪與生態移民爭議</div><div class='mn-sticky'>▸ 世界工廠（廉價代工）→ 產業升級 ＋ 世界市場（內需消費）</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u29">
+              <div class="u-head">
+                <span class="u-num">9</span>
+                <div>
+                  <h3>東北亞（日本與朝鮮半島）</h3>
+                  <div class="u-meta">2下 地理 L1 ｜ <span class="badge hot">會考 10 年 6 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考日本島弧多地震火山溫泉、東西兩岸降雨季節相反、加工貿易型高度工業化與高齡少子、以及朝鮮半島「北礦重工、南平農科技（南韓財閥）」。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>日本地形氣候：環太平洋火山地震帶（多火山溫泉、311 東日本大地震）；南北狹長（溫帶季風氣候＋海洋性調節）</li><li>日本冬夏雨量超常考：「冬季」西北季風經過日本海吸飽水氣 → 迎風的『西岸（日本海側、合掌村、北海道）』暴雪連連，背風的『東岸（東京、太平洋側）』晴朗乾燥！「夏季」東南季風 → 太平洋側多雨！</li><li>漁業與工業：日本東方外海「黑潮（暖流）與親潮（寒流）」交會 → 浮游生物多，形成世界級「北海道大漁場」！本土缺乏礦產能源，工廠高度集中在「太平洋沿岸工業帶」（東京灣、大阪、名古屋，方便海運進口原料與出口汽車電子！）</li><li>朝鮮半島（北緯 38° 分界）：「北韓」多山地、富煤鐵礦產、共產計畫經濟、氣候較乾冷；「南韓」多平原丘陵、以大企業「財閥」（三星、現代）主導半導體、造船與韓流文化（K-pop）外銷！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為日本冬季吹「東北季風」（錯！緯度較高、位處蒙古高壓東南方，日本與華北冬季吹的是『西北季風』！經過日本海在西岸下暴雪！）</li><li>以為日本工業區蓋在中央山區靠礦產（錯！日本極缺礦產，工廠全擠在『太平洋沿岸海港』方便進出口！）</li><li>搞混寒暖流交會處：「黑潮（暖）＋親潮（寒）」交會在日本東北／北海道外海，帶來極豐富漁業資源！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 日本冬季：日本海側暴雪 vs 太平洋側晴乾</div><div class='mn-body'><b>西岸・日本海側（新潟、白川鄉）</b>：冬季：迎「西北季風」（經日本海吸飽水氣）→ 暴雪！；建築適應：合掌村超陡茅草屋頂（防積雪壓垮）；氣候圖特徵：12～2 月冬季降水量反而最高！<br/><b>東岸・太平洋側（東京、大阪）</b>：冬季：背風坡 → 晴朗乾冷少雪；夏季：迎東南季風＋颱風 → 夏季多雨！；經濟核心：港灣優良，全國工業與人口高度集中（太平洋工業帶）</div><div class='mn-sticky'>▸ 黑潮（暖）＋ 親潮（寒）交會 → 日本北海道世界級大漁場</div></div><div class='mini-note'><div class='mn-title'>[筆記] 朝鮮半島（北韓 vs 南韓）對照表</div><div class='mn-body'><b>北韓（朝鮮）</b>：自然：多山地高原、冬冷乾燥、富煤鐵水力資源；制度：極權共產計畫經濟、對外封閉；困境：長期偏重軍事重工業，糧食與民生物資短缺<br/><b>南韓（大韓民國）</b>：自然：西南部平原較多、氣候較溫濕；經濟：出口導向、政府扶持大型「財閥」（三星、現代、LG）；軟實力：半導體、造船、汽車 ＋ K-pop 韓劇文化行銷全球</div><div class='mn-sticky'>▸ 日本工業區＝太平洋沿岸「交通（海港）區位」</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u30">
+              <div class="u-head">
+                <span class="u-num">10</span>
+                <div>
+                  <h3>東南亞與南亞</h3>
+                  <div class="u-meta">2下 地理 L2～L3 ｜ <span class="badge hot">會考 10 年 7 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考東南亞殖民留下的單一熱帶栽培業（橡膠、棕櫚油、咖啡）、東協（ASEAN）與勞力密集製造業崛起、以及南亞喜馬拉雅山擋冷氣流、乞拉朋吉世界雨極與印度人口超越中國成世界第一。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>東南亞分兩塊：①「中南半島」（越寮柬泰緬，山河相間南北縱列、熱帶季風氣候、稻米大出口區）②「南洋群島」（印尼、菲律賓、馬來西亞、新加坡，火山地震多、熱帶雨林氣候、終年高溫午後雷陣雨）</li><li>戰略咽喉：「麻六甲海峽」連結太平洋與印度洋 → 「新加坡」憑轉口貿易與金融躍升東南亞最富裕國家！</li><li>殖民遺產「熱帶栽培業」：歐美殖民者引進大農場單一經濟作物外銷（馬來西亞／印尼油棕與天然橡膠、越南咖啡）→ 缺點：價格受國際波動、砍伐雨林引發霧霾生態破壞！</li><li>南亞（印度半島）：北有「喜馬拉雅山」擋住北方冷氣團（冬季比同緯度暖！）＋攔截夏季「西南季風」水氣 → 印度東北部「乞拉朋吉」成世界雨極！但季風來早來晚極易造成旱災水災！</li><li>印度轉型與文化：人口已超越中國成世界第一大國！傳統「印度教（崇拜牛、種姓制度雖已立法廢除仍影響婚姻社會）」；憑藉「英語優勢（英國殖民）＋數理人才＋與歐美時差互補」，在南部「班加羅爾（印度矽谷）」發展世界級軟體與客服外包！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為東南亞全部都是「熱帶雨林氣候」（錯！中南半島有明顯乾濕季是『熱帶季風』；赤道附近的南洋群島才是終年高溫多雨的『熱帶雨林』！）</li><li>以為東南亞只信佛教（中南半島多信上座部佛教，但印尼與馬來西亞是全球穆斯林人口最多的『伊斯蘭教』大國、菲律賓因曾受西班牙殖民多信『天主教』！）</li><li>以為印度跟巴基斯坦／孟加拉信同一宗教（印度主信印度教；巴基斯坦與孟加拉則因 1947 印巴分治以「伊斯蘭教」為主！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 東南亞多元拼圖：地形・氣候・宗教</div><div class='mn-body'><b>中南半島（陸塊）</b>：地形：山河相間、南北縱列（湄公河最長）；氣候：熱帶季風（夏雨冬乾，泰國越南稻米大出口）；宗教：多信佛教（越南受中華文化影響深）<br/><b>南洋群島（島嶼）</b>：地形：板塊交界多火山地震，火山灰土壤肥沃；氣候：熱帶雨林（終年高溫、午後對流雨）；宗教：印尼／馬來＝伊斯蘭教；菲律賓＝天主教</div><div class='mn-sticky'>▸ 東協（ASEAN）＝東南亞區域經濟整合組織，年輕勞力龐大</div></div><div class='mini-note'><div class='mn-title'>[筆記] 南亞印度四大必考重點</div><div class='mn-body'><b>三大地形帶</b>：北喜馬拉雅山、中恆河印度河平原（南德干高原（班加羅爾所在，氣候涼爽））<br/><b>西南季風主宰</b>：夏吹西南季風帶來 80% 雨量（乞拉朋吉世界雨極；季風失常即水旱災）<br/><b>宗教與分治</b>：印度＝印度教（敬牛、種姓影響）（巴基斯坦＆孟加拉＝伊斯蘭教（喀什米爾衝突））<br/><b>班加羅爾矽谷</b>：英語＋數理人才＋美印時差互補（全球軟體外包與跨國客服中心）</div><div class='mn-sticky'>▸ 印度人口已正式超越中國，擁有龐大「人口紅利」年輕勞動力！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u31">
+              <div class="u-head">
+                <span class="u-num">11</span>
+                <div>
+                  <h3>西亞與北非（伊斯蘭世界）</h3>
+                  <div class="u-meta">2下 地理 L4 ｜ <span class="badge hot">會考 10 年 6 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考副熱帶高壓下沉氣流造就撒哈拉與阿拉伯沙漠、波斯灣石油經濟轉型（杜拜觀光金融）、以色列滴灌農業與科技立國，以及宗教聖地耶路撒冷與水資源衝突。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>自然環境：北回歸線經過，終年受「副熱帶高氣壓（下沉氣流）」籠罩 → 廣大「熱帶沙漠氣候」（撒哈拉沙漠、阿拉伯沙漠）；地中海沿岸為「夏乾冬雨的地中海型氣候」！</li><li>乾燥適應智慧：伊朗坎兒井、以色列世界頂尖「滴灌技術」（省水精準供水！）、海灣富裕國「海水淡化廠」、寬鬆長袍防曬防風沙、平頂厚土牆泥磚屋（隔熱保涼）</li><li>戰略與黑金：居歐亞非三洲樞紐，「蘇伊士運河（紅海↔地中海）」大幅縮短歐亞航程；「波斯灣」蘊藏全球逾半石油，產油國組「石油輸出國組織（OPEC）」影響油價！</li><li>產油國轉型：石油終會枯竭 → 阿聯「杜拜」砸重金轉型國際航空轉運站、豪華觀光與金融中心（高薪引進大量南亞東南亞移工！）</li><li>衝突三大根源：①宗教與領土（耶路撒冷、以色列猶太人 vs 巴勒斯坦阿拉伯人「以巴衝突」）②「水資源爭奪」（幼發拉底河、底格里斯河、約旦河、尼羅河上下游建水壩搶水！）③石油與列強干預！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為西亞北非是「距海太遠」才變沙漠（錯！撒哈拉跟阿拉伯半島兩邊緊鄰大海，變沙漠主因是位在北回歸線附近終年受『副熱帶高氣壓下沉氣流』籠罩！中亞新疆才是距海太遠！）</li><li>以為地中海型氣候是「夏雨冬乾」（大錯特錯！記死：地中海型氣候是全球唯一『夏乾冬雨』！夏天受副高控制乾熱、冬天受西風帶控制多雨！）</li><li>搞混「蘇伊士運河（埃及，連紅海與地中海）」與「荷姆茲海峽（波斯灣出口，全球石油咽喉）」！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 西亞與北非「三大關鍵字」全景卡</div><div class='mn-body'><b>熱帶沙漠（副高）</b>：北回歸線經過，下沉氣流乾燥（白長袍防曬、平頂厚土屋、以色列滴灌）<br/><b>波斯灣石油＋OPEC</b>：全球逾半儲油量，經濟命脈（杜拜轉型航空金融觀光、引入外籍移工）<br/><b>三洲交通咽喉</b>：埃及蘇伊士運河（紅海↔地中海）（荷姆茲海峽（波斯灣油輪必經））<br/><b>區域衝突三根源</b>：宗教聖地＋跨國搶水＋石油利益（耶路撒冷以巴衝突、兩河／尼羅河水權）</div><div class='mn-sticky'>▸ 地中海沿岸＝夏乾冬雨（橄欖、葡萄、柑橘耐旱作物）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 以色列 vs 波斯灣產油國發展比較</div><div class='mn-body'><b>波斯灣產油國（沙烏地、阿聯等）</b>：優勢：坐擁極豐富石油天然氣（OPEC 核心）；供水：斥資興建大型「海水淡化廠」；轉型：趁油源未竭發展航空轉運、金融與奢華觀光（杜拜）<br/><b>以色列（猶太人國家）</b>：條件：國土狹小、多沙漠、幾乎沒有石油；農業：發明精準省水「滴灌技術」外銷蔬果花卉至歐洲；產業：重教育研發，成為世界級資安、AI 與新創科技重鎮</div><div class='mn-sticky'>▸ 埃及「尼羅河」定期氾濫孕育古文明，阿斯旺高壩後可全年灌溉但也減泥沙</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u32">
+              <div class="u-head">
+                <span class="u-num">12</span>
+                <div>
+                  <h3>漠南非洲</h3>
+                  <div class="u-meta">2下 地理 L5 ｜ <span class="badge hot">會考 10 年 5 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考漠南非洲三大氣候帶（雨林→莽原乾濕季動物大遷徙→沙漠）、赤道高地卻涼爽（肯亞吉力馬札羅山雪頂）、殖民經濟困境與當代行動支付／人口紅利潛力。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>地形：「高原大陸」（平均海拔高，海岸平直少良港、河川多瀑布水力豐但航運不便）；東部有板塊張裂形成的「東非大裂谷」（多狹長深湖與火山，如吉力馬札羅山雖在赤道卻因海拔近 6000m 終年積雪！）</li><li>氣候「以赤道為中心，南北對稱分布」（超級必考！）：赤道「熱帶雨林（剛果盆地）」→ 兩側「熱帶莽原（高草稀疏樹木、乾濕季分明，上演壯觀非洲動物大遷徙！）」→ 南北回歸線「熱帶沙漠（撒哈拉、喀拉哈里）」→ 最南北端「地中海型（南非開普敦）」！</li><li>殖民遺留三大傷痕：①「國界線筆直」切割部落 → 獨立後族群內戰頻發 ②「單一農礦出口經濟」（可可、咖啡、鑽石、黃金、銅礦）→ 賺原料微利、卻花高價進口工業品與糧食，經濟極易受國際價格衝擊！③基礎設施鐵路只從礦區直通港口，國內互聯差</li><li>環境與發展：撒哈拉南緣「薩赫爾」過度放牧→沙漠化加劇與饑荒；當代轉型：「公平貿易」（如公平貿易咖啡可可保障農民合理收入）、肯亞／坦尚尼亞「野生動物生態觀光」、年輕人口紅利與手機行動支付跳躍發展！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為非洲整個大陸都是熱到爆的沙漠或雨林（錯！東非高原海拔高，如肯亞首都奈洛比雖在赤道旁卻四季如春涼爽宜人！）</li><li>以為動物大遷徙（斑馬、牛羚、獅子）發生在「熱帶雨林」（錯！那是在乾濕季分明的『熱帶莽原』，動物逐水草而居！）</li><li>把「公平貿易」誤解成『免費捐錢救濟』（錯！公平貿易是透過合理保底收購價、減少中間剝削與友善環境，讓產地小農靠自己勞力尊嚴脫貧！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 非洲「南北對稱氣候帶」與高原地形</div><div class='mn-body'><b>熱帶雨林（剛果盆地）</b>：終年高溫多雨、林木茂密潮濕，人口較稀少<br/><b>熱帶莽原（乾濕季分明）</b>：高草疏林，動物追逐雨季上演大遷徙（肯亞、坦尚尼亞）<br/><b>熱帶沙漠（副高籠罩）</b>：北撒哈拉、南喀拉哈里沙漠；薩赫爾區嚴重沙漠化<br/><b>地中海型（最北＆南非開普敦）</b>：夏乾冬雨，盛產葡萄與葡萄酒（南非最發達！）</div><div class='mn-sticky'>▸ 東非高原海拔高→雖在赤道但涼爽宜居（吉力馬札羅山雪頂！）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 漠南非洲的殖民困境與當代轉機</div><div class='mn-body'><b>歷史殖民留下的枷鎖</b>：國界線筆直切割族群 → 獨立後部族衝突內戰；單一初級農礦出口（可可、咖啡、銅、鑽石）→ 利潤低易波動；基礎設施缺乏、部分區面臨愛滋病與乾旱饑荒<br/><b>現代新希望與轉型</b>：公平貿易（Fair Trade）保障咖啡可可小農收益；肯亞、坦尚尼亞發展「野生動物生態觀光」外匯；跳躍式發展：跳過有線銀行直接普及「手機行動支付」！</div><div class='mn-sticky'>▸ 板塊張裂＝東非大裂谷；最發達國＝南非（鑽石黃金工業）</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u33">
+              <div class="u-head">
+                <span class="u-num">13</span>
+                <div>
+                  <h3>歐洲與俄羅斯</h3>
+                  <div class="u-meta">3上 地理 L1～L3 ｜ <span class="badge hot">會考 10 年 8 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考歐洲四大分區地形氣候（北歐峽灣、西歐平原暖流、南歐阿爾卑斯與地中海、東歐過渡）、歐盟單一市場與歐元優缺點，以及俄羅斯橫跨歐亞、重工業與油氣出口。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>歐洲氣候奇蹟：緯度雖高（倫敦、巴黎竟比黑龍江哈爾濱還北！），但因「北大西洋暖流 ＋ 盛行西風」吹入平坦西歐平原 → 「溫帶海洋性氣候」（終年溫和濕潤、年溫差小、港口終年不凍！適合『酪農業』與混合農業！）</li><li>歐洲三大地形與冰河痕跡：北歐斯堪地那維亞半島（受冰河侵蝕形成深邃「峽灣海岸」、挪威水力漁業石油）；中部「歐俄大平原」（農業與人口精華）；南歐「阿爾卑斯山脈」（板塊擠壓年輕褶皺山、瑞士觀光鐘錶精密工業）</li><li>南歐地中海型氣候（義大利、西班牙、希臘）：「夏乾冬雨」→ 盛產橄欖、葡萄（紅酒）、柑橘，加上陽光沙灘古蹟成歐洲度假勝地！</li><li>歐洲聯盟（EU，歐盟）：前身歐洲共同體 → 整合為單一關稅市場、人員貨物自由流通（申根簽證）、多數成員共用「歐元（Euro）」；但也面臨歐債危機、難民問題與「2020 英國脫歐（Brexit）」！</li><li>俄羅斯（世界面積最大國）：橫跨歐亞（烏拉山分界），人口與經濟 75% 集中在較溫暖的「歐俄平原（莫斯科、聖彼得堡）」；西伯利亞為廣大「副極地針葉林（泰加林）」與永凍土，蘊藏巨量「石油與天然氣」（透過管線輸往歐洲與亞洲）！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為歐洲高緯度冬天一定像加拿大或哈爾濱一樣冰天雪地（錯！西歐與北歐挪威沿岸受『北大西洋暖流＋西風』強烈增溫，連北極圈內的挪威港都能終年不凍！）</li><li>以為英國以前曾經使用「歐元」（錯！英國加入歐盟期間一直堅持保留『英鎊』，從未改用歐元，且已於 2020 年正式脫歐！）</li><li>以為俄羅斯的人口和首都莫斯科在廣大的西伯利亞（錯！俄羅斯雖 3/4 面積在亞洲西伯利亞，但 3/4 人口與政經中心都在『歐洲部分（歐俄平原）』，所以俄羅斯傳統上被歸類為歐洲國家！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 歐洲四大分區特色一頁秒背</div><div class='mn-body'><b>北歐（挪・瑞・芬・冰）</b>：冰河峽灣＆千湖、針葉林（高福利、綠能、瑞典 IKEA、挪威石油鮭魚）<br/><b>西歐（英・法・德・荷）</b>：暖流＋西風（溫帶海洋）＋大平原（酪農業、萊因河航運、工業科技金融核心）<br/><b>南歐（義・西・葡・希）</b>：地中海型（夏乾冬雨）＋古蹟陽光（橄欖油、葡萄酒、設計時尚與觀光業）<br/><b>東歐＆俄羅斯</b>：溫帶大陸性（年溫差大）＋能源林業（俄羅斯油氣出口、西伯利亞大鐵路）</div><div class='mn-sticky'>▸ 北大西洋暖流 ＋ 盛行西風 ＝ 歐洲高緯不凍的秘密武器！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 歐洲聯盟（EU）整合與挑戰</div><div class='mn-body'><b>整合優勢（團結力量大）</b>：關稅同盟：會員國間貨物免關稅自由流通；申根區：持單一簽證跨國自由旅行工作；單一貨幣「歐元」：降低跨國貿易匯率風險<br/><b>面臨挑戰與裂痕</b>：各國經濟落差大（德法強 vs 南歐曾爆發歐債危機）；中東北非難民潮引發各國移民配額爭議；2020 年英國正式脫歐（Brexit），重塑歐洲版圖</div><div class='mn-sticky'>▸ 俄羅斯 3/4 面積在亞洲，但 3/4 人口與政經在「歐俄平原」</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u34">
+              <div class="u-head">
+                <span class="u-num">14</span>
+                <div>
+                  <h3>北美洲（美國與加拿大）</h3>
+                  <div class="u-meta">3上 地理 L4 ｜ <span class="badge hot">會考 10 年 7 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考北美洲東西高、中間低導致冷暖氣團長驅直入（冬季極地寒流直衝南方＋春夏龍捲風）、五大湖水運與舊工業區轉型「陽光帶（Sun Belt）」，以及加拿大資源與移民多元文化。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>北美洲三大南北縱列地形：①西側：高大年輕「洛磯山脈」（太平洋板塊擠壓，擋住太平洋水氣→內陸乾燥高原）②中部：廣闊平坦「中央大平原」（密西西比河灌溉，南北毫無高山阻擋！）③東側：古老低緩「阿帕拉契山脈」（富煤礦）</li><li>地形造就極端天氣：中部平原南北敞開無橫向山脈 → 冬季北極冷氣團一路直撲墨西哥灣（暴風雪）；春夏冷空氣與墨西哥灣暖濕氣流在中部劇烈相撞 → 全球最強「龍捲風走廊」！</li><li>美國現代商業化農業：地廣人稀＋高度機械化＋「專業化農業帶」（例：東北五大湖涼濕近大都市＝『酪農業』；中部肥沃黑土＝『玉米帶』與『小麥帶』；加州地中海型氣候＝葡萄酒與蔬果！）</li><li>美國工業重心轉移：早期集中在東北部「五大湖區（煤鐵豐富、底特律汽車城、紐約金融）」，後來傳統重工業衰退變「鐵鏽帶」→ 資金人才轉往氣候溫暖、地價低、科技發達的南部與西部「陽光帶（加州『矽谷』高科技、西雅圖航太軟體、德州石化航太！）」</li><li>加拿大（世界面積第二大）：高緯度酷寒、人口 90% 緊貼南部美加邊界居住；富森林（紙漿木材）、小麥、水力與石油，奉行「多元文化（英法雙語，魁北克法語區）」！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為美國農業因為農民比例不到 2% 所以農產量很小（大錯！美國憑高度機械化與專業化農業帶，反而是全球最大的農產品出口超級大國！）</li><li>搞混美國中部為何多龍捲風與寒流（主因是『南北縱向山脈、中部大平原無東西向高山阻擋』，讓南北冷暖氣團長驅直入相撞！）</li><li>把美國「矽谷（加州舊金山灣區，高科技資訊研發）」跟「底特律（五大湖區，傳統汽車城）」位置搞混！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 北美洲地形剖面（西→中→東）與氣候效應</div><div class='mn-body'><b>西部：洛磯山脈</b>：板塊擠壓高大年輕山脈（阻擋太平洋水氣；加州沿岸地中海氣候）<br/><b>中部：中央大平原</b>：密西西比河灌溉、南北敞開（小麥玉米大糧倉；冷暖交會多「龍捲風」）<br/><b>東部：阿帕拉契山</b>：古老低緩、蘊藏豐富煤礦（助五大湖與東岸早期鋼鐵工業崛起）</div><div class='mn-sticky'>▸ 五大湖＝冰河侵蝕形成；加拿大 90% 人口緊靠南方美加邊界</div></div><div class='mini-note'><div class='mn-title'>[筆記] 美國產業升級：鐵鏽帶 → 陽光帶</div><div class='mn-body'><b>東北部五大湖區（傳統核心）</b>：優勢：五大湖水運＋阿帕拉契煤礦＋鐵礦；過去：匹茲堡鋼鐵、底特律汽車城（後稱鐵鏽帶）；現況：紐約金融文化中心、波士頓名校生技轉型<br/><b>西部＆南部陽光帶（新興引擎）</b>：加州「矽谷」：全球軟體、AI、半導體創新心臟；洛杉磯好萊塢（文化影視）、西雅圖（波音／微軟／亞馬遜）；休士頓（石化、NASA 航太）＋ 美墨邊境分工（USMCA）</div><div class='mn-sticky'>▸ 美國農業特色：專業化農業帶 ＋ 高度機械化 ＋ 全球最大出口國</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u35">
+              <div class="u-head">
+                <span class="u-num">15</span>
+                <div>
+                  <h3>中南美洲</h3>
+                  <div class="u-meta">3上 地理 L5 ｜ <span class="badge hot">會考 10 年 6 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考安第斯山脈（世界最長山脈、秘魯寒流造就阿塔卡馬世界最乾沙漠）、亞馬孫盆地雨林保育、殖民留下的拉丁混血文化與貧富懸殊（貧民窟），以及巴拿馬運河戰略地位。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>文化與語言：「拉丁美洲」因 16 世紀起受「西班牙（大多數國家）」與「葡萄牙（巴西！）」殖民，盛行天主教、拉丁語系與白人／印第安／黑人高度融合的「混血文化」（森巴、足球、嘉年華）！</li><li>兩大地形奇景：①西岸世界最長山脈「安第斯山脈」（板塊擠壓多地震火山，熱帶區因海拔高涼爽，古印加帝國與現代大城如墨西哥城、波哥大、基多皆建於『高原山地』！）②東部全球最大「亞馬孫盆地（熱帶雨林）」與「巴拉圭—拉布拉他平原（阿根廷潘帕斯草原畜牧小麥！）」</li><li>地球之肺危機：巴西亞馬孫雨林為全球最大碳匯與生物多樣性寶庫 → 近年因過度砍伐開闢「牧牛場、大豆田、採礦與修路」導致雨林銳減，加劇全球暖化！</li><li>秘魯寒流與阿塔卡馬沙漠：南美西岸受副高＋安第斯山阻擋＋「秘魯寒流」減濕降溫 → 智利北部形成世界最乾「阿塔卡馬沙漠」，外海則因湧升流成為世界大漁場（若發生「聖嬰現象」湧升流減弱，漁獲暴跌、沿岸暴雨！）</li><li>交通咽喉：「巴拿馬運河」打通大西洋與太平洋，大幅縮短美國東西岸與亞洲海運距離！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為中南美洲「全部」都講西班牙語（錯！面積最大、人口最多的『巴西』曾被葡萄牙殖民，官方語言是『葡萄牙語』！）</li><li>以為熱帶的南美洲大城市都蓋在低窪平地（錯！安第斯山區熱帶國家如秘魯、哥倫比亞、厄瓜多、墨西哥，因低地悶熱潮濕，首都與人口多集中在涼爽的『高山高原』上！）</li><li>搞混「聖嬰現象（El Niño）」對秘魯外海的影響：正常年份秘魯外海冷且湧升流強→漁獲超多、沿岸乾旱；聖嬰年暖水東移→湧升流減弱→「漁獲銳減、沿岸豪雨成災」！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 中南美洲四大地理明星考點</div><div class='mn-body'><b>安第斯山＆高原城</b>：世界最長山脈、熱帶高地涼爽（古印加馬丘比丘、垂直農業、高城聚落）<br/><b>亞馬孫熱帶雨林</b>：地球之肺、最大流域與物種庫（過度砍伐改牧牛種大豆 → 全球暖化危機）<br/><b>拉丁混血＆貧富差</b>：西語＋巴西葡語＋天主教（大城過度都市化（里約熱內盧貧民窟））<br/><b>巴拿馬＆秘魯寒流</b>：運河連太、大兩洋；寒流造漁場（智利阿塔卡馬世界最乾沙漠＋智利紅酒）</div><div class='mn-sticky'>▸ 中南美最大國＝巴西（講葡萄牙語！）；首都＝巴西利亞（為開發內陸遷都！）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 中南美洲的經濟挑戰：過度都市化與原物料依賴</div><div class='mn-body'><b>自然資源與農礦出口</b>：巴西：咖啡、大豆、甘蔗（生質酒精燃料）、鐵礦；智利：銅礦（世界第一）、紅酒、鮭魚、櫻桃；阿根廷：潘帕斯草原牛肉與小麥；委內瑞拉：石油<br/><b>社會經濟挑戰</b>：大莊園制度遺留土地集中 → 貧富差距極端懸殊；農村人口盲目湧入少數超大都市 → 形成龐大「貧民窟」與治安問題；過度依賴原物料出口，經濟容易大起大落</div><div class='mn-sticky'>▸ 聖嬰現象時，秘魯外海海水異常變暖 → 漁獲大減、沿岸豪雨！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u36">
+              <div class="u-head">
+                <span class="u-num">16</span>
+                <div>
+                  <h3>大洋洲、兩極與全球化議題</h3>
+                  <div class="u-meta">3下 地理 L1～L3 ｜ <span class="badge hot">會考 10 年 7 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考澳洲乾旱內陸（大自流井盆地）與東南沿海人口集中、紐西蘭火山冰河觀光與乳品出口、南北極差異與北極航道開通、以及全球化跨國分工與減碳永續。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>澳洲（大洋洲最大國）：長期孤立海洋演化出獨特有袋類（袋鼠、無尾熊）；南回歸線貫穿、副高籠罩＋東側大分水嶺阻擋太平洋水氣 → 「中西部廣大熱帶沙漠」，人口集中氣候溫濕的「東南部沿海」（雪梨、墨爾本、坎培拉）！</li><li>澳洲經濟名言：「騎在羊背上的國家（內陸半乾燥粗放牧羊產羊毛、大自流井地下水）」「坐在礦車上的國家（大量出口鐵礦、煤礦、天然氣至中國、日本、台灣！）」</li><li>紐西蘭（南半球溫帶海洋性氣候）：終年西風溫濕 → 草場青翠「酪農業（乳製品、奇異果）極發達」！北島多火山溫泉、南島多壯麗「冰河峽灣（南阿爾卑斯山）」；原住民為南島語族「毛利人」！</li><li>北極 vs 南極（超高頻考點！）：「北極」是海洋（北極海結冰、有北極熊、原住民因紐特人、暖化融冰開通『北極航道』引發美俄加爭資源！）；「南極」是平均海拔最高的冰雪大陸（有企鵝、無永久定居原住民、《南極條約》規定僅供和平科學研究禁止軍事採礦！）</li><li>太平洋低窪珊瑚礁島國（吐瓦魯、吉里巴斯）：全球暖化海平面上升面臨「滅頂成為氣候難民」危機！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為北極有企鵝、南極有北極熊（大錯特錯！記死：「北極熊在北極（海）、企鵝在南極（陸）」，兩者永遠不會遇見！）</li><li>以為澳洲人住滿整個澳洲大陸（錯！澳洲中西部幾乎全是荒涼沙漠，超過 80% 人口與大城全集中在最涼爽濕潤的『東南沿海』！）</li><li>以為北極海浮冰融化只有壞處（暖化雖重創北極熊棲地，但冰層退縮意外打通『北極航道』大幅縮短歐亞航程，並引發周邊國家爭搶北極海底石油天然氣！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 澳洲 vs 紐西蘭重點對照</div><div class='mn-body'><b>澳洲（乾燥大陸＋礦業畜牧）</b>：氣候：中西部廣大沙漠（副高＋大分水嶺擋水氣）；人口：集中東南沿海（雪梨、墨爾本、坎培拉）；經濟：羊毛、牛肉、鐵礦、煤炭（出口中、日、台）<br/><b>紐西蘭（綠意島國＋酪農觀光）</b>：氣候：溫帶海洋性（終年西風溫濕、牧草青翠）；地形：板塊交界 → 北島火山地熱、南島冰河峽灣；經濟：世界級乳製品（奶粉奶油）、羊肉、奇異果、觀光</div><div class='mn-sticky'>▸ 太平洋許多珊瑚礁島國（吐瓦魯等）平均海拔不到 2 公尺，面臨淹沒危機</div></div><div class='mini-note'><div class='mn-title'>[筆記] 北極地區 vs 南極大陸超級比較</div><div class='mn-body'><b>北極地區（海洋被陸地包圍）</b>：本質：中央為「北極海」（冰層覆蓋海面）；生物與人：北極熊、原住民因紐特人；暖化效應：浮冰縮減危害北極熊，卻開通「北極航道」縮短歐亞航程，引發美俄加北歐爭礦權！<br/><b>南極地區（大陸被海洋包圍）</b>：本質：被厚重冰原覆蓋的「高海拔大陸」（地球最冷！）；生物與人：企鵝、無永久定居原住民（僅各國科研站）；國際規範：《南極條約》規定僅作和平科學研究，凍結領土主張、禁止軍事與採礦！</div><div class='mn-sticky'>▸ 降低食物里程（買在地當季）＝減少運輸碳排放！</div></div></div>
+            </section>
+            <div class="group-banner" style="background:#ffedd5;border-left:6px solid #c2410c">[社] 社會・公民</div>
+            <section class="unit-block" id="u37">
+              <div class="u-head">
+                <span class="u-num">1</span>
+                <div>
+                  <h3>自我成長、家庭與學校</h3>
+                  <div class="u-meta">1上 公民 L1～L3 ｜ <span class="badge hot">會考 10 年 6 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考人性尊嚴與基本人權、核心家庭與折衷（三代）家庭辨別、民法血親／姻親判斷（配偶不算血親也不算姻親！）、家暴防治法與《性別平等教育法》。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>現代家庭型態：核心家庭（父母＋未婚子女，台灣最普遍）、折衷家庭（三代同堂）、大家庭（同代數個小家庭同住）、單親家庭、重組家庭、頂客族（夫妻不生子）</li><li>民法親屬三類：①「配偶」（夫妻互為配偶，既非血親也非姻親！）②「血親」（自然血親：父母子女兄弟；法定血親：收養關係！）③「姻親」（因婚姻產生：血親的配偶如嫂嫂、配偶的血親如公婆岳父母、配偶血親的配偶如連襟妯娌——注意：親家『不是』姻親！）</li><li>家庭暴力防治法：包含身體、精神（言語威脅跟蹤）與經濟控制；三種保護令：通常保護令（最長 2 年）、暫時保護令、緊急保護令（由檢警／社工聲請，4 小時內核發！）；撥打「113 保護專線」</li><li>《性別平等教育法》保障校園性別平等、防治性騷擾與性霸凌，並消除「性別刻板印象」（如男生不能當護理師、女生不適合念理工）</li><li>校園民主與學生自治：透過班會、學生會參與校務（遵守多數決同時尊重少數意見），維護學生「受教權」與表意自由</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為「夫妻」互為姻親，或「親家（岳父與公公）」互為姻親（通通錯！夫妻是『配偶』；『血親之配偶之血親＝親家』在民法上不是親屬！）</li><li>以為家暴一定要「打到流血受傷」才算（錯！長期言語辱罵、威脅、經濟控制也構成精神／經濟家暴，可聲請保護令！）</li><li>搞混「收養子女」是姻親（錯！經法院認可的收養關係視同婚生子女，屬於『法定血親（擬制血親）』！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 民法親屬關係速判圖（超愛考陷阱！）</div><div class='mn-body'><b>配偶（夫妻）</b>：因結婚互為配偶（既非血親、也非姻親！）<br/><b>血親（自然＋法定）</b>：自然血親：父母子女手足（法定血親：經法院認可「收養」）<br/><b>姻親（三種合法）</b>：血親之配偶（嫂）、配偶之血親（公婆）（配偶血親之配偶（妯娌連襟）；親家不算！）</div><div class='mn-sticky'>▸ 家暴防治 113 專線 → 破除「法不入家門」，保護身體＋精神＋經濟暴力</div></div><div class='mini-note'><div class='mn-title'>[筆記] 現代多元家庭型態速查</div><div class='mn-body'><b>核心家庭</b>：父母 ＋ 未婚子女（現今台灣比例最高）<br/><b>折衷家庭（三代）</b>：祖父母 ＋ 父母 ＋ 子女（兼顧照顧長輩與育兒）<br/><b>重組家庭</b>：再婚夫妻各自帶前段子女同住（需用心建立新互動界線）<br/><b>頂客／單親家庭</b>：頂客＝雙薪夫妻不生子（單親＝父或母單獨撫養子女）</div><div class='mn-sticky'>▸ 學生自治：透過班會、學生會落實校園民主參與</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u38">
+              <div class="u-head">
+                <span class="u-num">2</span>
+                <div>
+                  <h3>社區、部落與多元文化</h3>
+                  <div class="u-meta">1上 公民 L4～L6 ｜ <span class="badge hot">會考 10 年 7 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考現代社區營造（居民自主參與非僅等政府做）、原基法保障部落傳統領域、多元文化共存（非強迫同化！），以及區分營利企業 vs 非營利民間團體。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>社區構成：地理空間 ＋ 居民互動 ＋ 「社區意識（對社區的認同感與歸屬感）」；「社區總體營造」強調居民『由下而上』自主參與改善環境與產業文化！</li><li>原住民族部落：《原住民族基本法》保障原住民族傳統領域、文化語言、自然資源權利；在原民土地開發前須經部落會議行使「諮商同意權」！</li><li>文化交流三大態度：①「我族中心主義」（覺得自己文化最高級、歧視他者→易造成『文化位階／不平等』！）②「文化相對論」（尊重每個文化在自身脈絡的價值，無高低之分）③「多元文化主義」（平等共存、相互欣賞融合，而非強迫弱勢被『同化』！）</li><li>文化變遷：物質文化（科技3C）變遷最快，非物質文化（觀念法律道德）變遷較慢 → 兩者脫節稱「文化失調（文化落差）」（例：AI 深偽詐騙已出現，相關法律卻還在修法！）</li><li>志願結社（人民團體）：出於自願、為共同理念或公益組成（如環保聯盟、動保協會、消費者文教基金會），屬非營利組織（NPO），可監督政府與彌補公部門不足！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為「多元文化」就是要讓新住民與原住民盡快放棄母語、完全融入主流（錯！那是『同化』！多元文化強調保留各自特色、平等共存！）</li><li>把「主流文化」跟「次文化」當成高級與低級（錯！次文化只是特定族群或青少年的特色文化如動漫、嘻哈，與主流文化沒有優劣之分！）</li><li>把「社區營造」誤以為是政府全權包辦蓋大馬路（社造靈魂是當地居民『由下而上』凝聚共識主動參與！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 文化變遷與多元文化核心名詞</div><div class='mn-body'><b>我族中心＆文化位階</b>：自認文化優越、貶低他者（例如歧視東南亞移工飲食與母語）<br/><b>多元文化主義</b>：不同族群保留特色、平等共存（校園開設新住民母語課、原民正名）<br/><b>次文化（無高低）</b>：特定群體獨有風格與語言（青少年動漫、街舞、電競文化）<br/><b>文化失調（落差）</b>：物質科技變太快、制度觀念跟不上（AI 深偽詐騙超前於既有法律規範）</div><div class='mn-sticky'>▸ 社區營造靈魂＝居民「由下而上」主動參與＋凝聚社區意識</div></div><div class='mini-note'><div class='mn-title'>[筆記] 政府・企業・非營利組織（第三部門）</div><div class='mn-body'><b>第一部門（政府）</b>：具公權力、收稅提供公共財（國防、警消、道路、義務教育）<br/><b>第二部門（營利企業）</b>：追求利潤、市場競爭創新（科技廠、超商、銀行）<br/><b>第三部門（NPO/NGO）</b>：民間志願結社、不分配盈餘（家扶、環保聯盟、紅十字會（監督＋公益））</div><div class='mn-sticky'>▸ 原基法部落諮商同意權＝尊重原住民族土地與集體自治權</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u39">
+              <div class="u-head">
+                <span class="u-num">3</span>
+                <div>
+                  <h3>社會規範、人權與平等</h3>
+                  <div class="u-meta">1下 公民 L1～L4 ｜ <span class="badge hot">會考 10 年 8 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考唯有「法律」具備國家公權力強制處罰力、憲法保障基本人權四類（平等、自由、受益、參政）、合理差別待遇（實質平等），以及新聞自由與隱私權衝突。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>四大社會規範：①風俗習慣（約定俗成：過年守歲、讓座）②倫理道德（內心良知輿論：誠實孝順）③宗教信仰（教義戒律：不殺生、齋戒）④「法律」（唯一由國家制定、具『公權力強制處罰』且為最低行為底線！）</li><li>平等權核心：「形式平等」（不管差異一律對待，例：盲人跟明眼人考同一份普通印刷考卷→反而不公平！）vs 「實質平等（合理差別待遇）」（考量天生或處境差異給予合理協助，例：身障考場延長時間點字試卷、原住民／低收入補助、婦女保障名額！）</li><li>憲法基本人權四大類：①平等權 ②自由權（人身、言論、遷徙、秘密通訊、宗教、集會結社）③受益權（經濟生存工作財產、教育受教、司法訴訟、行政請願訴願）④參政權（選舉、罷免、創制、複決、應考服公職）</li><li>人權並非毫無限制！《憲法》第 23 條規定為了「防止妨礙他人自由、避免緊急危難、維持社會秩序、增進公共利益」，得以「法律」做必要且符合比例原則的限制！</li><li>媒體識讀與隱私權：言論／新聞自由受保障，但不可侵害他人「名譽權（公然侮辱／誹謗）」與「隱私權」，且面對網路訊息須具備查證真偽的「媒體識讀」能力！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>把「合理差別待遇（如博愛座、視障考試延長時間、身心障礙就業定額）」誤判為『違反平等權的歧視』（錯！那是為了彌補起點弱勢、達成『實質平等』的正義措施！）</li><li>以為道德與法律範圍完全相同（錯！道德要求高、靠良心輿論；法律是最低道德底線、具強制力，例如『公車上不讓座』違背道德但『不違法』！）</li><li>以為憲法保障言論自由就可以在網路上隨便造謠罵人（錯！惡意散布不實消息侵害名譽權仍須負民刑事責任！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 形式平等 vs 實質平等（會考最愛考！）</div><div class='mn-body'><b>形式平等（齊頭式一律相同）</b>：定義：不考慮個人背景差異，一律給予相同標準；例子：一人一票（票票等值）、法律之前人人平等；盲點：面對弱勢群體若硬套形式平等，反而造成實質不公！<br/><b>實質平等（合理差別待遇）</b>：定義：考量弱勢差異給予「合理的差別協助」；例子：視障考場延長時間、低收學費減免、無障礙設施、定額進用身障者；目標：消弭結構弱勢，達到立足點真正的公平！</div><div class='mn-sticky'>▸ 四大規範唯一具國家強制力＝法律（道德是高標準，法律是最低底線）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 憲法基本人權四大類速記表</div><div class='mn-body'><b>平等權</b>：不分男女宗教種族階級黨派平等（反歧視＋合理差別待遇）<br/><b>自由權</b>：免受國家不當干涉（人身、言論、宗教、遷徙、集會結社）<br/><b>受益權</b>：要求國家提供保護與給付（受教權、工作財產、請願訴願訴訟）<br/><b>參政權</b>：人民作主參與公共政治（選舉、罷免、創制、複決、應考服公職）</div><div class='mn-sticky'>▸ 限制人權必守《憲法》第 23 條（法律保留＋比例原則）</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u40">
+              <div class="u-head">
+                <span class="u-num">4</span>
+                <div>
+                  <h3>社會安全制度與公共意見</h3>
+                  <div class="u-meta">1下 公民 L5～L6 ｜ <span class="badge hot">會考 10 年 7 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考精準分辨「社會保險（平時要繳保費、出事領給付）」vs「社會救助（不必繳費、設有排富門檻救濟貧困急難）」vs「社會津貼（特定身分如育兒津貼）」，以及公民不服從與媒體監督。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>社會安全網（保障生存權與基本尊嚴）四大項目（會考超級愛考配對！）：</li><li>①「社會保險」（強制納保、平時須『繳交保費』、風險分攤自助互助）：全民健保、勞工保險（勞保）、國民年金、農保、就業保險！</li><li>②「社會救助」（免繳保費、須經過『資產審查／排富』、針對貧困急難最後防線）：低收入戶生活補助、急難救助、災害救助！</li><li>③「社會津貼」（免繳保費、依『特定年齡或身分』發放現金）：育兒津貼、敬老津貼、托育補助！</li><li>④「福利服務」（提供『非現金之實務照顧與服務』）：長照居家服務、免費課後輔導、職業訓練、復康巴士！</li><li>公共意見＆媒體第四權：新聞媒體負有監督政府揭露弊案的「第四權」使命；公民除投票外，亦可透過「公民連署、公聽會、和平集會遊行」表達公共意見！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>把「全民健保」跟「低收入戶補助」搞混：全民健保平時要繳健保費，是『社會保險』；低收入戶不用繳保費、經審查收入過低才發，是『社會救助』！</li><li>把「育兒津貼／敬老津貼」當成社會救助（津貼通常依『特定身分如 0-5 歲幼兒或 65 歲長者』發放，屬於『社會津貼』；急難與低收入戶才是『社會救助』！）</li><li>把「居家長照服務員到府幫長輩洗澡、復康巴士接送」當成津貼（提供的是實物與人力服務，屬於『福利服務』！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 社會安全制度四大支柱速分表</div><div class='mn-body'><b>社會保險（要繳費）</b>：強制納保、風險分攤、出事理賠（全民健保、勞保、農保、國民年金）<br/><b>社會救助（救貧急）</b>：免繳費、經資產調查救濟底層（低收入戶補助、颱風受災急難救助）<br/><b>社會津貼（身分給錢）</b>：免繳費、依年齡／身分發現金（育兒津貼、生育獎勵金、敬老禮金）<br/><b>福利服務（給照顧）</b>：提供實務人力、設施與課程（長照居家服務、復康巴士、庇護工場）</div><div class='mn-sticky'>▸ 社會安全網最終目的＝落實憲法「生存權」與縮減貧富落差</div></div><div class='mini-note'><div class='mn-title'>[筆記] 媒體第四權與數位時代挑戰</div><div class='mn-body'><b>媒體的正面公共價值</b>：第四權監督：揭發政府貪腐與企業黑心事件；議題設定：喚起社會關注弱勢與環保議題；公民記者＆網路連署：讓小市民也能發聲<br/><b>當代媒體隱憂與對策</b>：同溫層效應：社群演算法加劇意見對立極端化；置入性行銷與假訊息：混淆新聞與廣告、誤導民意；解方：多方查證、閱讀不同立場報導、尊重著作權</div><div class='mn-sticky'>▸ 參與公共事務不限年齡：連署、志工、投書、陳情都可以！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u41">
+              <div class="u-head">
+                <span class="u-num">5</span>
+                <div>
+                  <h3>國家組成、民主與中央政府</h3>
+                  <div class="u-meta">2上 公民 L1～L3 ｜ <span class="badge hot">會考 10 年 9 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考立法院（立法、預算、質詢、對行政院長提不信任案）、行政院（執行、提覆議）、司法院（憲法法庭釋憲與審判總統彈劾案）、監察院（彈劾官員、糾正機關、審計）、考試院（考選銓敘）。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>國家構成四要素：人民、領土（領陸＋領海 12 浬＋領空）、政府、主權（最高獨立自主權，區別國家與地方團體的關鍵！）</li><li>我國中央體制（雙首長／半總統制，五權分立）：總統由公民直選，直接任命「行政院長」（不須經立院同意！），提名司法／監察／考試院官員須經「立法院同意」！</li><li>立法院 vs 行政院制衡（超高頻必考！）：①行政院認立院決議窒礙難行→經總統核可移請立院「覆議」（立院逾 1/2 維持原決議，院長即須接受！）②立法院對行政院長提「不信任案（倒閣）」（逾 1/2 通過，院長辭職，同時可呈請總統『解散立法院』重新改選！）</li><li>監察院 vs 司法院分工：①監察院對「公務員（不含總統副總統）」提彈劾／糾舉，對「行政機關」提『糾正』，並設審計部查決算！②「總統副總統彈劾案」是由『立法院』提出，交由『司法院憲法法庭』審理！</li><li>法律三讀與違憲審查：立法院三讀通過法律 → 總統公布施行；若法律被質疑牴觸憲法，交由「司法院大法官（憲法法庭）」進行違憲審查（宣告違憲即失效）！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為「彈劾總統」是監察院提的（大錯特錯！監察院彈劾一般官員；『彈劾總統、副總統』是立法院提出，司法院憲法法庭審理！）</li><li>搞混監察院「糾正（對『機關』不當施政）」與「彈劾／糾舉（對『人／公務員』違法失職）」！（口訣：對事對機關＝糾正；對人＝彈劾／糾舉！）</li><li>以為總統「隨時可以」自己主動解散立法院（錯！我國總統只有『被動解散權』：必須在立法院通過對行政院長不信任案後，經行政院長呈請，總統才能解散立法院！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 我國中央政府「五院分權與制衡圖」</div><div class='mn-body'><b>行政院（最高行政）</b>：執行法律、編製預算、提「覆議」（院長由總統直接任命）<br/><b>立法院（最高立法）</b>：立法修法、審預算、質詢、提不信任案（對司/監/考官員行使同意權、提總統彈劾）<br/><b>司法院（憲法與審判）</b>：大法官憲法法庭（違憲審查、審總統彈劾）（掌民刑行政訴訟審判）<br/><b>監察院（監督與審計）</b>：彈劾／糾舉「公務員」、糾正「行政機關」（審計部審核政府決算（花完錢查帳！））</div><div class='mn-sticky'>▸ 預算：行政院「編」→ 立法院「審」→ 行政院「花」→ 監察院審計部「查決算」！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 容易搞混的三大職權配對</div><div class='mn-body'><b>對「人」vs 對「機關」</b>：監察院彈劾／糾舉 → 針對違法失職的「公務員（人）」；監察院糾正 → 針對施政不當的「行政院及所屬機關」；立法院彈劾總統 → 司法院憲法法庭審理<br/><b>民主政體分類</b>：共和國（元首民選：美、法、中、我國）vs 君主國（世襲：英、日）；民主（英、日君主立憲；美、台民主共和）vs 獨裁（北韓）；現代法治國＝「權力分立、互相制衡、依法行政」</div><div class='mn-sticky'>▸ 總統任命行政院長「不需」立院同意；提名大法官／監委／考委「必須」立院同意！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u42">
+              <div class="u-head">
+                <span class="u-num">6</span>
+                <div>
+                  <h3>地方政府、選舉與政黨政治</h3>
+                  <div class="u-meta">2上 公民 L4～L6 ｜ <span class="badge hot">會考 10 年 8 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考地方自治層級（直轄市區長官派 vs 縣轄鄉鎮市長民選！）、投票年齡（選舉 20 歲、公投 18 歲！）、政黨票分配不分區立委，以及政黨輪替與利益團體區別。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>中央與地方分權：採「均權制度」（全國一致歸中央：國防外交貨幣；因地制宜歸地方：垃圾清運、公園、地方交通）；地方財源＝地方稅＋中央統籌分配稅款／補助款＋公共造產</li><li>地方政府兩大層級陷阱（超愛考！）：①「直轄市」（六都：北新北桃中南高）與「市」（基隆、新竹、嘉義）底下的『區長』是「市長官派（非民選！）」！②「縣」底下的『鄉、鎮、縣轄市長』與代表則是「公民直選」！</li><li>選舉四大原則：普通（達法定年齡無財產性別限制）、平等（一人一票、票票等值）、直接（親自投票不代理）、無記名（秘密投票防威脅賄選）</li><li>年齡大考點：我國「選舉權」滿 <b>20 歲</b>（被選舉權一般 23 歲，縣市長 30 歲、總統 40 歲）；「公民投票權（公投）」滿 <b>18 歲</b>！</li><li>立法委員選舉「單一選區兩票制」（共 113 席）：①第一票選「區域／原住民立委（選候選人）」②第二票「政黨票（選政黨）」→ 政黨得票率達 <b>5% 以上</b>才能依比例分配 34 席「全國不分區立委」！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為台北市大安區「區長」或台中市西屯區「區長」是人民選出來的（錯！六都與省轄市的區長是『官派公務員』，不是民選！縣底下的『鄉長、鎮長、縣轄市長』才是民選！）</li><li>把「選舉權年齡（20 歲）」跟「公投年齡（18 歲）」搞混！（20 歲才能投票選總統／立委／市長；18 歲就可以投公投票！）</li><li>把「政黨」跟「利益團體」搞混：『政黨』會推派候選人參選、爭取執政權；『利益團體（如全國教師會、環保聯盟）』只透過遊說陳情影響政策，『不』以直接執政為目的！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 地方政府架構大陷阱（直轄市 vs 縣）</div><div class='mn-body'><b>直轄市（六都）／市（基、竹、嘉）</b>：市長（民選）↔ 市議會（民選監督）；底下設「區公所」：區長由市長「官派」！；沒有「區民代表會」（僅有民選『里長』！）<br/><b>縣（如彰化縣、屏東縣、花蓮縣）</b>：縣長（民選）↔ 縣議會（民選監督）；底下設「鄉、鎮、縣轄市」：鄉鎮市長為「公民直選」！；同時有民選「鄉鎮市民代表會」監督鄉鎮市長！</div><div class='mn-sticky'>▸ 選舉滿 20 歲；公民投票（公投）滿 18 歲！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 選舉四大原則與立委兩票制</div><div class='mn-body'><b>普通＆平等原則</b>：普通：無財產性別限制（平等：一人一票、票票等值）<br/><b>直接＆無記名原則</b>：直接：親自投票不可代投（無記名：秘密投票嚴禁亮票）<br/><b>單一選區兩票制</b>：一票選區域立委、一票投政黨票（政黨票 ≥ 5% 分配 34 席不分區）<br/><b>公投＆罷免（直接民主）</b>：滿 18 歲可投全國公投（複決／創制）（人民亦可依法連署投票罷免不適任民選公職）</div><div class='mn-sticky'>▸ 政黨（提名參選求執政）vs 利益團體（遊說影響特定政策）</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u43">
+              <div class="u-head">
+                <span class="u-num">7</span>
+                <div>
+                  <h3>憲法、依法行政與行政救濟</h3>
+                  <div class="u-meta">2下 公民 L1～L2 ｜ <span class="badge hot">會考 10 年 8 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考憲法最高性原則性固定性、法律名稱（法、律、條例、通則）vs 命令名稱（規程、規則、細則、辦法）、行政處分與行政罰，以及不服開罰怎麼走行政救濟。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>法律位階金字塔（最高→最低）：「憲法」＞「法律」（立法院三讀通過，名稱必為：法、律、條例、通則！）＞「命令」（行政機關訂定，名稱為：規程、規則、細則、辦法、綱要、標準、準則）→ 下位規範牴觸上位者「無效」！</li><li>憲法三大特性：最高性（效力最高，任何法律命令不可牴觸）、原則性（只訂大原則不寫細瑣規定）、固定性（修憲門檻極高：立院 3/4 出席、3/4 決議 ＋ 公告半年 ＋ 全國公民複決有效同意票過『選舉人總額半數』！）</li><li>依法行政＆比例原則：行政機關做事必須有法律依據（法律保留），處罰手段要符合「比例原則（不能拿大砲打小鳥，手段與目的相當！）」</li><li>行政罰（政府開罰單）種類：「罰鍰（金錢處罰，注意是『鍰』不是刑法的『罰金』！）」、吊扣／吊銷駕照、勒令歇業、沒入違禁品</li><li>行政救濟標準流程（不服政府處分，如被誤開超速罰單、工廠被勒令停業）：先向原處分機關的上級機關提「訴願」（例外：交通罰單直接走行政訴訟！）→ 不服訴願結果 → 向『行政法院』提起「行政訴訟」！若公務員違法害人民受損，可請求「國家賠償」！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>把「罰鍰（行政罰，如闖紅燈罰 2700 元、亂丟垃圾）」跟「罰金（刑罰，有犯罪前科！）」搞混！（超級必考！一字之差：『鍰』＝行政罰；『金』＝刑法前科！）</li><li>把「訴願」交給法院審理（錯！『訴願』是向行政體系的『上級行政機關』提起；對訴願決定仍不服，才向『行政法院』打『行政訴訟』！）</li><li>以為立法院只要超過半數就可以修改憲法（錯！修憲門檻極高，立院要雙 3/4 通過＋全國選舉人『總額』過半數同意才過關！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 法律位階金字塔（憲法 ＞ 法律 ＞ 命令）</div><div class='mn-body'><b>憲法（最高性・原則性・固定性）</b>：國家根本大法；修憲極難（立院雙3/4＋公民複決選舉人總額過半）<br/><b>法律（立法院三讀、總統公布）</b>：名稱必為：法、律、條例、通則（例：民法、刑法、道交條例）<br/><b>命令（行政機關依法訂定）</b>：名稱為：規程、規則、細則、辦法、標準（例：施行細則、安全規則）</div><div class='mn-sticky'>▸ 三種錢千萬別混：民事「賠償」｜行政「罰鍰」｜刑事「罰金」</div></div><div class='mini-note'><div class='mn-title'>[筆記] 行政處分 → 行政救濟流程圖</div><div class='mn-body'><b>收到行政處分（罰鍰／停業／拆違建）</b>：行政機關單方公權力決定，須符依法行政與比例原則<br/><b>提起「訴願」（找上級行政機關）</b>：讓行政體系先自我審查糾錯（免費、效率高）<br/><b>提起「行政訴訟」（找行政法院）</b>：交由獨立公正的行政法院法官裁判撤銷違法處分<br/><b>請求「國家賠償」</b>：公務員違法侵權或公共設施管理欠缺害人民受傷受損時提出！</div><div class='mn-sticky'>▸ 「訴願」＝行政體系內部反省；「行政訴訟」＝進司法行政法院！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u44">
+              <div class="u-head">
+                <span class="u-num">8</span>
+                <div>
+                  <h3>民法契約、侵權與權利救濟</h3>
+                  <div class="u-meta">2下 公民 L3～L4 ｜ <span class="badge hot">會考 10 年 9 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考民法最新成年年齡 18 歲（7歲以下無行為能力、7～18歲限制行為能力、18歲以上完全行為能力）、契約自由與誠實信用、法定繼承順序，以及調解效力等同確定判決。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>民法行為能力三級（2023 年新制已下修成年至 <b>18 歲</b>！超級必考！）：①未滿 7 歲＝「無行為能力」（買賣皆無效，須法定代理人代為）②滿 7 歲未滿 18 歲＝「限制行為能力」（買昂貴手機機車須爸媽事前允許或事後承認！但純獲利益如收紅包、或日常生活必需如買文具早餐直接有效！）③滿 18 歲（或已婚）＝「完全行為能力」（自己買房簽約結婚全部有效！）</li><li>民法基本原則：「私法自治／契約自由」（口頭達成合意契約就成立，不一定非要簽白紙黑字！）＋「誠實信用原則」＋「權利不得濫用」</li><li>民事責任兩大類：①「債務不履行」（簽約違約不交貨或不付錢）②「侵權行為」（故意或過失撞壞車、弄傷人 → 負『損害賠償』與『回復原狀』責任！）</li><li>消費者保護法：網購或電視購物（通訊交易）與路上推銷（訪問交易）享「收貨後 <b>7 日內</b>無條件退貨解約權」（但生鮮食品、客製化商品、已拆封影音軟體例外不適用！實體店面買東西沒有 7 天鑑賞期！）</li><li>民事糾紛解決：私下「和解」（僅契約效力）→ 鄉鎮市區調解委員會「調解」（經法院核定後，效力『等同法院確定判決』，可直接強制執行！省錢省時！）→ 「民事訴訟」（三級三審制，不告不理！）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>還背舊法以為民法成年是 20 歲（錯！2023 年起民法成年年齡已正式下修為 <b>18 歲</b>！滿 18 歲買手機、租屋、辦信用卡、結婚都不用爸媽同意！但『投票選總統立委』憲法仍是 20 歲！）</li><li>以為去「實體門市／百貨公司」買衣服也有 7 天無條件退貨鑑賞期（錯！消保法 7 天鑑賞期只限『看不到實物的網購／通訊交易』與『突然被攔下推銷的訪問交易』！）</li><li>以為國中生（14 歲）去超商買一瓶飲料也必須爸媽在場簽字才有效（錯！限制行為能力人做『依其年齡與身分日常生活所必需』之消費或純獲法律上利益，直接有效！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 民法行為能力三級（2023 年 18 歲成年新制！）</div><div class='mn-body'><b>未滿 7 歲（無行為能力）</b>：自己簽約買賣一律「無效」（必須由法定代理人（父母）代為）<br/><b>7 歲～未滿 18 歲（限制）</b>：大額契約須父母同意／承認（但日常必需（買文具餐點）＆純獲利益（收紅包）有效！）<br/><b>滿 18 歲以上（完全）</b>：完全獨立自主，自行簽約負責（買車、租房、開戶、結婚皆無需父母同意！）</div><div class='mn-sticky'>▸ 遺產繼承：配偶為當然繼承人；血親順序①直系卑親屬(子女)→②父母→③兄弟姊妹→④祖父母（全面採『限定繼承』，不須拿自己財產替死去長輩還債！）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 民事糾紛解決三管道比較</div><div class='mn-body'><b>訴訟外和解（雙方私下談）</b>：最快速省錢，但僅具契約效力；對方反悔仍須上法院提告<br/><b>鄉鎮市區調解委員會（免費！）</b>：調解成立送「法院核定」後，效力等同確定判決，可直接強制執行！<br/><b>民事訴訟（法院審理）</b>：不告不理、三級三審（地院→高院→最高法院）；須繳裁判費較耗時</div><div class='mn-sticky'>▸ 網購／路邊推銷享 7 天鑑賞期（實體店面、生鮮、客製化除外！）</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u45">
+              <div class="u-head">
+                <span class="u-num">9</span>
+                <div>
+                  <h3>刑法、兒少保護與少年事件處理</h3>
+                  <div class="u-meta">2下 公民 L5～L6 ｜ <span class="badge hot">會考 10 年 9 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考三種刑事年齡界線、公訴（檢察官代表國家追訴）與自訴、告訴乃論（6 個月內提告可撤告，如普通傷害／毀損）vs 非告訴乃論（竊盜／強盜／殺人不可撤告），以及 12～18 歲《少事法》以保護代替懲罰。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>刑法三大鐵律：①「罪刑法定原則」（行為時法律有明文規定處罰才構成犯罪，禁止溯及既往！）②「無罪推定原則」（未經法院判決有罪確定前，均推定無罪！）③「正當防衛／緊急避難」（阻卻違法不罰，但防衛過當仍罰！）</li><li>刑事責任年齡（超必考！）：未滿 <b>14 歲</b>＝無責任能力（不罰，12～14 歲改依《少事法》保護處分）；<b>14 歲～未滿 18 歲</b>（及滿 80 歲）＝限制責任能力（得減輕其刑，不得判死刑或無期徒刑！）；<b>18 歲～未滿 80 歲</b>＝完全刑事責任！</li><li>告訴乃論 vs 非告訴乃論（超愛考！）：①「告訴乃論」（由被害人決定要不要告，知悉犯人起 <b>6 個月內</b>提告，一審辯論終結前可撤告！例：普通傷害、過失傷害、毀損、公然侮辱、誹謗！）②「非告訴乃論（舊稱公訴罪）」（檢警知道就必須偵辦，<b>即使被害人原諒和解也不可撤告！</b>例：竊盜、搶奪、詐欺、殺人、酒駕公共危險！）</li><li>刑事訴訟分工：「檢察官」（代表國家偵查犯罪、起訴、執行刑罰！）vs 「法官」（公正中立審判量刑，遵守『審檢分立』！）</li><li>《少年事件處理法》（對象：<b>12 歲以上未滿 18 歲</b>）：核心精神＝「以保護代替懲罰、給予改過自新機會」！輕案交少年法院裁定「保護處分」（訓誡、保護管束、安置輔導、感化教育），僅涉重罪（如本刑 5 年以上）才移送檢察官走少年刑事案件！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為在超商「偷一條口香糖（竊盜罪）」只要跟店員道歉賠錢，老闆說不告就沒事了（大錯特錯！『竊盜罪』是『非告訴乃論』，警察一獲報就必須移送偵辦，店家不能撤告！）</li><li>把「檢察官」跟「法官」搞混：抓人辦案起訴＝檢察官（隸屬行政院法務部）；坐堂上判有沒有罪＝法官（隸屬司法院）！</li><li>以為未滿 14 歲的 13 歲國中生犯錯完全沒事（錯！刑法雖不罰，但 12～18 歲適用《少年事件處理法》，少年法院仍可裁定訓誡、保護管束或感化教育！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 告訴乃論 vs 非告訴乃論速分表</div><div class='mn-body'><b>告訴乃論（被害人說了算）</b>：規則：須被害人「6 個月內」提告，檢方才能起訴；撤告：一審辯論終結前和解即可「撤回告訴」（結案！）；常見罪名：普通傷害、過失傷害（車禍擦傷）、毀損、公然侮辱、誹謗<br/><b>非告訴乃論（國家強制追訴）</b>：規則：檢警一知悉犯罪就「必須主動偵辦起訴」；撤告：即使被害人原諒和解也「絕對不可撤告」！；常見罪名：竊盜、搶奪、強盜、詐欺、殺人、毒品、酒駕（公共危險）</div><div class='mn-sticky'>▸ 「罪刑法定」＝法無明文規定不為罪；「無罪推定」＝判決確定前均推定無罪</div></div><div class='mini-note'><div class='mn-title'>[筆記] 《少年事件處理法》＆刑事年齡總圖</div><div class='mn-body'><b>未滿 12 歲（兒童）</b>：刑法不罰、不送少年法院（回歸學校輔導與社政社工協助）<br/><b>12～未滿 14 歲</b>：刑法不罰，但適用《少事法》（少年法院保護處分（訓誡、保護管束、感化教育））<br/><b>14～未滿 18 歲</b>：限制刑責（減刑、禁死刑無期）（先走少年保護事件；僅重罪移送檢察官偵辦）<br/><b>滿 18 歲以上</b>：完全刑事責任能力（一般刑事訴訟程序；滿 80 歲得減輕其刑）</div><div class='mn-sticky'>▸ 審檢分立：檢察官偵查起訴（行政院法務部）｜法官審判（司法院）</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u46">
+              <div class="u-head">
+                <span class="u-num">10</span>
+                <div>
+                  <h3>機會成本、需求供給與價格機能</h3>
+                  <div class="u-meta">3上 公民 L1～L3 ｜ <span class="badge hot">會考 10 年 10 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考資源有限慾望無窮→選擇必有機會成本、區分『價格變動（線上移動）』vs『非價格因素（整條線左右平移）』、價格上限(短缺)與下限(過剩)，以及外部成本內部化。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>機會成本（超必考！）：做選擇時，所「放棄的所有選項中，價值最高的那一個」（千萬不要把所有放棄的全部加起來！）；沉沒成本（已花掉拿不回來的錢）不計入未來決策！</li><li>需求法則（消費者立場）：商品「自身價格」越高，需求量越低（負斜率向下）；供給法則（廠商立場）：「自身價格」越高，供給量越高（正斜率向上）</li><li>均衡價格與「看不見的手」：需求線與供給線交點＝均衡價格；若定價過高→「供過於求（過剩）」價格自動下跌；若定價過低→「供不應求（短缺）」價格自動上漲！</li><li>整條線「向右／向左平移」判讀（每年必考！）：①所得增加、流行爆紅、替代品漲價 → 「需求線向右移（需求增 → 價漲、量增！）」②原物料漲價、天災歉收 → 「供給線向左移（供給減 → 價漲、量減！）」③技術革新、豐收 → 「供給線向右移（供給增 → 價跌、量增！）」</li><li>外部效果（市場失靈）：①外部成本（工廠排汙水、二手菸害鄰居卻不付錢）→ 政府應課徵環保稅／罰款使其「外部成本內部化」！②外部效益（打疫苗保護群體、種花美化社區）→ 政府給予補貼獎勵！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>算機會成本時把「所有沒選到的選項全部相加」（大錯！假設看電影、打工賺 800、家教賺 1200 三選一，選看電影的機會成本是『放棄中最高的 1200』，不是 800+1200=2000！）</li><li>算開店／創業的機會成本時，忘了把「原本上班放棄的薪水」也加進「投入成本」裡！</li><li>搞混『價漲量增（需求增加右移）』與『價漲量減（供給減少左移）』！（畫一個 X 十字架，右移或左移一秒看出交點跑去哪！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 供需均衡與四種平移秒殺圖</div><div class='mn-body'><b>需求增加（D → 右移）</b>：爆紅、所得升、替代品漲（結果：價格 ↑、成交量 ↑）<br/><b>需求減少（D ← 左移）</b>：過氣、食安風暴、所得降（結果：價格 ↓、成交量 ↓）<br/><b>供給增加（S → 右移）</b>：大豐收、技術突破、成本降（結果：價格 ↓、成交量 ↑）<br/><b>供給減少（S ← 左移）</b>：颱風天災、原物料漲、停產（結果：價格 ↑、成交量 ↓）</div><div class='mn-sticky'>▸ 記死口訣：增加一律「向右移」、減少一律「向左移」！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 機會成本與市場失靈（外部性・公共財）</div><div class='mn-body'><b>機會成本算式不掉坑</b>：機會成本 ＝ 實際支出 ＋ 放棄選擇中「價值最高者」；絕不把「所有放棄的項目全部相加」！；理性消費與生產：選擇「機會成本最低」或「淨利潤最高」方案<br/><b>外部性與政府介入</b>：外部成本（汙染、噪音）→ 課稅、罰款（外部成本內部化）；外部效益（疫苗、植樹）→ 政府補助鼓勵多做；公共財（路燈、國防）→ 具搭便車問題，由政府收稅提供</div><div class='mn-sticky'>▸ 亞當斯密「看不見的手」＝價格機能自動調節供需回均衡</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u47">
+              <div class="u-head">
+                <span class="u-num">11</span>
+                <div>
+                  <h3>分工貿易、比較利益與匯率</h3>
+                  <div class="u-meta">3上 公民 L4～L6 ｜ <span class="badge hot">會考 10 年 9 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考兩國兩人分工計算機會成本決定專業分工（即使某人兩樣都做得較快，依比較利益仍應分工雙贏！），以及匯率變動（如 1 美元從 32 元變 30 元＝台幣升值→出國買進口便宜、不利出口商！）。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>絕對利益（比產量／比速度）：同時間誰做得比較多；「比較利益（分工唯一依據！）」：比『誰生產該產品的機會成本比較低』！兩方依比較利益專業分工再交換，能讓總產量增加達成雙贏！</li><li>比較利益速算口訣：做 1 單位 A 的機會成本 ＝ (同時間可做的 B ÷ 可做的 A)！（先算出各自做 A 的機會成本，數字『較小』的人專做 A，另一個人必專做 B！）</li><li>匯率判讀（超級必考！）：例：原本 1 美元 ＝ 32 元新台幣 → 變成 1 美元 ＝ 30 元新台幣 → 買 1 美元變便宜了 ＝ 「新台幣『升值』、美元『貶值』」！</li><li>新台幣「升值（台幣變值錢）」誰爽誰哭？→ ✔有利「出國旅遊、留學生、進口商」（買外國貨變便宜！）；✘不利「台灣出口商」（賣到美國收美金，換回台幣變少，或外國人覺得台灣貨變貴！）</li><li>新台幣「貶值（台幣變便宜）」完全相反！→ ✔有利「台灣出口商、外國人來台觀光」；✘不利「進口商（原油小麥變貴引發通膨）、出國旅遊」！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為甲做蛋糕跟做麵包「都比乙快」，甲就不該跟乙合作分工（大錯！國際貿易看的是『比較利益＝機會成本最低』，即使甲兩樣都具絕對利益，兩人分工仍能增加總產出！）</li><li>看到美元兌台幣從 1:32 變成 1:30，數字變小就誤以為台幣「貶值」（大錯特錯！以前要掏 32 元才買得到 1 美元，現在只要掏 30 元就買得到，代表『台幣變強升值了』！）</li><li>算完兩個人做 A 的機會成本，居然把兩個工作都分給同一個人（比較利益是『相對概念』，甲在 A 機會成本低，乙在 B 機會成本一定低，兩人一定各分一項！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 比較利益分工 3 步驟必勝公式</div><div class='mn-body'><b>先看同時間產量表</b>：（例：甲 10 堡 / 20 薯；乙 6 堡 / 6 薯）<br/><b>算每個人做「1 個 A」的機會成本</b>：公式：放棄的 B ÷ 得到的 A（甲=2 薯、乙=1 薯）<br/><b>誰數字「小」就專做 A！</b>：乙(1) ＜ 甲(2) → 乙專做漢堡、甲專做薯條！（另一人必做 B！）</div><div class='mn-sticky'>▸ 就算甲兩樣都比乙快（兩項絕對利益），照比較利益分工一樣能雙贏！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 新台幣升值 vs 貶值利弊總整理</div><div class='mn-body'><b>新台幣「升值」（如 1USD：32 → 30）</b>：意義：台幣變值錢了（買 1 美元只需花較少台幣）；✔ 有利：進口商（原油／牛肉／iPhone 變便宜）、出國旅遊留學；✘ 不利：台灣出口商（外國買台灣貨變貴、收美金換回台幣變少）<br/><b>新台幣「貶值」（如 1USD：30 → 32）</b>：意義：台幣變便宜了（買 1 美元要掏出更多台幣）；✔ 有利：台灣出口商（報價變便宜更搶單、美金換回更多台幣）、吸引外國旅客來台；✘ 不利：進口商（進口成本漲易帶動國內物價通膨）、出國玩變貴</div><div class='mn-sticky'>▸ 記住：「台幣升值＝買國外划算；台幣貶值＝賣國外划算」！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u48">
+              <div class="u-head">
+                <span class="u-num">12</span>
+                <div>
+                  <h3>貨幣、理財、勞動權益與全球化</h3>
+                  <div class="u-meta">3下 公民 L1～L4 ｜ <span class="badge hot">會考 10 年 8 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考信用卡不是貨幣（延後付款工具！）、中央銀行印鈔調利率抗通膨、定存／債券／基金／股票風險報酬排序，以及勞工基本工資、加班費、工會團結權／協商權／爭議權。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>貨幣四大功能：交易媒介（買東西付錢）、價值衡量（標價 100 元）、價值儲藏（存錢）、延期支付（分期還款）；「塑膠貨幣（信用卡）」本身『不是』法定貨幣，只是延後付款的信用工具（未按時還清會背高額循環利息！）</li><li>中央銀行：全國唯一發行法定貨幣（新台幣）的銀行，並透過調整「利率」與貨幣供給來穩定物價（物價暴漲通膨時→『升息』收回游資降溫！）</li><li>理財鐵律：「高報酬必伴隨高風險！」風險＆預期報酬由低到高：銀行定存 ＜ 政府公債 ＜ 共同基金／ETF（分散風險）＜ 個別股票 ＜ 期貨虛擬幣！核心原則：「不要把雞蛋放在同一個籃子裡（分散風險）」！</li><li>勞動權益保障：《勞動基準法》保障「最低工資（基本工資）、正常工時（每週 40 小時）、加班費、特休、職災補償」；《性別平等工作法》禁懷孕歧視、提供產假與育嬰留職停薪！</li><li>勞動三權（勞工團結抗衡資方）：①團結權（組織加入工會）②團體協商權（工會代表勞工與老闆談薪資工時）③爭議權（協商破裂時合法發動『罷工』！）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為「信用卡」或「悠遊卡」就是貨幣（錯！信用卡是『信用延後支付工具』，帳單來還是要用真實貨幣扣款！悠遊卡是預先儲值貨幣的電子支付工具！）</li><li>以為「只繳信用卡最低應繳金額」就不會產生額外費用（大錯！未繳清的餘額會立刻啟動高達 10%～15% 的高額『循環利息』，極易淪為卡奴！）</li><li>以為工會發動「罷工」一定違法（錯！經合法調解協商破裂、依法投票通過的罷工，是受法律保障的『勞動爭議權』！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 理財工具風險與報酬階梯圖</div><div class='mn-body'><b>銀行定期存款</b>：幾乎無本金虧損風險，但利率低（易被通膨吃掉購買力）<br/><b>共同基金 / 指數型 ETF</b>：買一籃子標的「分散風險」，免盯單一公司，適合定期定額<br/><b>個別公司股票</b>：享股利與價差高報酬潛力，但單一公司經營不善風險高<br/><b>期貨 / 槓桿衍生商品</b>：價格劇烈震盪，可能瞬間血本無歸（青少年與新手勿輕試）</div><div class='mn-sticky'>▸ 防詐鐵律：「保證高獲利、零風險」＝100% 投資詐騙（打 165 反詐騙！）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 勞工權益防護罩：《勞基法》＋ 勞動三權</div><div class='mn-body'><b>《勞基法》與《性平工作法》</b>：法定最低月薪／時薪（工讀生同樣適用，不得低於法定標準！）；正常工時每週 40 小時、超時須給加班費、15～16 歲童工禁夜班；嚴禁性別／懷孕歧視，男女員工皆可申請「育嬰留職停薪」<br/><b>勞動三權（集體力量）</b>：①團結權：勞工有權自由組織與加入「工會」；②團體協商權：由工會代表與資方對等談判勞動條件；③爭議權：協商破裂經法定程序得發動「合法罷工」</div><div class='mn-sticky'>▸ 中央銀行＝唯一印鈔發行法定貨幣、調整利率穩定物價！</div></div></div>
+            </section>
+            
+
+<script>
+(function() {
+  const input = document.getElementById("readerSearch");
+  const cntEl = document.getElementById("readerCount");
+  const blocks = Array.from(document.querySelectorAll("section.unit-block, section.sec-card"));
+  if (input && blocks.length) {
+    input.addEventListener("input", () => {
+      const kw = input.value.trim().toLowerCase();
+      let shown = 0;
+      blocks.forEach((el) => {
+        const hit = !kw || el.textContent.toLowerCase().includes(kw);
+        el.classList.toggle("hidden-by-filter", !hit);
+        if (hit) shown++;
+      });
+      if (cntEl) cntEl.textContent = kw ? `找到 ${shown} 節` : "";
+    });
+  }
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("../sw.js").catch(() => {});
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>國中會考全範圍重點筆記｜英語科（16 單元）</title>
+<style>
+@page { size: A4; margin: 13mm 11mm; }
+body {
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  color: #1e293b; font-size: 11px; line-height: 1.5; margin: 0;
+}
+.cover {
+  background: #0369a1; color: #fff;
+  padding: 20px 22px; border-radius: 14px; border: 2.5px solid #1e293b; margin-bottom: 12px;
+}
+.cover h1 { margin: 0 0 6px; font-size: 22px; }
+.cover p { margin: 0; font-size: 11.8px; opacity: 0.96; }
+.toc-box {
+  border: 2px solid #1e293b; border-radius: 12px; padding: 12px 14px;
+  background: #fffdf6; margin-bottom: 14px; break-inside: avoid;
+}
+.toc-box h2 { margin: 0 0 8px; font-size: 14px; color: #0369a1; }
+.toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; }
+.toc-item { display: flex; align-items: center; gap: 6px; font-size: 10.2px; padding: 2px 0; border-bottom: 1px dashed #e2e8f0; }
+.toc-num {
+  background: #e0f2fe; color: #0369a1; font-weight: 900; padding: 1px 5px;
+  border-radius: 5px; border: 1px solid #0369a1; flex-shrink: 0; font-size: 9.5px;
+}
+.toc-title { font-weight: 800; color: #0f172a; }
+.toc-grp { margin-left: auto; font-size: 9px; color: #64748b; flex-shrink: 0; }
+.group-banner {
+  font-size: 15.5px; font-weight: 900; padding: 7px 13px;
+  border: 2px solid #1e293b; border-radius: 10px; margin: 12px 0 9px; page-break-after: avoid;
+}
+.unit-block {
+  border: 1.8px solid #1e293b; border-radius: 12px; padding: 10px 12px;
+  margin-bottom: 10px; background: #fffef9; break-inside: avoid;
+}
+.u-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.u-num {
+  width: 27px; height: 27px; border-radius: 8px; border: 1.8px solid #1e293b; background: #fde68a;
+  display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; flex-shrink: 0;
+}
+.u-head h3 { margin: 0; font-size: 14px; font-weight: 900; }
+.u-meta { font-size: 10px; color: #475569; }
+.badge { padding: 1px 6px; border-radius: 99px; border: 1px solid #1e293b; font-weight: 800; }
+.badge.hot { background: #fde68a; }
+.u-focus { font-size: 10.8px; margin-bottom: 6px; background: #eff6ff; padding: 5px 8px; border-radius: 6px; }
+.two-col { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; margin-bottom: 6px; }
+.col-box { border-radius: 8px; padding: 6px 8px; border: 1.2px solid #cbd5e1; }
+.col-box.ok { background: #f0fdf4; border-color: #86efac; }
+.col-box.trap { background: #fff1f2; border-color: #fda4af; color: #881337; }
+.col-box ul { margin: 3px 0 0; padding-left: 14px; }
+.col-box li { margin-bottom: 2px; }
+.notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mini-note {
+  background-color: #fffdf4;
+  border: 1.3px solid #94a3b8; border-left: 3.5px solid #0369a1; border-radius: 8px; padding: 6px 8px;
+}
+.mn-title { font-weight: 900; font-size: 10.8px; margin-bottom: 3px; color: #0369a1; }
+.mn-body { font-size: 9.8px; color: #334155; }
+.mn-sticky { margin-top: 4px; font-size: 9.5px; font-weight: 800; background: #fef08a; padding: 2px 6px; border-radius: 4px; display: inline-block; }
+
+/* === 極速手機／iPad 閱讀最佳化 === */
+html { scroll-behavior: smooth; }
+body {
+  max-width: 960px;
+  margin: 0 auto !important;
+  padding: 66px 14px 48px !important;
+  background: #edf4fb;
+  font-size: 14.5px !important;
+  line-height: 1.68 !important;
+  -webkit-text-size-adjust: 100%;
+}
+.reader-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 999;
+  background: rgba(15, 23, 42, 0.96);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  padding: max(8px, env(safe-area-inset-top)) 12px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-bottom: 2px solid #0284c7;
+}
+.reader-bar a, .reader-bar button {
+  flex-shrink: 0;
+  white-space: nowrap;
+  border: 1.5px solid #334155;
+  background: #1e293b;
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.reader-bar .r-home { background: #fde68a; color: #0f172a; border-color: #0f172a; }
+.reader-bar .r-pdf { background: #0284c7; color: #fff; border-color: #38bdf8; }
+.reader-search {
+  flex: 1 1 130px;
+  min-width: 110px;
+  max-width: 240px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #64748b;
+  background: #fff;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 700;
+  outline: none;
+}
+.toc-item-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 4px;
+  border-bottom: 1px dashed #cbd5e1;
+  border-radius: 6px;
+}
+.toc-item-link:active, .toc-item-link:hover { background: #fef9c3; }
+.u-head h3 { font-size: 17px !important; }
+.u-meta, .u-kicker { font-size: 12.5px !important; }
+.u-focus, .col-box, .mn-title, .mn-body, .a2-q, .f-title, .f-note, table.ref-tbl { font-size: 13.5px !important; }
+.f-eq { font-size: 13.5px !important; padding: 5px 9px !important; word-break: break-word; }
+.mn-sticky, .badge, .sec-tag { font-size: 12px !important; }
+.sec-head { font-size: 15.5px !important; }
+.toc-item, .toc-item-link { font-size: 13px !important; }
+.verb-grid { font-size: 12.5px !important; }
+.unit-block, .sec-card { scroll-margin-top: 72px; }
+.hidden-by-filter { display: none !important; }
+
+@media (max-width: 720px) {
+  .toc-grid, .two-col, .notes-grid, .f-grid { grid-template-columns: 1fr !important; }
+  .verb-grid { grid-template-columns: 1fr 1fr !important; }
+  .cover h1 { font-size: 19px !important; }
+  .cover p { font-size: 13px !important; }
+}
+@media (max-width: 440px) {
+  .verb-grid { grid-template-columns: 1fr !important; }
+}
+@media print {
+  .reader-bar { display: none !important; }
+  body { max-width: none !important; padding: 0 !important; background: #fff !important; font-size: 10.6px !important; line-height: 1.5 !important; }
+  .toc-grid, .two-col, .notes-grid, .f-grid { grid-template-columns: 1fr 1fr !important; }
+}
+
+</style>
+</head>
+<body>
+<div class="reader-bar">
+  <a class="r-home" href="../index.html">⬅️ 雙館首頁</a>
+  <input id="readerSearch" class="reader-search" type="search" placeholder="🔍 頁內快搜公式／單元..." />
+  <span id="readerCount" style="font-size:12px;color:#fde68a;font-weight:800;flex-shrink:0"></span>
+  <button type="button" onclick="window.print()">🖨️ 列印</button>
+  <a class="r-pdf" href="../handbooks/cap_std_english.pdf" target="_blank">📥 下載 PDF</a>
+</div>
+
+  <div class="cover">
+    <h1>[英] 國中教育會考全範圍重點筆記｜英語科（全 16 單元）</h1>
+    <p>108 課綱分科極速輕量 A4 手冊・包含必考核心觀念、最常選錯想法排雷與重點圖解筆記｜互動刷題＆語音請開啟「國中會考總複習互動網」</p>
+  </div>
+  <div class="toc-box">
+    <h2>■ 英語科 16 單元速查總目錄</h2>
+    <div class="toc-grid"><a class="toc-item-link" href="#u1"><span class='toc-num'>01</span><span class='toc-title'>★ 名詞、代名詞與介系詞（in/on/at）</span><span class='toc-grp'>英語・核心文法</span></a><a class="toc-item-link" href="#u2"><span class='toc-num'>02</span><span class='toc-title'>★ 五大必考時態與現在完成式</span><span class='toc-grp'>英語・核心文法</span></a><a class="toc-item-link" href="#u3"><span class='toc-num'>03</span><span class='toc-title'>★ 形容詞與副詞的比較級與最高級</span><span class='toc-grp'>英語・核心文法</span></a><a class="toc-item-link" href="#u4"><span class='toc-num'>04</span><span class='toc-title'>★ 感官、使役與花費動詞（spend/take/cost/pay）</span><span class='toc-grp'>英語・核心文法</span></a><a class="toc-item-link" href="#u5"><span class='toc-num'>05</span><span class='toc-title'>★ 被動語態與情緒分詞（V-ing vs V-ed）</span><span class='toc-grp'>英語・核心文法</span></a><a class="toc-item-link" href="#u6"><span class='toc-num'>06</span><span class='toc-title'>★ 附加問句、附和句與祈使句</span><span class='toc-grp'>英語・核心文法</span></a><a class="toc-item-link" href="#u7"><span class='toc-num'>07</span><span class='toc-title'>★ 連接詞與轉折詞（although/unless/until）</span><span class='toc-grp'>英語・句型與子句</span></a><a class="toc-item-link" href="#u8"><span class='toc-num'>08</span><span class='toc-title'>★ 不定詞（to V）與動名詞（V-ing）</span><span class='toc-grp'>英語・句型與子句</span></a><a class="toc-item-link" href="#u9"><span class='toc-num'>09</span><span class='toc-title'>★ 名詞子句（that / wh- / whether 間接問句）</span><span class='toc-grp'>英語・句型與子句</span></a><a class="toc-item-link" href="#u10"><span class='toc-num'>10</span><span class='toc-title'>★ 關係子句（who / which / that）</span><span class='toc-grp'>英語・句型與子句</span></a><a class="toc-item-link" href="#u11"><span class='toc-num'>11</span><span class='toc-title'>★ 條件句與時間副詞子句（現在代未來）</span><span class='toc-grp'>英語・句型與子句</span></a><a class="toc-item-link" href="#u12"><span class='toc-num'>12</span><span class='toc-title'>★ 英語克漏字高分攻略</span><span class='toc-grp'>英語・閱讀與聽力</span></a><a class="toc-item-link" href="#u13"><span class='toc-num'>13</span><span class='toc-title'>★ 圖表、海報與公告閱讀測驗</span><span class='toc-grp'>英語・閱讀與聽力</span></a><a class="toc-item-link" href="#u14"><span class='toc-num'>14</span><span class='toc-title'>★ 長篇敘事與科普閱讀推論題</span><span class='toc-grp'>英語・閱讀與聽力</span></a><a class="toc-item-link" href="#u15"><span class='toc-num'>15</span><span class='toc-title'>★ 英語聽力三大題型滿分攻略</span><span class='toc-grp'>英語・閱讀與聽力</span></a><a class="toc-item-link" href="#u16"><span class='toc-num'>16</span><span class='toc-title'>★ 會考高頻易混淆字與 1200 單總整理</span><span class='toc-grp'>英語・閱讀與聽力</span></a></div>
+  </div>
+  <div class="group-banner" style="background:#e0f2fe;border-left:6px solid #0369a1">[英] 英語・核心文法</div>
+            <section class="unit-block" id="u1">
+              <div class="u-head">
+                <span class="u-num">1</span>
+                <div>
+                  <h3>名詞、代名詞與介系詞（in/on/at）</h3>
+                  <div class="u-meta">基礎詞性・可數不可數・時間地點介系詞 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考不可數名詞配 much / a little / 單數動詞、another vs the other 數量分辨，以及精準時間介系詞（at 點、on 天、in 月年季）。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>必背不可數名詞（絕不可加 a/an 或 s，配單數動詞！）：news（新聞）、advice（建議）、homework、information、money、bread、water、furniture、weather！</li><li>時間介系詞金字塔：<b>at</b>（精確時間點：at 7:00, at noon, at night）＜ <b>on</b>（特定某一天或某天早午晚：on Sunday, on May 5, on a rainy morning!）＜ <b>in</b>（月、季、年、早午晚：in July, in 2026, in the morning）！</li><li>不定代名詞四兄弟（超級必考！）：①「兩個」：one ..., <b>the other</b> ... ②「三個以上」：one ..., <b>another</b> ..., <b>the other</b> ... ③「部分與其餘全部」：some ..., <b>the others</b> ... ④「部分與另一些（非全部）」：some ..., <b>others</b> ...</li><li>反身代名詞（myself / himself / themselves）：常用片語 by oneself（獨自）、enjoy oneself（玩得開心）、help oneself to（請自便享用）！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>看到 `news` 尾巴有 s 就配複數動詞 `are`（大錯！news 是『不可數名詞』，必須寫 `The news is exciting.`！）</li><li>把 `in the morning` 套用到「星期一早上」寫成 `in Monday morning`（錯！只要加上特定某一天或形容詞，就從 in 變 <b>on</b>：`on Monday morning`、`on a cold night`！）</li><li>分不清 `another`（不特定另一個）與 `the other`（兩者中剩下的那唯一一個）！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] one / another / the other / others 速決圖</div><div class='mn-body'><b>總共 2 個</b>：one ... , the other ...（我有兩支筆：一藍，另一支紅）<br/><b>總共 3 個</b>：one ... , another ... , the other ...（另一支(不特定) → 最後一支(特定)）<br/><b>一群人（非全部）</b>：Some ... , others ...（有些人喜歡茶，有些人喜歡咖啡）<br/><b>一群人（剩餘全部）</b>：Some ... , the others ...（班上十人搭車，其餘全部走路）</div><div class='mn-sticky'>▸ at 時間點｜on 特定某天／特定早晚｜in 月、季、年</div></div><div class='mini-note'><div class='mn-title'>[筆記] 不可數名詞＆所有格代名詞速記</div><div class='mn-body'><b>高頻不可數名詞（配 is / much / little）</b>：news（新聞）、advice（建議）、information（資訊）；homework（作業）、money（錢）、weather（天氣）；bread、rice、water、coffee、music、furniture<br/><b>所有格代名詞（= 所有格 + 名詞）</b>：mine (= my + N)、yours、his、hers、ours、theirs；例：My bag is heavier than yours (= your bag).；雙重所有格：a friend of mine（我的一個朋友）</div><div class='mn-sticky'>▸ One of / Each of + 複數名詞 → 動詞永遠用「單數」！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u2">
+              <div class="u-head">
+                <span class="u-num">2</span>
+                <div>
+                  <h3>五大必考時態與現在完成式</h3>
+                  <div class="u-meta">現在／過去／未來／進行／現在完成式 ｜ <span class="badge hot">會考每年約 3 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考現在完成式（since + 過去時間點 vs for + 一段時間；already/yet/ever/never）不可與明確過去時間（yesterday/last year）連用，以及 have been to vs have gone to。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>五大必考時態時間暗號：①「現在簡單式」（習慣真理）：every day, always, usually ②「現在進行式」（be+V-ing）：now, Look!, Listen! ③「過去簡單式」（V-ed）：yesterday, last week, two days ago, in 2020 ④「未來式」（will / be going to）：tomorrow, next week, in two days ⑤「現在完成式」（have/has + p.p.）：since, for, already, yet, ever, never, so far！</li><li>現在完成式三大用法：①從過去持續到現在（配 `for + 一段時間` 或 `since + 過去時間點/過去式子句`）②經驗（ever/never/twice）③剛完成（already/just/yet）！</li><li>超級陷阱：`have been to`（去過，人已回來！）vs `have gone to`（去了，人還在當地或路上還沒回來，故『絕不能用 I / you 當主詞』！）</li><li>過去進行式（was/were + V-ing）：常搭配 `when + 過去簡單式` 表示「某事突然發生時，當時正在做什麼」（例：I was taking a shower when the phone rang.）！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>把 `since`（接過去時間點，如 since 2020 / since I was ten）跟 `for`（接一段時間，如 for five years）搞混！</li><li>看到句子裡有 `yesterday` 或 `three days ago` 還誤選現在完成式（大錯！有明確過去時間點只能用『過去簡單式』！）</li><li>在現在完成式裡把 `I have gone to Japan twice` 當成我去過日本兩次（錯！人正在跟你說話，去過已回來一定要用 `have been to`！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 英語五大必考時態時間軸總圖</div><div class='mn-body'><b>過去簡單式 (V-ed)</b>：明確過去點已結束（yesterday, last night, ago, in 2019）<br/><b>過去進行 (was/were V-ing)</b>：過去某瞬間正在進行（at 8 last night, when the phone rang）<br/><b>現在完成 (have/has p.p.)</b>：過去延續至今／經驗／剛完成（since, for, already, yet, ever, so far）<br/><b>現在簡單＆未來式</b>：習慣真理 (every day)｜未來 (tomorrow, in 3 days)（條件句 if / when 用現在簡單代未來！）</div><div class='mn-sticky'>▸ have been to（去過已回）｜have gone to（去了未回，不可配 I/you）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 不規則動詞三態高頻必背（會考常考！）</div><div class='mn-body'><b>AAA 型（全不變）</b>：cut-cut-cut, put-put-put（read-read-read(讀音變!), cost-cost-cost）<br/><b>ABB 型</b>：buy-bought-bought, bring-brought-brought（teach-taught-taught, catch-caught-caught）<br/><b>ABC 型（最愛考！）</b>：go-went-gone, see-saw-seen, write-wrote-written（take-took-taken, break-broke-broken, speak-spoke-spoken）<br/><b>易混雙胞胎</b>：find-found-found（找到）（fall-fell-fallen（掉落）vs feel-felt-felt（感覺））</div><div class='mn-sticky'>▸ since + 過去點／過去式子句｜for + 一段時間</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u3">
+              <div class="u-head">
+                <span class="u-num">3</span>
+                <div>
+                  <h3>形容詞與副詞的比較級與最高級</h3>
+                  <div class="u-meta">原級・比較級・最高級・修飾詞 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考不規則變化（good/well→better→best；bad→worse→worst）、兩者比較用比較級 vs 三者以上用最高級，以及形容詞修飾名詞／副詞修飾動詞。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>原級比較：`as + 形容詞／副詞原級 + as`（和…一樣）；否定 `not as/so ... as`（不如…）</li><li>比較級（兩者比，常配 `than`）：短音節加 `-er`、長音節（2音節以上多數）加 `more + 原級`；修飾比較級「……得多」只能用 <b>`much / a lot / even / far`</b>（<b>絕對不能用 `very`！</b>）</li><li>最高級（三者以上，常配 `in + 地點團體` 或 `of + 複數群體`）：<b>`the` + 最高級（-est / most）</b>（例：one of the most popular movies in Taiwan！）</li><li>必背雙組特殊句型：①「越來越……」：`比較級 + and + 比較級`（warmer and warmer / more and more convenient）②「越……就越……」：<b>`The + 比較級 ..., the + 比較級 ...`</b>（The harder you work, the luckier you get!）</li><li>形容詞 vs 副詞：連綴動詞（be, look, feel, taste, sound, become）後接「形容詞」；一般動作動詞（run, speak, work）由「副詞（多為 -ly，例外 fast, hard, early, late, well！）」修飾！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>寫出 `very taller` 或 `more better`（大錯！修飾比較級要用 <b>`much / even / a lot`</b>，且不可重複加 more + -er！）</li><li>看到 `hardly` 以為是「很努力地」（大錯特錯！努力工作是 `work hard`；`hardly` 是「幾乎不（否定副詞）」！）</li><li>在 `as ... as` 中間誤放比較級（例：`as taller as` ✘ → 必須用原級 `as tall as` ✔！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 比較級與最高級「四大地雷排雷卡」</div><div class='mn-body'><b>修飾詞陷阱</b>：very ＋ 原級（very fast）（much / even / a lot ＋ 比較級（much faster））<br/><b>不規則變化</b>：good/well → better → best（bad → worse → worst｜many/much → more → most）<br/><b>兩者特定比較</b>：of the two（兩者中較…的）（必加 the：the taller of the two boys！）<br/><b>最高級＋複數</b>：one of the + 最高級 + 複數名詞（one of the best players in the team）</div><div class='mn-sticky'>▸ hard（努力）vs hardly（幾乎不）；fast 形容詞副詞同形（沒有 fastly！）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 形容詞 vs 副詞修飾規則</div><div class='mn-body'><b>用「形容詞」（描述狀態）</b>：修飾名詞：a careful driver；接在 be 動詞後：He is careful.；接在連綴動詞後（look, sound, smell, taste, feel, become, get）：The soup tastes good!<br/><b>用「副詞」（描述動作方式）</b>：修飾一般動作動詞：He drives carefully.；修飾形容詞或其他副詞：very fast, really happy；常見同形副詞：fast, hard, early, late, high（不加 -ly！）</div><div class='mn-sticky'>▸ as + 原級 + as（和…一樣）</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u4">
+              <div class="u-head">
+                <span class="u-num">4</span>
+                <div>
+                  <h3>感官、使役與花費動詞（spend/take/cost/pay）</h3>
+                  <div class="u-meta">四大花費動詞・make/let/have・see/hear/watch ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考一眼看主詞（人還是事物 It？）秒選花費動詞、使役動詞後必接原形動詞（或被動 p.p.），以及 help + O + (to) V。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>四大花費動詞秒殺公式（看主詞決定一切！）：
+① <b>人</b> + `spend` + 時間／金錢 + <b>V-ing / on N</b>
+② <b>人</b> + `pay` + 金錢 + <b>for N</b>
+③ <b>It / 事物</b> + `take` + (人) + 時間 + <b>to V</b>
+④ <b>事物 / It</b> + `cost` + (人) + 金錢 (+ to V)！</li><li>使役動詞（`make / have / let` ＋ 受詞 ＋ <b>原形動詞 V</b>！絕不加 to！）：例：Mom made me <b>clean</b> my room.（但若變成被動語態 `be made` 時，<b>to 要還原出來</b>：I was made <b>to clean</b> my room!）</li><li>半使役動詞 `help` + 受詞 + <b>(to) V</b>（加不加 to 都可以！）；`ask / tell / want` + 受詞 + <b>to V</b>（一定要加 to！）</li><li>感官動詞（`see / watch / look at / hear / listen to / feel / notice`）＋ 受詞 ＋ <b>原形動詞 V</b>（看見整個過程）或 <b>V-ing</b>（看見正在進行的一瞬間）！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>寫出 `It spent me two hours to do homework.`（大錯！spend 主詞一定要是「人」；以 `It` 開頭表花時間必用 <b>`take`</b>！）</li><li>在 `make / let / have` 後面加了 `to`（例：`Let me to go` ✘ → `Let me go` ✔！）</li><li>把 `ask / tell / want` 當成使役動詞漏掉 `to`（例：`Mom asked me clean` ✘ → `Mom asked me to clean` ✔！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 四大花費動詞（spend・take・cost・pay）一頁通</div><div class='mn-body'><b>spend（主詞：人）</b>：花時間／花錢皆可（人 + spend + 時/錢 + V-ing / on N）<br/><b>pay（主詞：人）</b>：只花「金錢」（人 + pay + 錢 + for + 物品）<br/><b>take（主詞：It／事物）</b>：只花「時間」（It takes + (人) + 時間 + to V）<br/><b>cost（主詞：事物／It）</b>：只花「金錢」（事物 + costs + (人) + 金錢（過去式仍 cost!））</div><div class='mn-sticky'>▸ 記住：spend 配 V-ing；take 配 to V！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 使役動詞 vs 感官動詞 vs 一般受詞補語</div><div class='mn-body'><b>絕不加 to（接原 V／V-ing）</b>：使役（make, let, have）＋ O ＋ 原形 V；感官（see, watch, hear, feel, notice）＋ O ＋ 原形 V / V-ing；特例：help ＋ O ＋ (to) V（加不加 to 都對！）<br/><b>一定要加 to（接 to V）</b>：ask / tell / want / need / teach ＋ O ＋ to V；例：The teacher told us to be quiet.；使役改被動時還原 to：be made to V！</div><div class='mn-sticky'>▸ 連綴動詞（look/sound/smell/taste/feel）＋ 形容詞／like + 名詞</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u5">
+              <div class="u-head">
+                <span class="u-num">5</span>
+                <div>
+                  <h3>被動語態與情緒分詞（V-ing vs V-ed）</h3>
+                  <div class="u-meta">be + p.p. 被動句・excited vs exciting ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考判斷主詞是『主動做』還是『被做』（尤其物品當主詞：書被寫、垃圾被清、橋被建）、助動詞被動 `will/can/must be + p.p.`，以及情緒動詞配對介系詞！</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>被動語態核心骨架：<b>`be 動詞（依時態變化） ＋ 過去分詞 p.p.`</b> (+ by 動作者)！
+• 現在被動：am/is/are + p.p.
+• 過去被動：was/were + p.p.
+• 未來／助動詞被動：will / can / must / should <b>be</b> + p.p.
+• 現在完成被動：have/has <b>been</b> + p.p.！</li><li>絕不能用被動的「不及物動詞」陷阱：`happen`（發生）、`take place`（舉行）、`belong to`（屬於）——永遠只能用主動！（例：The accident <b>happened</b> yesterday. ✘絕不能寫 was happened！）</li><li>情緒分詞（超必考！）：① <b>`V-ing`（令人覺得……的）</b>：多修飾「事物」（an interesting book, the news is surprising）② <b>`V-ed`（感到……的）</b>：修飾「人的內心感受」（I am interested in..., she feels tired）！</li><li>必背情緒介系詞搭配（不用 by！）：be interested <b>in</b>、be excited <b>about</b>、be bored <b>with</b>、be surprised <b>at</b>、be tired <b>of</b>、be worried <b>about</b>、be satisfied <b>with</b>！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>寫出 `The accident was happened last night.`（大錯！happen 沒有被動語態，永遠寫 `happened`！）</li><li>以為只要主詞是「人」就只能用 V-ed（小心！如果說「張老師是個很有趣（令人覺得有趣）的老師」，那是形容老師給別人的感覺，要用 `Mr. Chang is an interesting teacher.`！）</li><li>寫未來被動時忘記中間的 `be`（寫成 `will built` ✘ → 必須是 `will be built` ✔！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 被動語態（be + p.p.）全時態轉換表</div><div class='mn-body'><b>現在／過去被動</b>：am/is/are + p.p.｜was/were + p.p.（English is spoken worldwide.）<br/><b>助動詞／未來被動</b>：will / can / must / should + be + p.p.（The trash must be recycled.）<br/><b>現在完成被動</b>：have / has + been + p.p.（The bridge has been used since 1990.）<br/><b>禁被動黑名單</b>：happen, take place, belong to, appear（✘ was happened → ✔ happened！）</div><div class='mn-sticky'>▸ 記住：be + p.p. 缺一不可（少了 be 或 p.p. 錯拼都不對）！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 情緒分詞 V-ing vs V-ed 對照</div><div class='mn-body'><b>V-ing（令人覺得……的）</b>：指對象「散發出」讓人產生某情緒的特質；例：an exciting game、surprising news、a tiring job；也可形容人給別人的印象：He is a boring speaker.<br/><b>V-ed（內心感到……的）</b>：指「人（或動物）」內心感受到的情緒狀態；例：I am interested in... / She is surprised at...；必配專屬介系詞：interested in、excited about、bored with</div><div class='mn-sticky'>▸ interested in｜excited about｜surprised at｜bored with｜tired of</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u6">
+              <div class="u-head">
+                <span class="u-num">6</span>
+                <div>
+                  <h3>附加問句、附和句與祈使句</h3>
+                  <div class="u-meta">Tag Questions・So/Neither・Imperatives ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考附加問句的助動詞對照（特別是 has to→doesn't vs has p.p.→hasn't！）、否定附和句 Neither/Nor，以及 Don't be late! 祈使句。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>附加問句黃金法則：①「<b>前肯後否、前否後肯</b>」②前句若有 `never / seldom / hardly / little / few / nothing` 屬於「<b>否定句</b>」，後面要用「<b>肯定附加問句</b>」！③後面只能用<b>代名詞</b>（不可重複人名）且時態助動詞一致！</li><li>附加問句五大特例必背：① `I am ... , aren't I?` ② `Let's ... , shall we?` ③ 祈使句（Open the door）→ `will you?` ④ `There is/are ... , isn't/aren't there?` ⑤ `has to`（必須＝一般動詞）→ `doesn't`；`has + p.p.`（現在完成）→ `hasn't`！</li><li>附和句（我也是／我也不是）：①肯定附和：`..., and + 主詞 + be/助動詞 + too.` ＝ <b>`..., and so + be/助動詞 + 主詞.`</b>（倒裝！）②否定附和：`..., and + 主詞 + be/助動詞 not + either.` ＝ <b>`..., and neither + be/助動詞 + 主詞.`</b>（neither 已含否定，後面絕不再加 not！）</li><li>祈使句＋and / or：`Work hard, and you will pass.`（努力，『那麼』你會過）；`Hurry up, or you will be late.`（快點，『否則』你會遲到）！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>看到 `He seldom eats fast food, ____?` 沒看到 not 就誤填 `doesn't he`（大錯！`seldom / never / hardly / little` 本身就是否定句，後面必須用肯定 <b>`does he`</b>！）</li><li>看到 `She has to leave now, ____?` 誤填 `hasn't she`（大錯！`has to` 是一般動詞必須，附加問句用 <b>`doesn't she`</b>！只有現在完成式 `has + p.p.` 才用 `hasn't she`！）</li><li>在 `neither` 後面又加 `not`（例：`neither don't I` ✘ → 必須是 `neither do I` ✔！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 附加問句「六大必考規則＆特例」</div><div class='mn-body'><b>隱形否定詞</b>：never, seldom, hardly, little, few（前句視同否定 → 後用「肯定」！）<br/><b>has to vs has p.p.</b>：has to（一般動詞）→ doesn't（has + p.p.（完成式）→ hasn't）<br/><b>三大特殊句</b>：Let's..., shall we?｜I am..., aren't I?（祈使句..., will you?｜There is..., isn't there?）<br/><b>代名詞與事實答法</b>：this/that → it；these/those → they（回答永遠看「事實」：對就 Yes，錯就 No！）</div><div class='mn-sticky'>▸ 肯定附和：So + 助/be + S；否定附和：Neither + 助/be + S（絕不加 not！）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 肯定附和 vs 否定附和倒裝對照</div><div class='mn-body'><b>肯定附和（我也是）</b>：一般式：Tom likes music, and I do, too.；倒裝式：Tom likes music, and <b>so do I</b>.；be 動詞：She is happy, and <b>so am I</b>.<br/><b>否定附和（我也不是）</b>：一般式：Tom doesn't swim, and I don't, either.；倒裝式：Tom doesn't swim, and <b>neither do I</b>.；助動詞：She can't drive, and <b>neither can I</b>.</div><div class='mn-sticky'>▸ neither ＝ not ... either，千萬別再重複加 not！</div></div></div>
+            </section>
+            <div class="group-banner" style="background:#e0f2fe;border-left:6px solid #0369a1">[英] 英語・句型與子句</div>
+            <section class="unit-block" id="u7">
+              <div class="u-head">
+                <span class="u-num">7</span>
+                <div>
+                  <h3>連接詞與轉折詞（although/unless/until）</h3>
+                  <div class="u-meta">對等與從屬連接詞・克漏字語氣必殺 ｜ <span class="badge hot">會考每年約 3 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考讀懂前後兩句語氣邏輯（因果、轉折、條件、時間），以及 either...or / neither...nor / not only...but also 動詞看「靠近動詞的主詞（就近原則）」！</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>鐵律一（中式英文最大殺手）：<b>`Although / Though` 絕對不能跟 `but` 連用！`Because` 絕對不能跟 `so` 連用！</b>（兩者只能留一個！）</li><li>介系詞 vs 連接詞（看後面是『句子』還是『名詞』！）：`because` + 句子 vs `because of` + 名詞；`although` + 句子 vs `despite` + 名詞；`while` + 句子 vs `during` + 名詞！</li><li>超高頻從屬連接詞：`unless`（＝ if ... not 除非，後面絕不加 not！）、`until`（直到…；`not ... until`＝直到…才…）、`while`（當…時／然而對比）、`however`（副詞，前後常有分號逗號表轉折！）</li><li>對等配對主詞一致（超愛考！）：`Both A and B` 永遠配「<b>複數動詞</b>」；但 `Either A or B`（不是 A 就是 B）、`Neither A nor B`（既非 A 也非 B）、`Not only A but also B`（不僅 A 而且 B）→ 動詞單複數看 <b>「離動詞最近的 B」</b>（就近原則！）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>受中文「雖然…但是…」「因為…所以…」習慣影響，在英文句子同時留下 although 和 but（直接扣分！）</li><li>看到 `Neither Tom nor his brothers ____ here.` 誤選單數 `is`（錯！離動詞最近的主詞是複數 `his brothers`，必須用 <b>`are`</b>！）</li><li>把 `because` 和 `because of` 搞混（記住：`of` 是介系詞，後面只能接名詞或 V-ing，絕不能接主詞＋動詞！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 對等配對連接詞「動詞單複數」速查</div><div class='mn-body'><b>永遠配「複數動詞」</b>：Both A and B + 複數動詞；例：Both Amy and Ken <b>are</b> students.<br/><b>就近原則（看離動詞最近的 B！）</b>：Either A or B + 動詞隨 B；Neither A nor B + 動詞隨 B；Not only A but also B + 動詞隨 B</div><div class='mn-sticky'>▸ Although ≠ but；Because ≠ so（絕不同句並用！）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 克漏字六大高頻邏輯連接詞</div><div class='mn-body'><b>轉折反差</b>：although / though / but / however（雖累仍堅持、雖貴但好用）<br/><b>因果順接</b>：because / since / so / therefore（下雨 → 取消比賽）<br/><b>條件假設</b>：if（如果）/ unless（除非＝if not）（除非你練習，否則不會贏）<br/><b>時間關聯</b>：when / while / before / after / until（not ... until（直到…才…））</div><div class='mn-sticky'>▸ because + 子句｜because of + 名詞／V-ing</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u8">
+              <div class="u-head">
+                <span class="u-num">8</span>
+                <div>
+                  <h3>不定詞（to V）與動名詞（V-ing）</h3>
+                  <div class="u-meta">to V vs V-ing・stop/remember/forget・虛主詞 It ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考動名詞當主詞配「單數動詞」、介系詞後面一律接 V-ing（特別小心 `look forward to + V-ing` 與 `be used to + V-ing`！），以及虛主詞 `It is + adj. + (for/of人) + to V`。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>固定接 <b>`V-ing`</b> 動詞口訣（超必考！）：<b>enjoy, finish, practice, mind（介意）, keep, avoid, quit, give up, feel like, be busy, can't help</b>！</li><li>固定接 <b>`to V`</b> 動詞（表未來目標意圖）：<b>want, plan, decide, hope, need, promise, agree, refuse, expect, learn</b>！</li><li>兩者皆可但「<b>意思天差地遠</b>」三大魔王：① <b>`stop to V`</b>（停下手邊事『去做另一件事』）vs <b>`stop V-ing`</b>（停止正在做的事！）② <b>`remember / forget to V`</b>（記得／忘記『還沒去做』的事）vs <b>`remember / forget V-ing`</b>（記得／忘記『已經做過』的事）！</li><li>介系詞（in/on/at/for/of/about/without/by）後面一律接 <b>V-ing</b>！超高頻陷阱：<b>`look forward to + V-ing`</b>（期待）、<b>`be used to + V-ing`</b>（習慣於）裡的 `to` 是介系詞，後面必接 <b>V-ing</b>！（不同於 `used to + 原V` 過去習慣！）</li><li>動名詞當主詞（例：`Playing basketball <b>is</b> fun.`）視同單數，配<b>單數動詞</b>！虛主詞：`It is important for us to sleep well.`（形容人品格用 `of`：`It is kind <b>of</b> you to help me.`）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>看到 `look forward to` 的 `to` 就直覺選原形動詞（大錯特錯！這是介系詞 to，一定要接 <b>V-ing</b>：`I look forward to seeing you!`）</li><li>搞混 `stop to smoke`（停下工作『去抽菸』）與 `stop smoking`（『戒菸／停止抽菸』）！</li><li>看到 `Collecting old coins ____ my hobby.` 被複數 coins 騙去選 `are`（大錯！真正主詞是動名詞單數事件 `Collecting`，動詞必用 <b>`is`</b>！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 接 V-ing vs 接 to V vs 雙意魔王總整理</div><div class='mn-body'><b>只接 V-ing</b>：enjoy, finish, practice, mind, keep（avoid, quit, give up, look forward to, be used to）<br/><b>只接 to V</b>：want, plan, decide, hope, need（promise, agree, refuse, expect, used to(過去)）<br/><b>stop 雙意魔王</b>：stop V-ing（停止原本的事）（stop to V（停下來去『做另一件事』））<br/><b>remember / forget</b>：to V（還沒去做）（V-ing（記得／忘記『曾經做過』））</div><div class='mn-sticky'>▸ 所有介系詞（in/on/at/for/of/without/by）後面一律用 V-ing！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 虛主詞 It 句型（for 人 vs of 人）</div><div class='mn-body'><b>It is + 事物形容詞 + FOR + 人 + to V</b>：形容「做這件事」本身難不難、重不重要；常見詞：easy, hard, difficult, important, dangerous, convenient；例：It is important <b>for</b> students to get enough sleep.<br/><b>It is + 品格形容詞 + OF + 人 + to V</b>：讚美或批評「這個人」的個性品格；常見詞：kind, nice, smart, wise, brave, polite, foolish；例：It is very nice <b>of</b> you to help the old man.</div><div class='mn-sticky'>▸ be used to V-ing（習慣於）≠ used to V（過去曾經）！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u9">
+              <div class="u-head">
+                <span class="u-num">9</span>
+                <div>
+                  <h3>名詞子句（that / wh- / whether 間接問句）</h3>
+                  <div class="u-meta">間接問句語序・疑問詞 + to V ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考直接問句改間接問句（刪 do/does/did、主詞放動詞前面！）、whether/if 表「是否」、that 子句，以及疑問詞 + to V 簡化（what to do / how to go）。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>間接問句頭號鐵律（年年必考！）：放進大句子裡當受詞或主詞的問句，語序必須改回「<b>肯定直述語序：疑問詞 ＋ 主詞 ＋ 動詞</b>」（絕不可倒裝！並刪掉無意義的助動詞 do/does/did，把時態還原給動詞！）
+• 直接問句：Where <b>does he live</b>?
+• 間接問句：Do you know <b>where he lives</b>?（✔）✘ where does he live</li><li>「是否」名詞子句：用 <b>`whether`</b> 或 <b>`if`</b> 引導（例：I don't know <b>whether/if</b> he will come.）！但後面緊接 `or not`、放句首當主詞、或接 `to V` 時，只能用 <b>`whether`</b>（不能用 if！）</li><li>名詞子句放句首當主詞（例：`That he won the race surprised us.` 或 `Whether she comes doesn't matter.`），永遠視為「<b>單數</b>」配單數動詞！</li><li>間接問句簡化：`疑問詞 + to V`（例：I don't know <b>what to do</b> / <b>how to get</b> there / <b>where to go</b>；但注意 `why` 不能接 to V！）</li><li>超容易錯特例：若疑問詞 `Who` 或 `What` <b>本身就是主詞</b>，語序不動！（例：Tell me <b>who broke the window</b>. / Do you know <b>what happened</b>?）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>寫出 `Do you know where is the station?`（大錯特錯！間接問句不可倒裝，必須把 is 移到主詞後面：`Do you know where the station is?`！）</li><li>寫出 `I don't know what does he want.`（大錯！刪掉 does 並把 s 還給動詞：`what he wants`！）</li><li>看到 `if ... or not` 直接選下去（小心！緊靠在一起寫 `whether or not` 時，只能用 `whether`，不能寫 `if or not`！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 間接問句「三步變身法」</div><div class='mn-body'><b>確認大句開頭</b>：Do you know... / Can you tell me... / I don't know... / I wonder...<br/><b>改成「疑問詞 ＋ 主詞 ＋ 動詞」</b>：把 be 動詞／助動詞 will, can 移回主詞後面！<br/><b>刪除 do / does / did 並還原動詞</b>：does he like → he <b>likes</b>；did she go → she <b>went</b>！</div><div class='mn-sticky'>▸ 記住：what to do（無 it）vs how to do it（有 it）！</div></div><div class='mini-note'><div class='mn-title'>[筆記] that / whether / if 三大名詞子句比較</div><div class='mn-body'><b>that 子句（陳述事實）</b>：I believe (that) he is honest.（當受詞時 that 常可省略；放句首當主詞不可省！）<br/><b>whether / if（是否）</b>：Ask her whether/if she likes tea.（遇 or not 緊連、to V、句首主詞只能用 whether！）<br/><b>wh- 疑問詞子句</b>：Tell me when the bus will arrive.（疑問詞＋主詞＋動詞（絕不倒裝！））</div><div class='mn-sticky'>▸ 名詞子句裡「if＝是否」可以接 will；條件句「if＝如果」不可接 will！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u10">
+              <div class="u-head">
+                <span class="u-num">10</span>
+                <div>
+                  <h3>關係子句（who / which / that）</h3>
+                  <div class="u-meta">形容詞子句・關係代名詞・限定與省略 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考辨識先行詞（人還是物？單數還是複數？）、主格關代不可省 vs 受格關代可省，以及避免中文式『多寫重複受詞 it/them』！</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>關係代名詞速選（看前面的『先行詞』！）：先行詞是「人」→ <b>`who` / `that`</b>（受格可用 whom）；先行詞是「事物／動物」→ <b>`which` / `that`</b>；表「……的（所有格）」→ <b>`whose`</b>！</li><li>主格關代決定動詞單複數（超愛考！）：關代後直接接動詞時，動詞單複數完全看「<b>先行詞</b>」！（例：The boy who <b>wears</b> glasses is Tom. vs The boys who <b>wear</b> glasses are my friends.）</li><li>何時「只能用 `that`」不能用 who/which？①先行詞同時含「人＋物/動物」（The boy and his dog <b>that</b>...）②先行詞前有「最高級、序數 (the first)、the only、the very、all、no」！</li><li>何時「絕不能用 `that`」？①前面有「<b>逗號 `,`</b>」（非限定用法，例：My mom, <b>who</b> is a nurse, ...）②前面緊接「<b>介系詞</b>」（in <b>which</b>, with <b>whom</b>）！</li><li>關代當「受詞」可以省略（例：The book (which/that) I bought yesterday is great.），但注意子句後面<b>絕不可再多寫一個 `it`</b>！（✘ The book that I bought <b>it</b>）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>受中文翻譯影響多寫了一個重複受詞（例：`The cake which my mom made it was yummy.` ✘ → which 已經代表 cake 了，必須刪掉 `it`！）</li><li>看到逗號 `,` 後面還選 `that`（大錯！逗號後面絕對禁用 `that`，人用 `, who`、物用 `, which`！）</li><li>分不清「長主詞在哪裡結束、大句的真正動詞在哪裡」（技巧：先把整個關代子句用括號 `[who ...]` 括起來，馬上就看清大句主詞與動詞！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 關係代名詞（who・which・that）終極決策卡</div><div class='mn-body'><b>基本配對</b>：人 → who / that（物／動物 → which / that；所有格 → whose）<br/><b>只能用 that</b>：人＋物並存、最高級、序數（the only / the first / the best ... that）<br/><b>絕不可用 that</b>：逗號（,）後面、介系詞後面（My dad, who... ｜ the house in which...）<br/><b>主格 vs 受格</b>：主格不可省（動詞隨先行詞）（受格可省（且子句內禁重複寫 it / them！））</div><div class='mn-sticky'>▸ 「括號法」：先括住關係子句，立刻鎖定大句真正的主詞與動詞！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 名詞子句 what vs 關係代名詞 which/that</div><div class='mn-body'><b>前面「有」先行詞 → 用 which / that / who</b>：例：Show me <b>the gift</b> [which/that] you bought.；前面已經有具體名詞 `the gift`！<br/><b>前面「沒有」先行詞 → 用 what (= the thing that)</b>：例：Show me <b>what</b> you bought.；`what` 自己已經把「東西＋that」包進去了，前面絕不能再出現先行詞！</div><div class='mn-sticky'>▸ whose + 名詞（例：the girl whose hair is long＝頭髮很長的女孩）</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u11">
+              <div class="u-head">
+                <span class="u-num">11</span>
+                <div>
+                  <h3>條件句與時間副詞子句（現在代未來）</h3>
+                  <div class="u-meta">if / when / before / after / as soon as ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考「主將從現（主要子句用 will 未來式，if/when/before/after/until/as soon as 從屬子句用現在簡單式！）」，並與名詞子句的 `if（是否）` 做精準區分！</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>會考神級鐵律「<b>主將從現（現在代未來）</b>」：
+在表示「條件」(`if, unless`) 或「時間」(`when, before, after, until, as soon as`) 的副詞子句中，即使講的是<b>明天的未來事件</b>，子句內也<b>絕對不能用 `will`</b>，必須改用「<b>現在簡單式</b>」（記得第三人稱單數加 s/es！）
+• 例：If it <b>rains</b> tomorrow, we <b>will stay</b> home.（✔）
+• ✘ If it will rain tomorrow...</li><li>超級大對比（會考高難度必考！）：
+① <b>條件副詞子句 `if`（如果）</b>：不可用 will → `If he <b>comes</b> tomorrow, I will tell him.`
+② <b>名詞子句 `if`（是否）</b>：<b>可以用 will！</b> → `I don't know if he <b>will come</b> tomorrow.`</li><li>同理比較 `when`：
+① <b>時間副詞子句 `when`（當…時候）</b>：不可用 will → `Call me when you <b>arrive</b> tonight.`
+② <b>名詞子句 `when`（何時）</b>：<b>可以用 will！</b> → `Tell me when he <b>will arrive</b> tonight.`</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>看到 `tomorrow` 在 `If it ____ tomorrow` 裡，條件反射選了 `will rain`（大錯！if＝如果的條件子句裡永遠用現在簡單式 `rains`！）</li><li>改用現在簡單式時，忘記主詞是第三人稱單數（he / she / it）要加 <b>s</b>（寫成 `If it rain` ✘ → 必寫 `If it <b>rains</b>` ✔！）</li><li>背死「if 後面絕對不能加 will」，結果遇到 `I don't know if it will rain tomorrow.`（這裡的 if 是『是否』，名詞子句完全可以用 will！）反而選錯！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 「if」與「when」雙重身分終極分辨表</div><div class='mn-body'><b>副詞子句（禁 will！用現在簡單式）</b>：if 翻譯成「如果」：If it <b>rains</b> tomorrow, ...；when 翻譯成「當……時候」：When he <b>arrives</b>, ...；同夥：unless, before, after, until, as soon as<br/><b>名詞子句（可以用 will 未來式！）</b>：if 翻譯成「是否」：I don't know if it <b>will rain</b> tomorrow.；when 翻譯成「何時」：Tell me when he <b>will arrive</b>.；特徵：緊跟在 know / ask / wonder / tell / not sure 後面當受詞！</div><div class='mn-sticky'>▸ 口訣：「如果、當…時→現在代未來；是否、何時→照用 will」！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 主將從現常見搭配句型</div><div class='mn-body'><b>will + 原V ＋ if...</b>：We will go hiking if it is sunny.（未來式配現在簡單式）<br/><b>祈使句 ＋ when/as soon as...</b>：Text me as soon as you arrive.（祈使句配現在簡單式）<br/><b>unless（除非＝if not）</b>：You'll miss the bus unless you run.（unless 子句同樣現在代未來！）</div><div class='mn-sticky'>▸ 翻譯檢查法：翻成「如果／當」→ 立刻把 will 刪掉換現在式！</div></div></div>
+            </section>
+            <div class="group-banner" style="background:#e0f2fe;border-left:6px solid #0369a1">[英] 英語・閱讀與聽力</div>
+            <section class="unit-block" id="u12">
+              <div class="u-head">
+                <span class="u-num">12</span>
+                <div>
+                  <h3>英語克漏字高分攻略</h3>
+                  <div class="u-meta">上下文線索・時態一致・語意轉折 ｜ <span class="badge hot">會考每年約 6 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考「先跳讀全文抓時態背景與主角情緒」「必看空格『後一句』線索（答案往往藏在空格後面！）」「區分動詞片語與連接詞語氣」。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>克漏字第一大鐵律：<b>絕不可只看空格前面就作答，一定要把空格「後面整句（甚至下一句）」讀完！</b>（例：`She studied very hard. ____, she still failed.` 看到後面 `still failed` 才知道要選轉折 `However`！）</li><li>時態一致性檢查：先看第一句建立的時間軸——如果是敘述過去故事（`Last summer, I visited...`），整篇動詞大多維持<b>過去式／過去進行式</b>（除非引號內的直接對話或普遍真理！）</li><li>克漏字四大常考題型：①上下文單字／片語推論（找重複詞或反義對比）②轉折／因果連接詞（however, therefore, although, because）③時態與被動語態呼應 ④代名詞指代（it/they/one/those 到底指前面哪個名詞！）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>每遇到一個空格就停下來糾結 1 分鐘，沒往下讀（結果答案線索明明白白寫在下一句！）</li><li>沒注意整篇故事都是過去式背景，不小心把空格動詞選成現在簡單式！</li><li>分不清 `however`（副詞，前後有句號／分號＋逗號）與 `but`（連接詞，直接接兩子句）！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 克漏字「三遍神速滿分法」</div><div class='mn-body'><b>30 秒速讀首尾句定基調</b>：抓出文章主題（故事／科普）、主要時態（過去還是現在）與作者態度<br/><b>前後兩句一起讀破題</b>：抓出語氣反轉（However/Although）、因果（So/Because）或對照詞彙<br/><b>代入答案整段默讀檢驗</b>：檢查單複數、時態（三單 s / 過去式）與語氣是否 100% 順暢！</div><div class='mn-sticky'>▸ one（同類不同個）vs it（原本同一個）！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 克漏字必背十大動詞片語</div><div class='mn-body'><b>give up / put off</b>：give up＝放棄；put off＝延期（Don't give up! / put off the game）<br/><b>look for / look up</b>：look for＝尋找；look up＝查詢資料（look up the word in a dictionary）<br/><b>turn on/off/up/down</b>：開／關／調大／調小（拒絕）（turn down the volume / offer）<br/><b>get along with / run out of</b>：與…相處融洽；用光耗盡（We ran out of milk.）</div><div class='mn-sticky'>▸ 口訣：「代名詞怕冷，要夾在片語中間（put it on / pick them up）」！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u13">
+              <div class="u-head">
+                <span class="u-num">13</span>
+                <div>
+                  <h3>圖表、海報與公告閱讀測驗</h3>
+                  <div class="u-meta">實用生活文本・關鍵字定位法 ｜ <span class="badge hot">會考每年約 8 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考「先看題目圈關鍵字（Who/When/Where/How much/NOT true）→ 回圖表掃描定位」，以及秒抓底部星號 `*Note` 限制條件！</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>圖表題超速滿分流程：<b>絕對不要從頭到尾逐字翻譯海報！</b> ①先讀題目，圈出問什麼（時間？價格？地點？哪一項 <b>NOT true</b>？）②用眼睛掃描海報大標題、數字、日期、粗體字與底部 <b>`*Note` / `Notice`</b> ③找到對應那一行精讀比對選項！</li><li>必背海報高頻字彙：free（免費）、discount / off（折扣：`20% off` ＝ <b>打 8 折！省 20%！</b>）、valid until（有效期限至）、weekdays（平日週一～五）、weekends（週末六日）、closed on Mondays（週一公休）、sign up / register（報名）、refund（退費）！</li><li>路線地圖題必背：go straight（直走）、turn left/right（左轉/右轉）、across from（在…對面）、between A and B（在兩者之間）、next to（在…隔壁）、on the corner of（在轉角）、two blocks away（隔兩個街區）！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>把 `30% off` 看成「打 3 折」（超級大錯！`30% off` 是「減掉 30%」，也就是只要付 70% ＝ <b>打 7 折</b>！`20% off` ＝ 打 8 折！）</li><li>沒看清楚題目大寫的 <b>`NOT`</b>（Which of the following is <b>NOT</b> true?），結果選了第一個看到的正確敘述！</li><li>忽略海報最下方的小字 `*Only for members / Not valid on weekends / Under 12 only`！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 英語海報＆折扣必背詞彙表</div><div class='mn-body'><b>價格與優惠</b>：20% off（打 8 折）、free（免費）（half price（半價）、buy 1 get 1 free）<br/><b>時間與公休</b>：weekdays（平日）、weekends（週末）（closed on Mondays（週一休）、valid until（有效至））<br/><b>報名與規範</b>：sign up / register（報名）（no pets allowed（禁帶寵物）、no refund（不退費））<br/><b>地點方位詞</b>：across from（對面）、next to（隔壁）（on the corner of（轉角）、go straight（直走））</div><div class='mn-sticky'>▸ 看到 `X% off` 立刻算 `原價 × (100 − X)%`！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 圖表題「30 秒掃描定位法」</div><div class='mn-body'><b>先讀題目，圈出關鍵字＆大寫 NOT</b>：知道要找價錢、日期、還是人數條件<br/><b>掃描海報粗體字、數字與底部 *Note</b>：特別注意年齡限制、會員限定、不可併用優惠<br/><b>選項旁標 O / X 逐一核對</b>：確認無誤立刻選答，絕不浪費時間逐字翻譯整張海報！</div><div class='mn-sticky'>▸ 圖表題是英語卷的提款機，目標 100% 全拿！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u14">
+              <div class="u-head">
+                <span class="u-num">14</span>
+                <div>
+                  <h3>長篇敘事與科普閱讀推論題</h3>
+                  <div class="u-meta">找主旨・猜字義・同義改寫 ｜ <span class="badge hot">會考每年約 10 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考不逐字死譯也能精準破題的「同義改寫對應法」、遇到沒背過的生字靠前後定義／舉例／轉折猜出字義，以及抓主旨看首尾段！</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>會考長篇閱讀最大秘密：<b>正確選項幾乎不會原封不動照抄文章單字，而是用「同義字改寫（Paraphrasing）」！</b>（例：原文 `did not cost any money` → 選項 `was free`；原文 `hardly ever rained` → 選項 `very dry`！）</li><li>主旨／最佳標題題（What is the best title / main idea?）：重點看「<b>第一段尾句＋每段第一句＋最後一段</b>」，避開「太狹窄（只講某一段小細節）」或「太寬泛」的選項！</li><li>上下文猜生字題（What does `X` mean in Paragraph 2?）：會考一定故意放一個國中沒背過的單字，線索 100% 藏在它旁邊：①逗號／破折號直接解釋（A, or B）②舉例（such as / for example）③轉折反義（Unlike A, B is ...）！</li><li>指代詞題（What does `it / they / this` refer to?）：立刻往該詞「<b>前面 1～2 句</b>」找單複數一致的名詞或事件，代回原句讀通就秒殺！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>遇到一個看不懂的長單字就緊張卡死（其實那根本不是考點，跳過去看懂句子主幹就好！）</li><li>看到某個選項裡面「出現最多原文一模一樣的單字」，就誤以為它是對的（大錯！出題老師常把原文單字拼湊成『張冠李戴／反意思』的誘答選項，反而正確答案常是同義改寫！）</li><li>主旨題選到只在文章第三段提過一次的小配角細節！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 英語長篇閱讀「四大題型破題攻略」</div><div class='mn-body'><b>主旨／標題題</b>：看首段＋各段首句＋尾段（選涵蓋全文者，刪太細節／太誇大）<br/><b>細節／是非題</b>：圈題幹關鍵字 → 回文定位比對（小心同義改寫，防字面拼貼陷阱！）<br/><b>猜生字詞義題</b>：找逗號解釋、舉例、轉折反義詞（such as / Unlike / means / that is）<br/><b>指代詞 (it/they)</b>：往前找 1～2 句單複數吻合詞（把選項代回原句讀起來最合理即正解）</div><div class='mn-sticky'>▸ 會考閱讀黃金法則：「正確選項＝原文意思的同義改寫（Paraphrase）」！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 常見會考同義改寫配對庫</div><div class='mn-body'><b>文章常見原文寫法</b>：more than half / two out of three；free of charge / without paying；run out of / no longer have<br/><b>選項常見同義改寫</b>：over 50% / most of...；cost nothing / free；have none left / be used up</div><div class='mn-sticky'>▸ 每段第一句通常是主題句（Topic Sentence），先讀每段首句就懂 70%！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u15">
+              <div class="u-head">
+                <span class="u-num">15</span>
+                <div>
+                  <h3>英語聽力三大題型滿分攻略</h3>
+                  <div class="u-meta">辨識句意・基本問答・言談理解（共 21 題） ｜ <span class="badge hot">會考英聽 21 題！</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考三大題型攻略：①辨識句意（先找三張圖的『唯一差異點』！）②基本問答（鎖定第一秒疑問詞與時態！）③言談理解（記住『最後決定／轉折 but 後面』才是真答案！）。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>題型一「辨識句意（看圖選 A/B/C）」神技：錄音開始前 3 秒立刻「<b>找三張圖的差異</b>」（誰在吃飯？幾點？下雨還是晴天？物件在桌上還是桌下？），播音時耳朵像雷達只鎖定那個差異字！</li><li>題型二「基本問答（一問一答）」神技：<b>死盯開頭第一個字！</b> `Who`（找人）、`Where`（找地點）、`When/What time`（找時間）、`How long`（多久：for 2 hours）、`How often`（頻率：twice a week）、`How much`（價錢/不可數）、`Why`（找原因 Because...）！</li><li>題型三「言談理解（男女對話）」最大陷阱：<b>「先說 A，後來改口選 B」與「數字簡單加減」</b>！（例：男說『我們訂 3:00 吧』，女說『我 3:00 有牙醫，改晚半小時好嗎？』男說『OK!』→ 真正答案是 <b>3:30</b>！絕別聽到第一個數字就搶選！）</li><li>情緒與關係推論：常問 `Where are the speakers?`（聽到 menu/order＝餐廳；flight/gate＝機場；check out/overdue＝圖書館；prescription/fever＝醫院診所！）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>言談理解聽到第一個時間、地點或價格就立刻劃卡，完全沒聽到後面一句 `Actually / But / Wait, let's change it to...` 大反轉！</li><li>基本問答把 `How long`（多久時間）、`How often`（頻率幾次）、`How soon`（再過多久：in ten minutes）三個 How 疑問詞聽混！</li><li>上一題沒聽清楚一直懊惱想著上一題，結果連帶錯過下一題開頭！（英聽鐵律：<b>播下一題立刻果斷放手上一題！</b>）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 英語聽力三大題型「極速得分SOP」</div><div class='mn-body'><b>一、辨識句意（看圖）</b>：趁空檔先找三圖「唯一差異點」（比對人數、動作、位置、天氣、時間）<br/><b>二、基本問答（一問一答）</b>：開頭第一秒鎖定「疑問詞＋時態」（區分 How long / often / soon / much）<br/><b>三、言談理解（對話）</b>：小心『先提議、後改口』反轉陷阱！（隨手在題本寫下數字時間做簡單加減）<br/><b>四、地點與職業推論</b>：從專屬關鍵字秒推場景（menu(餐廳)、fever(診所)、overdue(圖書館)）</div><div class='mn-sticky'>▸ 英聽第一心法：「前 3 秒先看選項，帶著預期去聽」準確率飆升！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 聽力超高頻「同音／近音」辨識提醒</div><div class='mn-body'><b>數字與時間超易混</b>：thirteen (13) vs thirty (30)（重音在後 vs 在前！）；fifteen (15) vs fifty (50)；fourteen (14) vs forty (40)；a quarter past 7 (7:15) vs a quarter to 7 (6:45)！<br/><b>日常回應慣用語</b>：It's on me. ＝ 我請客！；You can say that again. ＝ 我完全同意！（不是叫你再唸一次！）；I'm broke. ＝ 我身無分文沒錢了！</div><div class='mn-sticky'>▸ Not at all（不介意／不客氣）｜Help yourself（請自便）｜Take your time（慢慢來）</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u16">
+              <div class="u-head">
+                <span class="u-num">16</span>
+                <div>
+                  <h3>會考高頻易混淆字與 1200 單總整理</h3>
+                  <div class="u-meta">易混淆單字組・詞性變化・搭配片語 ｜ <span class="badge hot">會考全卷核心！</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考 borrow vs lend、bring vs take、say/speak/talk/tell、wear/put on/dress、see/look/watch、alone vs lonely 等十大經典易混淆字辨別！</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>借入 vs 借出：<b>`borrow` A from B</b>（跟人『借進來』）；<b>`lend` A to B</b>（『借出去』給別人）！</li><li>說的四天王：① <b>`say`</b> + 說的內容（say hello / say that...）② <b>`tell`</b> + 人 + 事（tell me a story / tell a lie）③ <b>`speak`</b> + 語言（speak English / speak to 人）④ <b>`talk`</b> + to/with 人 + about 事！</li><li>穿的三大組：① <b>`wear`</b>（表『穿著的狀態』：wear glasses/a uniform）② <b>`put on`</b>（表『穿上去的動作』：Put on your coat!）③ <b>`dress`</b> + 人（dress the baby / get dressed）！</li><li>單獨 vs 孤單：<b>`alone`</b>（客觀『獨自一人』，無悲傷情緒：live alone）vs <b>`lonely`</b>（內心『寂寞孤單』：feel lonely）！</li><li>贏得 vs 打敗：<b>`win`</b> + 比賽／獎項（win the game/prize）；<b>`beat`</b> + 對手人／隊伍（beat Team B）！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>寫出 `Can you borrow me your pen?`（大錯！要別人借給你＝借出去給你，必須說 `Can you <b>lend</b> me your pen?` 或 `May I <b>borrow</b> your pen?`！）</li><li>寫出 `We won the other team.`（大錯！打敗對手球隊用 <b>`beat`</b>；贏得比賽冠軍才用 <b>`win`</b>！）</li><li>把 `besides`（此外、除了…之外還有）跟 `beside`（在…旁邊）看錯一個 s！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 會考六大「中譯相同、用法不同」易混淆字</div><div class='mn-body'><b>borrow vs lend</b>：borrow A from B（借進來）（lend A to B / lend B A（借出去））<br/><b>say / tell / speak / talk</b>：say內容｜tell人＋事（speak語言｜talk with人 about事）<br/><b>wear vs put on</b>：wear（穿著狀態：戴眼鏡穿制服）（put on（穿上的瞬間動作））<br/><b>win vs beat｜alone vs lonely</b>：win比賽獎項｜beat對手（alone獨自｜lonely內心寂寞）</div><div class='mn-sticky'>▸ look at（刻意看）、see（自然看見）、watch（專注看動態球賽電視）！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 易看錯拼字雙胞胎提醒</div><div class='mn-body'><b>A 組高頻字</b>：quiet（安靜的）vs quite（相當、頗）；desert（沙漠）vs dessert（甜點，兩個 s 甜死人！）；beside（在…旁邊）vs besides（此外、除…之外）<br/><b>B 組高頻字</b>：raise（舉起／養育，及物）vs rise（上升，不及物）；lie（躺/說謊）vs lay（放置/下蛋）；lose（遺失，動詞）vs loose（寬鬆的，形容詞）</div><div class='mn-sticky'>▸ 別忘了切換到「英語 1200 高頻單字語音庫」邊點 ♪ 邊跟讀！</div></div></div>
+            </section>
+            
+
+<script>
+(function() {
+  const input = document.getElementById("readerSearch");
+  const cntEl = document.getElementById("readerCount");
+  const blocks = Array.from(document.querySelectorAll("section.unit-block, section.sec-card"));
+  if (input && blocks.length) {
+    input.addEventListener("input", () => {
+      const kw = input.value.trim().toLowerCase();
+      let shown = 0;
+      blocks.forEach((el) => {
+        const hit = !kw || el.textContent.toLowerCase().includes(kw);
+        el.classList.toggle("hidden-by-filter", !hit);
+        if (hit) shown++;
+      });
+      if (cntEl) cntEl.textContent = kw ? `找到 ${shown} 節` : "";
+    });
+  }
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("../sw.js").catch(() => {});
+  }
+})();
+</script>
+
+</body>
+</html>

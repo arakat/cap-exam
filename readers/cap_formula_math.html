@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>國中數學必背公式總整理（108 課綱全冊）</title>
+<style>
+@page { size: A4; margin: 12mm 11mm; }
+* { box-sizing: border-box; }
+body {
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  color: #0f172a;
+  font-size: 10.6px;
+  line-height: 1.52;
+  margin: 0;
+}
+.cover {
+  color: #fff;
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 2.5px solid #0f172a;
+  margin-bottom: 12px;
+}
+.cover h1 { margin: 0 0 5px; font-size: 22px; }
+.cover p { margin: 0; font-size: 11.8px; opacity: 0.96; }
+.sec-card {
+  border: 1.8px solid #0f172a;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  background: #fffef9;
+  break-inside: avoid;
+}
+.sec-head {
+  padding: 7px 12px;
+  font-size: 13.5px;
+  font-weight: 900;
+  border-bottom: 1.5px solid #0f172a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sec-tag {
+  font-size: 9.5px;
+  font-weight: 800;
+  background: #ffffff;
+  border: 1px solid #0f172a;
+  border-radius: 99px;
+  padding: 1px 8px;
+}
+.sec-body { padding: 9px 12px; }
+.f-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.f-box {
+  background-color: #fffdf4;
+  border: 1.3px solid #94a3b8;
+  border-radius: 8px;
+  padding: 7px 9px;
+}
+.f-title { font-weight: 900; font-size: 11px; color: #0f172a; margin-bottom: 3px; }
+.f-eq {
+  font-family: "SF Mono", "Menlo", "PingFang TC", monospace;
+  font-size: 11.2px;
+  font-weight: 900;
+  color: #1d4ed8;
+  background: #eff6ff;
+  border-left: 3.5px solid #2563eb;
+  padding: 3px 7px;
+  border-radius: 4px;
+  margin: 3px 0 4px;
+  display: block;
+}
+.f-eq.red { color: #b91c1c; background: #fef2f2; border-left-color: #dc2626; }
+.f-eq.green { color: #15803d; background: #f0fdf4; border-left-color: #16a34a; }
+.f-eq.purple { color: #6d28d9; background: #f5f3ff; border-left-color: #7c3aed; }
+.f-note { font-size: 9.8px; color: #334155; }
+.trap-strip {
+  margin-top: 7px;
+  background: #fff1f2;
+  border: 1.2px solid #fda4af;
+  border-left: 4px solid #e11d48;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 10px;
+  color: #881337;
+  font-weight: 700;
+}
+table.ref-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.8px;
+  margin-top: 4px;
+}
+table.ref-tbl th, table.ref-tbl td {
+  border: 1px solid #94a3b8;
+  padding: 4px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+table.ref-tbl th {
+  background: #f1f5f9;
+  font-weight: 900;
+  color: #0f172a;
+}
+.verb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px 8px;
+  font-size: 9.4px;
+}
+.verb-row {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  padding: 3px 6px;
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+.verb-en { font-weight: 900; color: #0f172a; }
+.verb-zh { color: #475569; font-weight: 700; flex-shrink: 0; }
+
+/* === 極速手機／iPad 閱讀最佳化 === */
+html { scroll-behavior: smooth; }
+body {
+  max-width: 960px;
+  margin: 0 auto !important;
+  padding: 66px 14px 48px !important;
+  background: #edf4fb;
+  font-size: 14.5px !important;
+  line-height: 1.68 !important;
+  -webkit-text-size-adjust: 100%;
+}
+.reader-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 999;
+  background: rgba(15, 23, 42, 0.96);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  padding: max(8px, env(safe-area-inset-top)) 12px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-bottom: 2px solid #0284c7;
+}
+.reader-bar a, .reader-bar button {
+  flex-shrink: 0;
+  white-space: nowrap;
+  border: 1.5px solid #334155;
+  background: #1e293b;
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.reader-bar .r-home { background: #fde68a; color: #0f172a; border-color: #0f172a; }
+.reader-bar .r-pdf { background: #0284c7; color: #fff; border-color: #38bdf8; }
+.reader-search {
+  flex: 1 1 130px;
+  min-width: 110px;
+  max-width: 240px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #64748b;
+  background: #fff;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 700;
+  outline: none;
+}
+.toc-item-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 4px;
+  border-bottom: 1px dashed #cbd5e1;
+  border-radius: 6px;
+}
+.toc-item-link:active, .toc-item-link:hover { background: #fef9c3; }
+.u-head h3 { font-size: 17px !important; }
+.u-meta, .u-kicker { font-size: 12.5px !important; }
+.u-focus, .col-box, .mn-title, .mn-body, .a2-q, .f-title, .f-note, table.ref-tbl { font-size: 13.5px !important; }
+.f-eq { font-size: 13.5px !important; padding: 5px 9px !important; word-break: break-word; }
+.mn-sticky, .badge, .sec-tag { font-size: 12px !important; }
+.sec-head { font-size: 15.5px !important; }
+.toc-item, .toc-item-link { font-size: 13px !important; }
+.verb-grid { font-size: 12.5px !important; }
+.unit-block, .sec-card { scroll-margin-top: 72px; }
+.hidden-by-filter { display: none !important; }
+
+@media (max-width: 720px) {
+  .toc-grid, .two-col, .notes-grid, .f-grid { grid-template-columns: 1fr !important; }
+  .verb-grid { grid-template-columns: 1fr 1fr !important; }
+  .cover h1 { font-size: 19px !important; }
+  .cover p { font-size: 13px !important; }
+}
+@media (max-width: 440px) {
+  .verb-grid { grid-template-columns: 1fr !important; }
+}
+@media print {
+  .reader-bar { display: none !important; }
+  body { max-width: none !important; padding: 0 !important; background: #fff !important; font-size: 10.6px !important; line-height: 1.5 !important; }
+  .toc-grid, .two-col, .notes-grid, .f-grid { grid-template-columns: 1fr 1fr !important; }
+}
+
+</style>
+</head>
+<body>
+<div class="reader-bar">
+  <a class="r-home" href="../index.html">⬅️ 雙館首頁</a>
+  <input id="readerSearch" class="reader-search" type="search" placeholder="🔍 頁內快搜公式／單元..." />
+  <span id="readerCount" style="font-size:12px;color:#fde68a;font-weight:800;flex-shrink:0"></span>
+  <button type="button" onclick="window.print()">🖨️ 列印</button>
+  <a class="r-pdf" href="../handbooks/cap_formula_math.pdf" target="_blank">📥 下載 PDF</a>
+</div>
+
+  <div class="cover" style="background:#5b21b6">
+    <h1>[數] 國中數學必背公式速查總整理（108 課綱國一～國三）</h1>
+    <p>收錄會考數學五大核心板塊：數與代數、數列比例、座標與二次函數、平面立體幾何（含三心＆圓定理）、統計機率與考前排雷口訣！</p>
+  </div>
+
+  <section class="sec-card">
+    <div class="sec-head" style="background:#f3e8ff"><span>一、數與代數・乘法公式・一元二次方程式</span><span class="sec-tag">國一～國二必考</span></div>
+    <div class="sec-body">
+      <div class="f-grid">
+        <div class="f-box">
+          <div class="f-title">1. 指數律與科學記號（a≠0）</div>
+          <span class="f-eq purple">aᵐ × aⁿ = aᵐ⁺ⁿ ｜ aᵐ ÷ aⁿ = aᵐ⁻ⁿ ｜ (aᵐ)ⁿ = aᵐⁿ</span>
+          <span class="f-eq purple">a⁰ = 1 ｜ a⁻ⁿ = 1/aⁿ ｜ (a×b)ⁿ = aⁿ×bⁿ</span>
+          <div class="f-note">科學記號：a × 10ⁿ，必滿足 <b>1 ≤ a ＜ 10</b>（n 為整數）。</div>
+        </div>
+        <div class="f-box">
+          <div class="f-title">2. 三大乘法公式（展開與因式分解雙向必背）</div>
+          <span class="f-eq purple">(a + b)² = a² + 2ab + b²</span>
+          <span class="f-eq purple">(a − b)² = a² − 2ab + b²</span>
+          <span class="f-eq purple">(a + b)(a − b) = a² − b²</span>
+          <div class="f-note">衍生：(a+b)² − (a−b)² = 4ab；a²+b² = (a+b)² − 2ab。</div>
+        </div>
+        <div class="f-box">
+          <div class="f-title">3. 根式運算與有理化（a≥0, b＞0）</div>
+          <span class="f-eq purple">√(a²) = |a| ｜ √a × √b = √(ab) ｜ √a / √b = √(a/b)</span>
+          <div class="f-note">分母有理化：1/(√a − √b) 上下同乘 (√a + √b)，分母變 a − b。</div>
+        </div>
+        <div class="f-box">
+          <div class="f-title">4. 一元二次方程式 ax² + bx + c = 0 (a≠0)</div>
+          <span class="f-eq red">公式解：x = [ −b ± √(b² − 4ac) ] / (2a)</span>
+          <span class="f-eq purple">判別式 D = b² − 4ac ｜ 兩根和 −b/a ｜ 兩根積 c/a</span>
+          <div class="f-note">D＞0 兩相異實根；D＝0 重根（完全平方式）；D＜0 無實數解。</div>
+        </div>
+      </div>
+      <div class="trap-strip">▲ 會考高頻陷阱：√(−5)² = |−5| = 5（不是 −5！）；(a+b)² 絕不等於 a²+b²（漏寫中間項 2ab 是頭號失分點）。</div>
+    </div>
+  </section>
+
+  <section class="sec-card">
+    <div class="sec-head" style="background:#e0f2fe"><span>二、數列級數・比例・座標與二次函數</span><span class="sec-tag">國一～國三核心</span></div>
+    <div class="sec-body">
+      <div class="f-grid">
+        <div class="f-box">
+          <div class="f-title">1. 等差數列與等差級數（首項 a₁、公差 d）</div>
+          <span class="f-eq">第 n 項：aₙ = a₁ + (n − 1)d ＝ aₘ + (n − m)d</span>
+          <span class="f-eq">等差中項：2b = a + c ｜ 和 Sₙ = n(a₁ + aₙ)/2 = n[2a₁ + (n−1)d]/2</span>
+          <div class="f-note">奇數項等差級數和 ＝ 「中間項 × 項數」（秒殺題神器！）。</div>
+        </div>
+        <div class="f-box">
+          <div class="f-title">2. 等比數列與正反比（公比 r）</div>
+          <span class="f-eq">第 n 項：aₙ = a₁ · rⁿ⁻¹ ｜ 等比中項：b² = ac（b = ±√ac）</span>
+          <div class="f-note">正比：y = kx（過原點直線）；反比：xy = k（k≠0 雙曲線）。比例式 a:b = c:d ⇔ ad = bc。</div>
+        </div>
+        <div class="f-box">
+          <div class="f-title">3. 平面座標三大公式（A(x₁,y₁), B(x₂,y₂)）</div>
+          <span class="f-eq">兩點距離：AB = √[ (x₁ − x₂)² + (y₁ − y₂)² ]</span>
+          <span class="f-eq">中點座標：M = ( (x₁+x₂)/2 , (y₁+y₂)/2 )</span>
+          <div class="f-note">直線 y = ax + b：a 為斜率（a＞0 右上斜），b 為 y 軸截距 (0, b)；兩直線平行 ⇔ 斜率相等。</div>
+        </div>
+        <div class="f-box">
+          <div class="f-title">4. 二次函數 y = a(x − h)² + k（會考壓軸必考！）</div>
+          <span class="f-eq red">頂點 (h, k) ｜ 對稱軸 x = h ｜ 平移口訣「左加右減、上加下減」</span>
+          <div class="f-note">a＞0 開口向上（x=h 有最小值 k）；a＜0 開口向下（x=h 有最大值 k）；|a| 越大開口越窄！與 x 軸交點數看配方法或判別式 b²−4ac。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-card">
+    <div class="sec-head" style="background:#dcfce7"><span>三、平面幾何・畢氏定理・全等與相似三角形</span><span class="sec-tag">會考佔分最重</span></div>
+    <div class="sec-body">
+      <div class="f-grid">
+        <div class="f-box">
+          <div class="f-title">1. 多邊形角度與三角形邊角關係</div>
+          <span class="f-eq green">n 邊形內角和 = (n − 2) × 180° ｜ 外角和永遠 = 360°</span>
+          <span class="f-eq green">對角線總數 = n(n − 3) / 2 ｜ 三角形外角 = 兩內對角之和</span>
+          <div class="f-note">三邊關係：兩邊之差 ＜ 第三邊 ＜ 兩邊之和；大邊對大角。</div>
+        </div>
+        <div class="f-box">
+          <div class="f-title">2. 畢氏定理與特種直角三角形</div>
+          <span class="f-eq green">a² + b² = c² ｜ 斜邊上高 h = (a × b) / c</span>
+          <span class="f-eq green">30°-60°-90° ⇒ 1 : √3 : 2 ｜ 45°-45°-90° ⇒ 1 : 1 : √2</span>
+          <div class="f-note">必背畢氏數：(3,4,5)、(5,12,13)、(7,24,25)、(8,15,17)、(9,40,41)。正三角形高 = (√3/2)a，面積 = (√3/4)a²。</div>
+        </div>
+        <div class="f-box">
+          <div class="f-title">3. 全等 5 性質 vs 相似 3 性質</div>
+          <span class="f-eq green">全等：SSS、SAS、ASA、AAS、RHS（▲ SSA 與 AAA 不全等！）</span>
+          <span class="f-eq green">相似：AA（最常用！）、SAS、SSS</span>
+          <div class="f-note">若相似比 = m : n ⇒ 對應高／周長比 = <b>m : n</b>；<b>面積比 = m² : n²</b>！母子相似：h² = pq、a² = pc、b² = qc。</div>
+        </div>
+        <div class="f-box">
+          <div class="f-title">4. 梯形與平行四邊形核心公式</div>
+          <span class="f-eq green">梯形中線長 = (上底 + 下底) / 2 ｜ 面積 = 中線 × 高</span>
+          <div class="f-note">菱形／箏形面積 = (兩對角線乘積) / 2。平行四邊形對角線互相平分，將面積切為 4 等分！</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-card">
+    <div class="sec-head" style="background:#fef3c7"><span>四、圓形角度性質・三角形「三心」公式大全・立體圖形</span><span class="sec-tag">國三精熟關鍵</span></div>
+    <div class="sec-body">
+      <div class="f-grid">
+        <div class="f-box">
+          <div class="f-title">1. 圓形弧長、扇形與五大角度定理</div>
+          <span class="f-eq">弧長 = 2πr × (θ/360°) ｜ 扇形面積 = πr² × (θ/360°) = (1/2)rL</span>
+          <span class="f-eq">圓心角 = 所對弧度 ｜ 圓周角 = (1/2)所對弧度（半圓上圓周角 = 90°）</span>
+          <div class="f-note">圓內接四邊形「對角互補(180°)」；圓外切四邊形「對邊和相等(a+c = b+d)」；切線 ⊥ 過切點半徑；圓外一點到圓兩切線等長！</div>
+        </div>
+        <div class="f-box">
+          <div class="f-title">2. 三角形「外心・內心・重心」終極比較</div>
+          <span class="f-eq red">外心 O（三中垂線）：OA=OB=OC=R；直角△外心在斜邊中點（R=c/2）</span>
+          <span class="f-eq red">內心 I（三角平分線）：面積 = (1/2)rs；直角△內切圓半徑 r=(a+b−c)/2</span>
+          <span class="f-eq red">重心 G（三中線）：AG:GD = 2:1；切出 6 小塊面積全相等！</span>
+          <div class="f-note">內心角度公式：∠BIC = 90° + (1/2)∠A；外心角度：銳角△ ∠BOC = 2∠A，鈍角△ ∠BOC = 360° − 2∠A。</div>
+        </div>
+        <div class="f-box">
+          <div class="f-title">3. 立體柱體與錐體體積／表面積</div>
+          <span class="f-eq">柱體體積 = 底面積 × 高 ｜ 柱體表面積 = 2×底面積 + 底周長×高</span>
+          <span class="f-eq">圓錐展開扇形圓心角 θ = (底半徑 r / 母線長 L) × 360°</span>
+          <div class="f-note">圓錐側面積 = π r L；錐體體積 = (1/3) × 底面積 × 高。</div>
+        </div>
+        <div class="f-box">
+          <div class="f-title">4. 統計量・盒狀圖・古典機率</div>
+          <span class="f-eq">全距 = Max − Min ｜ 四分位距 IQR = Q₃ − Q₁（中間 50%）</span>
+          <span class="f-eq">機率 P(A) = 事件 A 發生情形數 / 所有等可能結果總數（0 ≤ P ≤ 1）</span>
+          <div class="f-note">盒狀圖口訣：Min~Q₁、Q₁~Q₂、Q₂~Q₃、Q₃~Max 四段「每段永遠佔 25% 人數」，段越窄代表資料越集中！</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<script>
+(function() {
+  const input = document.getElementById("readerSearch");
+  const cntEl = document.getElementById("readerCount");
+  const blocks = Array.from(document.querySelectorAll("section.unit-block, section.sec-card"));
+  if (input && blocks.length) {
+    input.addEventListener("input", () => {
+      const kw = input.value.trim().toLowerCase();
+      let shown = 0;
+      blocks.forEach((el) => {
+        const hit = !kw || el.textContent.toLowerCase().includes(kw);
+        el.classList.toggle("hidden-by-filter", !hit);
+        if (hit) shown++;
+      });
+      if (cntEl) cntEl.textContent = kw ? `找到 ${shown} 節` : "";
+    });
+  }
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("../sw.js").catch(() => {});
+  }
+})();
+</script>
+
+</body>
+</html>

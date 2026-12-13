@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>國中會考全範圍重點筆記｜國文科（18 單元）</title>
+<style>
+@page { size: A4; margin: 13mm 11mm; }
+body {
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  color: #1e293b; font-size: 11px; line-height: 1.5; margin: 0;
+}
+.cover {
+  background: #9d174d; color: #fff;
+  padding: 20px 22px; border-radius: 14px; border: 2.5px solid #1e293b; margin-bottom: 12px;
+}
+.cover h1 { margin: 0 0 6px; font-size: 22px; }
+.cover p { margin: 0; font-size: 11.8px; opacity: 0.96; }
+.toc-box {
+  border: 2px solid #1e293b; border-radius: 12px; padding: 12px 14px;
+  background: #fffdf6; margin-bottom: 14px; break-inside: avoid;
+}
+.toc-box h2 { margin: 0 0 8px; font-size: 14px; color: #be185d; }
+.toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; }
+.toc-item { display: flex; align-items: center; gap: 6px; font-size: 10.2px; padding: 2px 0; border-bottom: 1px dashed #e2e8f0; }
+.toc-num {
+  background: #fce7f3; color: #be185d; font-weight: 900; padding: 1px 5px;
+  border-radius: 5px; border: 1px solid #be185d; flex-shrink: 0; font-size: 9.5px;
+}
+.toc-title { font-weight: 800; color: #0f172a; }
+.toc-grp { margin-left: auto; font-size: 9px; color: #64748b; flex-shrink: 0; }
+.group-banner {
+  font-size: 15.5px; font-weight: 900; padding: 7px 13px;
+  border: 2px solid #1e293b; border-radius: 10px; margin: 12px 0 9px; page-break-after: avoid;
+}
+.unit-block {
+  border: 1.8px solid #1e293b; border-radius: 12px; padding: 10px 12px;
+  margin-bottom: 10px; background: #fffef9; break-inside: avoid;
+}
+.u-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.u-num {
+  width: 27px; height: 27px; border-radius: 8px; border: 1.8px solid #1e293b; background: #fde68a;
+  display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; flex-shrink: 0;
+}
+.u-head h3 { margin: 0; font-size: 14px; font-weight: 900; }
+.u-meta { font-size: 10px; color: #475569; }
+.badge { padding: 1px 6px; border-radius: 99px; border: 1px solid #1e293b; font-weight: 800; }
+.badge.hot { background: #fde68a; }
+.u-focus { font-size: 10.8px; margin-bottom: 6px; background: #eff6ff; padding: 5px 8px; border-radius: 6px; }
+.two-col { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; margin-bottom: 6px; }
+.col-box { border-radius: 8px; padding: 6px 8px; border: 1.2px solid #cbd5e1; }
+.col-box.ok { background: #f0fdf4; border-color: #86efac; }
+.col-box.trap { background: #fff1f2; border-color: #fda4af; color: #881337; }
+.col-box ul { margin: 3px 0 0; padding-left: 14px; }
+.col-box li { margin-bottom: 2px; }
+.notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mini-note {
+  background-color: #fffdf4;
+  border: 1.3px solid #94a3b8; border-left: 3.5px solid #be185d; border-radius: 8px; padding: 6px 8px;
+}
+.mn-title { font-weight: 900; font-size: 10.8px; margin-bottom: 3px; color: #be185d; }
+.mn-body { font-size: 9.8px; color: #334155; }
+.mn-sticky { margin-top: 4px; font-size: 9.5px; font-weight: 800; background: #fef08a; padding: 2px 6px; border-radius: 4px; display: inline-block; }
+
+/* === 極速手機／iPad 閱讀最佳化 === */
+html { scroll-behavior: smooth; }
+body {
+  max-width: 960px;
+  margin: 0 auto !important;
+  padding: 66px 14px 48px !important;
+  background: #edf4fb;
+  font-size: 14.5px !important;
+  line-height: 1.68 !important;
+  -webkit-text-size-adjust: 100%;
+}
+.reader-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 999;
+  background: rgba(15, 23, 42, 0.96);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  padding: max(8px, env(safe-area-inset-top)) 12px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-bottom: 2px solid #0284c7;
+}
+.reader-bar a, .reader-bar button {
+  flex-shrink: 0;
+  white-space: nowrap;
+  border: 1.5px solid #334155;
+  background: #1e293b;
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.reader-bar .r-home { background: #fde68a; color: #0f172a; border-color: #0f172a; }
+.reader-bar .r-pdf { background: #0284c7; color: #fff; border-color: #38bdf8; }
+.reader-search {
+  flex: 1 1 130px;
+  min-width: 110px;
+  max-width: 240px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #64748b;
+  background: #fff;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 700;
+  outline: none;
+}
+.toc-item-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 4px;
+  border-bottom: 1px dashed #cbd5e1;
+  border-radius: 6px;
+}
+.toc-item-link:active, .toc-item-link:hover { background: #fef9c3; }
+.u-head h3 { font-size: 17px !important; }
+.u-meta, .u-kicker { font-size: 12.5px !important; }
+.u-focus, .col-box, .mn-title, .mn-body, .a2-q, .f-title, .f-note, table.ref-tbl { font-size: 13.5px !important; }
+.f-eq { font-size: 13.5px !important; padding: 5px 9px !important; word-break: break-word; }
+.mn-sticky, .badge, .sec-tag { font-size: 12px !important; }
+.sec-head { font-size: 15.5px !important; }
+.toc-item, .toc-item-link { font-size: 13px !important; }
+.verb-grid { font-size: 12.5px !important; }
+.unit-block, .sec-card { scroll-margin-top: 72px; }
+.hidden-by-filter { display: none !important; }
+
+@media (max-width: 720px) {
+  .toc-grid, .two-col, .notes-grid, .f-grid { grid-template-columns: 1fr !important; }
+  .verb-grid { grid-template-columns: 1fr 1fr !important; }
+  .cover h1 { font-size: 19px !important; }
+  .cover p { font-size: 13px !important; }
+}
+@media (max-width: 440px) {
+  .verb-grid { grid-template-columns: 1fr !important; }
+}
+@media print {
+  .reader-bar { display: none !important; }
+  body { max-width: none !important; padding: 0 !important; background: #fff !important; font-size: 10.6px !important; line-height: 1.5 !important; }
+  .toc-grid, .two-col, .notes-grid, .f-grid { grid-template-columns: 1fr 1fr !important; }
+}
+
+</style>
+</head>
+<body>
+<div class="reader-bar">
+  <a class="r-home" href="../index.html">⬅️ 雙館首頁</a>
+  <input id="readerSearch" class="reader-search" type="search" placeholder="🔍 頁內快搜公式／單元..." />
+  <span id="readerCount" style="font-size:12px;color:#fde68a;font-weight:800;flex-shrink:0"></span>
+  <button type="button" onclick="window.print()">🖨️ 列印</button>
+  <a class="r-pdf" href="../handbooks/cap_std_chinese.pdf" target="_blank">📥 下載 PDF</a>
+</div>
+
+  <div class="cover">
+    <h1>[國] 國中教育會考全範圍重點筆記｜國文科（全 18 單元）</h1>
+    <p>108 課綱分科極速輕量 A4 手冊・包含必考核心觀念、最常選錯想法排雷與重點圖解筆記｜互動刷題＆語音請開啟「國中會考總複習互動網」</p>
+  </div>
+  <div class="toc-box">
+    <h2>■ 國文科 18 單元速查總目錄</h2>
+    <div class="toc-grid"><a class="toc-item-link" href="#u1"><span class='toc-num'>01</span><span class='toc-title'>★ 形音義與成語活用</span><span class='toc-grp'>國文・語文基礎</span></a><a class="toc-item-link" href="#u2"><span class='toc-num'>02</span><span class='toc-title'>★ 詞性、句型與語病修改</span><span class='toc-grp'>國文・語文基礎</span></a><a class="toc-item-link" href="#u3"><span class='toc-num'>03</span><span class='toc-title'>★ 常見修辭法實戰</span><span class='toc-grp'>國文・語文基礎</span></a><a class="toc-item-link" href="#u4"><span class='toc-num'>04</span><span class='toc-title'>★ 書信、柬帖、題辭與對聯</span><span class='toc-grp'>國文・語文基礎</span></a><a class="toc-item-link" href="#u5"><span class='toc-num'>05</span><span class='toc-title'>標點符號與詞語邏輯推論</span><span class='toc-grp'>國文・語文基礎</span></a><a class="toc-item-link" href="#u6"><span class='toc-num'>06</span><span class='toc-title'>季節、年齡、時間與干支文化常識</span><span class='toc-grp'>國文・語文基礎</span></a><a class="toc-item-link" href="#u7"><span class='toc-num'>07</span><span class='toc-title'>★ 文言文高頻虛詞</span><span class='toc-grp'>國文・文言與韻文</span></a><a class="toc-item-link" href="#u8"><span class='toc-num'>08</span><span class='toc-title'>★ 文言文詞類活用、倒裝與省略句法</span><span class='toc-grp'>國文・文言與韻文</span></a><a class="toc-item-link" href="#u9"><span class='toc-num'>09</span><span class='toc-title'>★ 絕句、律詩與格律對仗</span><span class='toc-grp'>國文・文言與韻文</span></a><a class="toc-item-link" href="#u10"><span class='toc-num'>10</span><span class='toc-title'>宋詞、元曲與韻文演變</span><span class='toc-grp'>國文・文言與韻文</span></a><a class="toc-item-link" href="#u11"><span class='toc-num'>11</span><span class='toc-title'>★ 經典古文選讀與寓言智慧</span><span class='toc-grp'>國文・文言與韻文</span></a><a class="toc-item-link" href="#u12"><span class='toc-num'>12</span><span class='toc-title'>★ 文言文跨文本比較與主旨推論</span><span class='toc-grp'>國文・文言與韻文</span></a><a class="toc-item-link" href="#u13"><span class='toc-num'>13</span><span class='toc-title'>★ 現代散文、新詩與小說人物推論</span><span class='toc-grp'>國文・閱讀與寫作</span></a><a class="toc-item-link" href="#u14"><span class='toc-num'>14</span><span class='toc-title'>★ 科普說明文與圖表判讀</span><span class='toc-grp'>國文・閱讀與寫作</span></a><a class="toc-item-link" href="#u15"><span class='toc-num'>15</span><span class='toc-title'>★ 議論文論點、論據與雙文本對照</span><span class='toc-grp'>國文・閱讀與寫作</span></a><a class="toc-item-link" href="#u16"><span class='toc-num'>16</span><span class='toc-title'>★ 會考寫作：審題立意與六級分結構</span><span class='toc-grp'>國文・閱讀與寫作</span></a><a class="toc-item-link" href="#u17"><span class='toc-num'>17</span><span class='toc-title'>★ 會考寫作：具體事例與五感描寫</span><span class='toc-grp'>國文・閱讀與寫作</span></a><a class="toc-item-link" href="#u18"><span class='toc-num'>18</span><span class='toc-title'>★ 會考寫作：圖表與情境引導寫作</span><span class='toc-grp'>國文・閱讀與寫作</span></a></div>
+  </div>
+  <div class="group-banner" style="background:#fce7f3;border-left:6px solid #be185d">[國] 國文・語文基礎</div>
+            <section class="unit-block" id="u1">
+              <div class="u-head">
+                <span class="u-num">1</span>
+                <div>
+                  <h3>形音義與成語活用</h3>
+                  <div class="u-meta">語文常識・高頻字音字形 ｜ <span class="badge hot">會考每年約 3 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考形近字分辨（如『再／在』『做／作』『迫不及待／按部就班』）、一字多音（如『角』『強』『供』），以及成語褒貶誤用（如『炙手可熱』『罄竹難書』『差強人意』）。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>必考易錯字形：按「部」就班、再接再「厲」、迫不「及」待、不「脛」而走、川流不「息」、墨守「成」規、一「籌」莫展</li><li>高頻褒貶陷阱成語：「差強人意」（尚算滿意，非很不滿意！）、「炙手可熱」（權勢極大氣焰盛，偏貶，非東西很暢銷！）、「罄竹難書」（罪狀多到寫不完，極貶！）</li><li>對象誤用陷阱：「美輪美奐」（形容建築華麗，不形容食物衣服）、「汗牛充棟」（形容藏書極多）、「巧奪天工」（形容『人工』技藝勝天然，不可形容天然風景！）</li><li>一字多音看詞性：勉強(ㄑㄧㄤˇ) vs 強大(ㄑㄧㄤˊ) vs 倔強(ㄐㄧㄤˋ)；角色(ㄐㄩㄝˊ) vs 角落(ㄐㄧㄠˇ)</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>把「差強人意」當成「非常不滿意」（錯！『差』是稍微、『強』是振奮，意思是『勉強還算讓人滿意』！）</li><li>拿「巧奪天工」稱讚太魯閣峽谷天然鬼斧神工（錯！巧奪天工專指『人類工藝作品』精巧勝過自然；天然風景要用『鬼斧神工』！）</li><li>把「炙手可熱」拿去形容珍奶排隊很紅（原本指權貴氣焰囂張令人畏懼，會考語文題常列為誤用！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 會考成語排雷四大雷區</div><div class='mn-body'><b>意思完全看反</b>：差強人意＝尚算滿意（空穴來風＝事出有因（非憑空捏造））<br/><b>適用對象搞錯</b>：美輪美奐＝建築；汗牛充棟＝藏書（巧奪天工＝人工；鬼斧神工＝天然）<br/><b>褒貶誤用</b>：罄竹難書＝罪惡極多；始作俑者＝壞事首創（首當其衝＝最先受害（非帶頭衝鋒））<br/><b>謙詞敬詞別反</b>：拋磚引玉、蓬蓽生輝、不吝賜教（「鼎力相助」只能敬稱別人幫自己！）</div><div class='mn-sticky'>▸ 字形必背：按部就班、再接再厲、迫不及待、川流不息</div></div><div class='mini-note'><div class='mn-title'>[筆記] 高頻同音異形字速記對照</div><div class='mn-body'><b>正確寫法（看部首記！）</b>：不「脛」（肉部＝小腿）而走：不用腿就能傳開；一「籌」（竹部＝算籌）莫展：連一根竹籤計策都拿不出；墨守「成」規：守著既成的舊規矩<br/><b>常見錯字（千萬避開！）</b>：✘ 不「徑」而走（徑是小路，錯！）；✘ 一「愁」莫展（愁是憂愁，錯！）；✘ 墨守「陳」規（應寫成規）</div><div class='mn-sticky'>▸ 用部首理解字義＝字形題不失分秘密武器</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u2">
+              <div class="u-head">
+                <span class="u-num">2</span>
+                <div>
+                  <h3>詞性、句型與語病修改</h3>
+                  <div class="u-meta">四大句型・冗言贅字與邏輯語病 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考一眼分辨四大句型看『謂語』、以及常見語病（如『難免不會』『無時無刻不』『切忌不要』『透過…使…導致沒有主語』）。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>中文四大句型（看核心『謂語』！）：①「敘事句」：主語＋動作動詞（例：我吃飯）②「有無句」：主語＋有／無（例：桌上有書）③「判斷句」：主語＋是／為／乃／非＋名詞（例：台灣是寶島）④「表態句」：主語＋形容詞（例：山高水清、天空很藍）！</li><li>否定語病大魔王：「切忌不要忘記」（『切忌』＝不要，再加不要變『一定要忘記』！）、「難免不會出錯」（變『難免會不出錯』邏輯反了！）</li><li>「無時無刻不」＝「時時刻刻都」（正確！）；若漏掉『不』變成「我無時無刻想你」在傳統語法上是語病（變成『沒有一個時刻想你』！）</li><li>主語殘缺語病：「透過老師的耐心指導，使我大幅進步。」（『透過…』和『使…』連用把主語吃掉了！應刪掉『透過』或刪掉『使』！）</li><li>冗言贅字：凱旋「歸來」（凱旋已含歸來）、目前「當下」、約莫「左右」、非常「極度」、免費「贈送」</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>看到「他是一位很有愛心的人」，誤選表態句（錯！核心謂語是『是』＋名詞『人』，所以是『判斷句』！）</li><li>把「他『有』一雙大眼睛」誤選表態句（核心謂語是『有』，這是『有無句』！）</li><li>忘記「無時無刻『不』」才等於「每時每刻都」！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 中文四大句型速分表</div><div class='mn-body'><b>敘事句</b>：主語 ＋ 動詞（＋賓語）（例：農夫耕田、夕陽落下）<br/><b>表態句</b>：主語 ＋ 形容詞（無動詞）（例：花香鳥語、他非常勇敢）<br/><b>判斷句</b>：主語 ＋ 是／為／乃／非 ＋ 名詞（例：失敗乃成功之母、我是學生）<br/><b>有無句</b>：主語 ＋ 有／無／沒有（例：山上有古廟、天下無難事）</div><div class='mn-sticky'>▸ 語病檢核三關：①有沒有主詞？②否定有沒有反掉？③有沒有贅字？</div></div><div class='mini-note'><div class='mn-title'>[筆記] 會考常見四大語病排雷清單</div><div class='mn-body'><b>雙重否定反義</b>：切忌不要、難免不會、防止不再（改：切忌熬夜、難免出錯）<br/><b>主語殘缺</b>：「透過…使…」「由於…讓…」（刪掉其中一個介詞／動詞！）<br/><b>語意重複冗贅</b>：凱旋歸來、約莫十點左右、非常極度（精簡保留一組即可）<br/><b>搭配不當</b>：「提高」品質（✔）vs「提高」缺點（✘）（「改善」缺點、「養成」習慣）</div><div class='mn-sticky'>▸ 看到『是否』『能否』『高低』，注意前後兩面要對應（不可『能不能贏球，關鍵在於努力』→應改『能否努力』）！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u3">
+              <div class="u-head">
+                <span class="u-num">3</span>
+                <div>
+                  <h3>常見修辭法實戰</h3>
+                  <div class="u-meta">譬喻・轉化・映襯・雙關・借代・設問 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考分辨修辭手法與體會修辭產生的文學效果（特別是『借代』如白丁、干戈、巾幗、祝融；『轉化』擬人擬物；『激問』問而不答答案在反面！）。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>譬喻（明喻像／如、暗喻是／為、略喻）：一定要把『甲比成乙』（兩者不同類但有相似點，例：時間是金錢）</li><li>轉化：①擬人（物當人寫：風兒輕輕唱歌、花兒點頭微笑）②擬物（人當物寫：他夾著尾巴逃跑）③形象化（抽象變具體：把思念摺成紙飛機）</li><li>借代（最常考！）：「完全不講原本名字」，直接用特徵或相關詞代替！例：『白丁』＝平民、『干戈』＝戰爭、『巾幗』＝女子、『布衣』＝平民、『祝融』＝火災、『杜康』＝酒！</li><li>雙關：①諧音雙關（東邊日出西邊雨，道是無『晴』卻有『晴』＝情！）②詞義雙關（一語雙關，如『小心輕放』）</li><li>設問三類：①疑問（真的不知道答案：明天會下雨嗎？）②提問（自問自答：何以解憂？唯有杜康！）③激問／反詰（答案就在問題反面：難道我們能坐視不管嗎？＝不能！）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>看到「像、彷彿」就立刻選譬喻（錯！『他長得像爸爸』『好像快下雨了』只是普通比較或推測，不是譬喻！譬喻必須是『不同類事物』的比方！）</li><li>把「借代」跟「譬喻」搞混：『時間是金錢』有喻體也有喻依＝譬喻；『何以解憂？唯有杜康（用杜康直接代替酒，句中沒出現酒字！）』＝借代！</li><li>把「擬人」當成譬喻（例：『太陽公公露出笑臉』沒有把太陽比成別的東西，而是賦予人類動作表情＝轉化・擬人！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 會考六大王牌修辭辨識圖</div><div class='mn-body'><b>譬喻（異類打比方）</b>：明喻(像/如)、暗喻(是/為)（必須是不同類事物才算譬喻！）<br/><b>轉化（擬人・擬物・形象）</b>：給物人類情感或抽象具象化（春風吻上我的臉、把寂寞打包）<br/><b>借代（不提本名）</b>：用特徵／相關物直接替換本體（干戈(戰爭)、桑梓(故鄉)、紅顏(美女)）<br/><b>映襯＆雙關＆誇飾</b>：映襯＝強烈對比；雙關＝一語雙意（無『晴(情)』卻有晴；一日不見如隔三秋）</div><div class='mn-sticky'>▸ 設問三類：疑問（不知）、提問（自問自答）、激問（答案在反面）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 借代 vs 譬喻終極分辨法</div><div class='mn-body'><b>譬喻（靠「相似性」打比方）</b>：兩件事物本質無關，只是「長得像／感覺像」；例：彎彎的月亮像一條小船；常可還原成「A 像 B」或「A 是 B」<br/><b>借代（靠「關聯性」直接替換）</b>：兩件事物有密切關聯（部分代全體、產地代產品等）；例：無「絲竹」之亂耳（樂器材質直接代音樂）；句中絕不出現原本詞彙，且不能改寫成「音樂像絲竹」！</div><div class='mn-sticky'>▸ 「對偶」＝字數相等、詞性相同、結構對稱（律詩頷聯與頸聯必對偶！）</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u4">
+              <div class="u-head">
+                <span class="u-num">4</span>
+                <div>
+                  <h3>書信、柬帖、題辭與對聯</h3>
+                  <div class="u-meta">應用文必殺攻略 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考貼春聯／對聯（站在門外看：上聯在右、最後一字仄聲；下聯在左、最後一字平聲）、信封絕不能寫『敬啟』、婚喪喜慶與各行各業題辭。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>貼對聯鐵律（年年必考！）：①看每聯「最後一個字」聲調：上聯尾字必為『仄聲（國語三、四聲）』；下聯尾字必為『平聲（國語一、二聲）』！（口訣：「上仄下平」！）②面對大門張貼位置：上聯貼『右邊』、下聯貼『左邊』（橫批由右至左念）！</li><li>書信信封大陷阱：中間收信人不可寫「敬啟」（叫對方恭敬打開＝極無禮！）；對長輩寫「鈞啟／安啟」、平輩「大啟／台啟」、晚輩「收啟」！（信封中間稱呼是給郵差看的，要用『客觀尊稱』如「林志明先生 鈞啟」，不可寫「親愛的爸爸」！）</li><li>信內提稱語＆問候語：對父母「膝下／敬請 福安」、對師長「函丈／壇席／敬請 道安（教安）」、對平輩「足下／大鑒／順頌 時祺」</li><li>題辭配對口訣：結婚「琴瑟和鳴、天作之合」；生子「弄璋之喜（男）／弄瓦之喜（女）」；賀壽「松柏長青（男）／萱堂日永、慈竹長春（女）」；開業「駿業宏開、近悅遠來」；醫院診所「杏林春暖、仁心仁術」；學校老師「杏壇芬芳、春風化雨」；喪輓「典範長存（男）／淑德永昭、彤管流芳（女）」！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>把「杏林（醫界：董奉種杏樹）」跟「杏壇（教育界：孔子講學處）」搞混！（超級必考！口訣：『醫林、教壇』！）</li><li>在信封上寫「王小明 敬啟」（大錯特錯！『敬啟』是命令收信人恭敬打開，絕不能用！要用『台啟／大啟／鈞啟』！）</li><li>把「弄璋（男：拿玉器）」跟「弄瓦（女：紡織陶片）」搞反！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 會考題辭總整理（一眼辨識行業與場合）</div><div class='mn-body'><b>醫院診所（醫界）</b>：杏林春暖、仁心仁術、妙手回春（關鍵字：杏「林」、懸壺、橘井）<br/><b>學校師長（教界）</b>：杏壇芬芳、春風化雨、桃李滿門（關鍵字：杏「壇」、絳帳、鐸聲）<br/><b>結婚＆生子＆祝壽</b>：婚：琴瑟和鳴｜子：弄璋(男)/弄瓦(女)（壽：椿庭(父)/萱堂(母)、松鶴遐齡）<br/><b>喬遷＆開業＆喪輓</b>：遷：鶯遷喬木｜業：駿業宏開（喪：典範長存(男)/懿範長存(女)）</div><div class='mn-sticky'>▸ 對聯口訣：「上仄下平」（三四聲在上聯貼右，一二聲在下聯貼左）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 書信禮儀＆謙敬稱呼速查</div><div class='mn-body'><b>稱呼自己親人（謙詞）</b>：長輩加「家」：家父、家母、家兄、家姊；晚輩加「舍」：舍弟、舍妹、舍姪；子女加「小」：小犬（兒子）、小女（女兒）<br/><b>稱呼對方親人（敬詞）</b>：一律加「令」：令尊（父）、令堂（母）、令兄、令嬡（女）；對方家：「府上、貴府」；對方意見：「高見」；信封啟封詞：長輩「鈞啟」、師長「道啟」、平輩「台啟／大啟」</div><div class='mn-sticky'>▸ 「貴庚」問平輩／長輩年齡；「芳齡」問年輕女性年齡！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u5">
+              <div class="u-head">
+                <span class="u-num">5</span>
+                <div>
+                  <h3>標點符號與詞語邏輯推論</h3>
+                  <div class="u-meta">標點符號・關聯詞與句子重組 ｜ <span class="badge ">會考每年約 1 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考標點符號細微差異（頓號並排詞 vs 逗號子句 vs 分號並列長句）、複句關聯詞（既然…就、與其…不如、寧可…也不），以及段落句子重組技巧。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>必考標點：①「頓號（、）」隔開並列詞語（蘋果、香蕉和橘子），注意相鄰約數『三四天、七八歲』中間『不加』頓號！②「分號（；）」隔開結構對稱或兩大並列複句 ③「冒號（：）」總起下文或引出對話 ④「破折號（──）」表語意轉折、補充說明或聲音延長 ⑤「書名號」：直式波浪、橫式雙書名號《》用於書名篇名電影名！</li><li>複句關聯詞精準配對：轉折（雖然…但是）、假設（即使…也、如果…就）、條件（只要…就＝充分條件；只有…才＝必要條件！）、選擇（與其…不如＝捨前取後；寧可…也不＝取前捨後！）</li><li>句子重組排序三神技：①找「總起句（放開頭）」②抓「指代詞（這、此、其、然而）」往前找被指代的對象 ③看「時間順序／空間遠近／頂真詞彙銜接」！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>把「與其 A，不如 B（選 B）」跟「寧可 A，也不 B（選 A）」的取捨方向搞反！</li><li>在約略數字中間亂加頓號（例：「他大概十五、六歲」✘ → 應寫「他大概十五六歲」✔；只有確定列舉如「三、五年級」才加頓號！）</li><li>混淆「只要…就（條件寬鬆，有它就行）」與「只有…才（唯一必要條件）」！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 必考標點符號速查卡</div><div class='mn-body'><b>頓號（、）</b>：並列短詞語間使用（概數（七八天）不加；列舉（七、八月）要加）<br/><b>分號（；）</b>：並列複句或對比句之間（白天讀自然；晚上讀社會）<br/><b>破折號（──）</b>：補充解釋、語意突轉、聲音拉長（佔兩格，例：答案只有一個──堅持）<br/><b>夾注號／書名號</b>：《書名》〈篇名〉；（）補充（例：《史記》〈項羽本紀〉）</div><div class='mn-sticky'>▸ 與其 A 不如 B（選 B）｜寧可 A 也不 B（選 A）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 八大關聯詞邏輯關係表</div><div class='mn-body'><b>順接・因果・條件</b>：遞進：不但…而且…（後面程度更深）；因果：既然…就…、因為…所以…；充分條件：只要…就…<br/><b>轉折・讓步・取捨</b>：事實轉折：雖然…但是…、固然…然而…；假設讓步：即使…也…、縱然…仍…；捨前取後：與其…不如…（選後者）</div><div class='mn-sticky'>▸ 重組排序＝先找總起首句 ＋ 抓「代詞（這／他）＆轉折詞」兩兩綁定！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u6">
+              <div class="u-head">
+                <span class="u-num">6</span>
+                <div>
+                  <h3>季節、年齡、時間與干支文化常識</h3>
+                  <div class="u-meta">文化常識・歲時節令與年齡代稱 ｜ <span class="badge ">會考每年約 1 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考從詩詞線索判斷季節（東風楊柳春、薰風荷花夏、西風楓葉菊花秋、朔風梅花雪冬）、年齡借代詞，以及天干地支推算年份與時辰換算。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>年齡代稱必背（出自《論語》＋常見代稱）：總角／垂髫（童年）→ 豆蔻（女子 13-14 歲）→ 志學（15）／及笄（女 15）→ 弱冠（男 20）→ 而立（30）→ 不惑（40）→ 知天命（50）→ 耳順／花甲（60）→ 古稀／從心（70）→ 耄耋（80-90）！</li><li>四季密碼（會考詩詞配對超高頻！）：春＝東風、柳、桃李、燕子、清明；夏＝南風／薰風、荷（蓮）、蟬、螢火蟲、端午；秋＝西風／金風、楓、菊花、桂花、梧桐、鴻雁、中秋重陽；冬＝北風／朔風、梅花、雪、歲寒三友（松竹梅）！</li><li>十二時辰（每個 2 小時）：子時（23:00-01:00）→ 丑（01-03）→ 寅（03-05）→ 卯（05-07）→ 辰（07-09）→ 巳（09-11）→ 午（11-13 正午！）→ 未（13-15）→ 申（15-17）→ 酉（17-19）→ 戌（19-21）→ 亥（21-23）！</li><li>五更（夜晚 19:00～05:00）：一更戌（19-21）→ 二更亥（21-23）→ 三更子（23-01，半夜三更！）→ 四更丑（01-03）→ 五更寅（03-05）</li><li>十天干（甲乙丙丁戊己庚辛壬癸）配十二地支（子丑寅卯辰巳午未申酉戌亥）＝ 60 年一甲子！（12 生肖對應地支：鼠牛虎兔龍蛇馬羊猴雞狗豬）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為「豆蔻年華」可以用來形容 20 歲年輕男女（錯！專指『十三、四歲少女』！）</li><li>搞混四個季節的風向：春＝東風、夏＝南風（薰風）、秋＝西風（商風／金風）、冬＝北風（朔風）！</li><li>以為「梅花」是春天開（詩詞裡梅花與雪永遠是『冬天』！桃花、杏花、李花才是春天；荷花夏天；菊花桂花秋天！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 古典詩詞「四季密碼」速查卡</div><div class='mn-body'><b>春（東風）</b>：桃花、杏花、楊柳、黃鶯、燕子（元宵、寒食、清明（沾衣欲濕杏花雨））<br/><b>夏（南風・薰風）</b>：荷花（蓮）、蟬鳴、螢火蟲、蛙聲（端午（接天蓮葉無窮碧、映日荷花別樣紅））<br/><b>秋（西風・金風）</b>：楓葉、菊花、桂花、梧桐、南歸鴻雁（七夕、中秋、重陽（遙知兄弟登高處））<br/><b>冬（北風・朔風）</b>：梅花、白雪、圍爐、寒冰（冬至、除夕（遙知不是雪，為有暗香來））</div><div class='mn-sticky'>▸ 年齡排序：總角＜豆蔻(13-14)＜志學(15)＜弱冠(20)＜而立(30)＜不惑(40)＜天命(50)＜花甲(60)＜古稀(70)</div></div><div class='mini-note'><div class='mn-title'>[筆記] 天干地支與十二時辰速算</div><div class='mn-body'><b>十二時辰基準點</b>：子（23-01）→ 丑（01-03）→ 寅（03-05）→ 卯（05-07）；辰（07-09）→ 巳（09-11）→ 午（11-13）→ 未（13-15）；申（15-17）→ 酉（17-19）→ 戌（19-21）→ 亥（21-23）<br/><b>干支紀年推算秘訣</b>：十天干：甲乙丙丁戊己庚辛壬癸（10 年一輪）；十二地支：子丑寅卯辰巳午未申酉戌亥（12 年一輪）；例：今年是丙午年，明年天干地支各進一格＝丁未年！</div><div class='mn-sticky'>▸ 月相農曆詞：朔(初一)｜望(十五)｜既望(十六)｜晦(月底)</div></div></div>
+            </section>
+            <div class="group-banner" style="background:#fce7f3;border-left:6px solid #be185d">[國] 國文・文言與韻文</div>
+            <section class="unit-block" id="u7">
+              <div class="u-head">
+                <span class="u-num">7</span>
+                <div>
+                  <h3>文言文高頻虛詞</h3>
+                  <div class="u-meta">之・乎・者・也・以・為・而・於 ｜ <span class="badge hot">會考每年約 3 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考「之」的四種用法（的／他它／去往／無義助詞）、「以」的『因為／用／把』、「而」的『順接（而且）vs 轉折（卻）』，以及「於」的『在／比／被』。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>「之」四大用法（必考！）：①結構助詞『的』（水陸草木之花）②代詞『他／她／它』（送孟浩然之廣陵？錯，那句是去往！例：學而時習之＝它）③動詞『前往、去』（送孟浩然之廣陵、黃鶴樓送孟浩然之廣陵）④無義助詞（久之、頃之）</li><li>「以」三大義：①「用／憑藉」（以叢草為林）②「因為」（不以物喜，不以己悲）③「把」（以告其母）</li><li>「而」二大義（超愛考！）：①順接『而且／接著』（學而時習之）②轉折『卻／但是』（人不知而不慍、出淤泥而不染！）</li><li>「於」三大義：①「在／向」（生於憂患、苛政猛於虎？不是，那是比！）②「比」（苛政猛於虎、青出於藍而勝於藍！）③「被」（受制於人）</li><li>「為」二讀音：ㄨㄟˊ（做、當作、成為、被：舌一吐而二蟲盡為所吞＝被）vs ㄨㄟˋ（替、為了、因為：不足為外人道也＝向／對）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>看到「之」全部翻譯成「的」（大錯！『送孟浩然之廣陵』＝『前往』廣陵；『驅之別院』＝趕『牠』去別院！）</li><li>看到「而」全部翻成「而且」（在『人不知而不慍』『出淤泥而不染』中，前後語意對比，必須翻成『卻、但是』！）</li><li>看到「苛政猛於虎」把『於』翻成『在』（錯！形容詞＋於＋名詞＝『比』，苛政比老虎還兇猛！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 文言文四大神級虛詞解碼表</div><div class='mn-body'><b>之（的・他・去）</b>：名＋之＋名＝的；動＋之＝他／它（之＋地名＝前往（之廣陵））<br/><b>以（用・把・因為）</b>：以＋工具＝用；以＋原因＝因為（以 A 為 B ＝ 把 A 當作 B）<br/><b>而（順接 vs 轉折）</b>：順接＝而且／就；轉折＝卻／但是（出淤泥『而(卻)』不染）<br/><b>於（在・比・被）</b>：形容詞＋於＝比；被動句＝被（猛『於(比)』虎、死『於(在)』安樂）</div><div class='mn-sticky'>▸ 「其」＝他／他的／其中／難道（表反問）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 「為」與「則／然」高頻句式</div><div class='mn-body'><b>「為」讀音與意義</b>：ㄨㄟˊ：當作（以蟲蟻為獸）、是、被（盡為所吞）；ㄨㄟˋ：為了（為學）、對／向（不足為外人道也）<br/><b>「則」與「然」</b>：則：就、那麼（山不在高，有仙則名）；卻（欲速則不達）；然：這樣（不以為然）、對（公曰：然）、但是（然而）、…的樣子（怡然自得）</div><div class='mn-sticky'>▸ 看到「為…所…」固定句型＝百分之百是「被動句（被…）」！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u8">
+              <div class="u-head">
+                <span class="u-num">8</span>
+                <div>
+                  <h3>文言文詞類活用、倒裝與省略句法</h3>
+                  <div class="u-meta">實詞轉品・賓語前置・省略主語 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考文言文對話跳換主詞辨別（必畫人物追蹤箭頭！）、古今異義詞（如『無論』＝更不用說、『妻子』＝妻子與兒女、『走』＝跑！），以及常見倒裝句還原。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>古今異義詞大雷區（會考極愛考！）：①「走」＝『跑』（兒童急走追黃蝶）②「去」＝『離開』（相去日已遠）③「妻子」＝『妻子和兒女』（率妻子邑人來此絕境）④「無論」＝『更不用說』（乃不知有漢，無論魏晉）⑤「絕境」＝『與世隔絕之地』（非走投無路！）⑥「交通」＝『交錯相通』！</li><li>詞類活用（轉品）：名詞直接當動詞用！例：「鞭」數十（拿鞭子『抽打』）、「衣」冠（『穿著』衣服）、「策」勳十二轉（『記載』功勳）、「花」落知多少（正常名詞）vs 處處「誌」之（『做記號』）</li><li>文言倒裝句（賓語前置）：①「唯利是圖」＝唯圖利（只圖利益）②「馬首是瞻」＝瞻馬首 ③「何陋之有」＝有何陋（有什麼簡陋的？）④「不患人之不己知」＝不知己（不了解自己）！</li><li>省略主語判讀法：文言文常省去主語（例：『見漁人，乃大驚，問所從來。具答之。便要還家…』→ 誰大驚？村人！誰具答？漁人！誰要還家？村人！讀題時務必在句子旁寫下人名代號！）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>把《桃花源記》的「率妻子邑人來此絕境」翻成「只帶太太來這個危險絕路」（大錯特錯！妻子＝太太和兒女；絕境＝與世隔絕的地方！）</li><li>把「兒童急走追黃蝶」翻成「慢慢走」（古文『走』＝奔跑，『行』才是走路！）</li><li>讀文言對話沒追蹤主語切換，把甲講的話當成乙講的，直接選錯整題文意！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 文言文「古今異義」十大必背詞</div><div class='mn-body'><b>走 vs 行</b>：走＝跑；行＝走路（奔走相告、兩股戰戰幾欲先走）<br/><b>去 vs 之</b>：去＝離開；之＝前往（去國懷鄉（離開國都））<br/><b>妻子・絕境・無論</b>：妻子＝妻和兒女；絕境＝隔絕處（無論＝更不用說（《桃花源記》全包！））<br/><b>湯・涕・親戚</b>：湯＝熱水；涕＝眼淚（親戚＝含父母兄弟（內親外戚））</div><div class='mn-sticky'>▸ 「唯 A 是 B」＝「唯 B A」；「何 A 之有」＝「有何 A」</div></div><div class='mini-note'><div class='mn-title'>[筆記] 文言文閱讀「主語還原」示範</div><div class='mn-body'><b>見漁人，乃大驚，問所從來。具答之。便要還家。</b>：整段竟然只出現一次「漁人」，其他主語全省略！<br/><b>（村人）見漁人，乃大驚，（村人）問所從來。</b>：看到漁人覺得驚訝發問的當然是桃花源「村人」！<br/><b>（漁人）具答之。（村人）便要（邀漁人）還家。</b>：回答的是「漁人」，邀請回家的又換回「村人」！</div><div class='mn-sticky'>▸ 看到對話省略主詞，記得像看劇本一樣幫每句標上說話者名字！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u9">
+              <div class="u-head">
+                <span class="u-num">9</span>
+                <div>
+                  <h3>絕句、律詩與格律對仗</h3>
+                  <div class="u-meta">近體詩格律・押韻・對仗 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考分辨近體詩（絕句、律詩）與古體詩、律詩頷聯（3-4句）與頸聯（5-6句）必須對仗（詞性相對＋平仄相反）、以及用押韻和對仗解詩句填空。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>唐代「近體詩」分兩類：①「絕句」（4 句：五言共 20 字、七言共 28 字；不要求對仗！）②「律詩」（8 句：五言 40 字、七言 56 字；分成首聯、頷聯、頸聯、尾聯）</li><li>近體詩「押韻鐵律」：①「偶數句（2、4、6、8 句）」一定要押韻！②「第一句」可押可不押（七言多押、五言多不押）③「奇數句（3、5、7 句）」絕對不押韻！④「一韻到底」不可換韻，且押「平聲韻」！</li><li>律詩「對仗鐵律」：中間兩聯——「頷聯（第 3、4 句）」與「頸聯（第 5、6 句）」<b>必須嚴格對仗</b>（字數等、詞性相對：名對名、動對動、色對色、數對數，且不可出現重複字！）</li><li>古體詩（古詩／樂府詩）特色：句數不限、字數不拘、不要求對仗、可換韻、可押仄聲韻（如《木蘭詩》《慈烏夜啼》）！</li><li>唐詩四大派：浪漫派（詩仙李白）、社會寫實派（詩聖杜甫）、山水田園派（王維詩中有畫、孟浩然）、邊塞派（王昌齡、王之渙）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>看到一首四句詩中間兩句對仗（如《登鸛雀樓》），就誤以為「絕句一定要對仗」（錯！絕句可對仗也可不對仗；只有律詩的頷、頸兩聯才『規定必須對仗』！）</li><li>做律詩句子重組題時，忘了『第 3 句不押韻、第 4 句必押韻』與『3-4 對仗、5-6 對仗』這兩把超強萬能鑰匙！</li><li>把「樂府詩《木蘭詩》」當成近體詩（錯！它長短句雜出又換韻，是典型北朝樂府民歌！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 律詩八句結構解剖圖（會考必出！）</div><div class='mn-body'><b>破題起興（1 可押可不押，2 必押韻）</b>：不要求對仗（例：故人具雞黍，邀我至田家）<br/><b>【必須對仗！】（3 仄不押，4 平必押）</b>：例：綠樹村邊合，青山郭外斜（綠樹對青山、村邊對郭外）<br/><b>【必須對仗！】（5 仄不押，6 平必押）</b>：例：開軒面場圃，把酒話桑麻（開軒對把酒、場圃對桑麻）<br/><b>收束抒情（7 不押，8 必押韻）</b>：不要求對仗（例：待到重陽日，還來就菊花）</div><div class='mn-sticky'>▸ 古體詩＝格律自由（句數不限、可換韻）；近體詩＝嚴守格律（一韻到底）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 古體詩 vs 近體詩超級比較</div><div class='mn-body'><b>近體詩（唐代成熟：絕句／律詩）</b>：句數固定：絕句 4 句、律詩 8 句；用韻嚴格：偶句押平聲韻、一韻到底不換韻；對仗規定：律詩頷聯（3-4）、頸聯（5-6）必對仗<br/><b>古體詩（含樂府詩）</b>：句數自由：長短不拘，可雜言（五七言混用）；用韻寬鬆：可押仄聲韻、中途可自由換韻；對仗自由：完全不強制對仗</div><div class='mn-sticky'>▸ 王維＝詩中有畫、畫中有詩（山水田園）；杜甫＝詩史（寫實苦難）</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u10">
+              <div class="u-head">
+                <span class="u-num">10</span>
+                <div>
+                  <h3>宋詞、元曲與韻文演變</h3>
+                  <div class="u-meta">漢賦・唐詩・宋詞・元曲 ｜ <span class="badge ">會考每年約 1 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考中國韻文流變（詩經→楚辭→漢賦→唐詩→宋詞→元曲）、詞牌（如《念奴嬌》《水調歌頭》）只管音樂格律不表內容，以及散曲（小令）與雜劇區別。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>中國古典文學各代代表：「漢賦、唐詩、宋詞、元曲、明清小說」（《詩經》北方寫實四言 vs 《楚辭》南方浪漫奇麗！）</li><li>宋詞四大特色：①又稱「長短句、詩餘、樂府」②可配樂歌唱 ③有「詞牌名」（如《浣溪沙》《水調歌頭》《破陣子》）——<b>詞牌名只規定字數平仄，跟詞的內容無關！</b>④兩大派別：「婉約派」（李清照、柳永：細膩深情）vs「豪放派」（蘇軾、辛棄疾：壯闊曠達）！</li><li>元曲（詞餘）特色：①分「散曲」（僅歌唱，分單支『小令』如馬致遠〈天淨沙・秋思〉與多支『套數』）與「雜劇」（演戲：唱科白，如關漢卿《竇娥冤》）②<b>可以加「襯字」</b>，語言更口語活潑通俗！③一樣有「曲牌名」（如〈天淨沙〉〈沉醉東風〉），後面才是題目！</li><li>名句賞析：馬致遠〈天淨沙・秋思〉（「枯藤老樹昏鴉…斷腸人在天涯」，全篇幾乎用名詞並列營造蕭瑟羈旅愁思！）；蘇軾〈水調歌頭〉（但願人長久，千里共嬋娟）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為看到詞牌《念奴嬌・赤壁懷古》，內容是在寫一個叫念奴的女生（錯！『念奴嬌』是曲調詞牌，『赤壁懷古』才是真正題目！）</li><li>把「宋詞」跟「元曲」搞混：詞『不能』任意加襯字；元曲『可以』在正字外自由加入口語化的「襯字」（例：元曲〈天淨沙・秋思〉中『枯藤老樹昏鴉』，或關漢卿白話戲曲）！</li><li>以為《紅樓夢》《西遊記》《三國演義》《水滸傳》是唐宋作品（錯！四大章回小說全是『明清』作品！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 唐詩・宋詞・元曲 三代韻文超級比較</div><div class='mn-body'><b>唐詩（近體詩）</b>：字數整齊（五言／七言）（不配樂、絕句4句／律詩8句、無襯字）<br/><b>宋詞（長短句／詩餘）</b>：長短句、有詞牌（與內容無關）（可配樂、不可加襯字；分婉約／豪放派）<br/><b>元曲（詞餘）</b>：分「散曲（小令/套數）」與「雜劇」（有曲牌、可加「襯字」、極度口語白話！）</div><div class='mn-sticky'>▸ 一代有一代之文學：漢賦 → 唐詩 → 宋詞 → 元曲 → 明清小說</div></div><div class='mini-note'><div class='mn-title'>[筆記] 《詩經》vs《楚辭》中國詩歌兩大源頭</div><div class='mn-body'><b>《詩經》（北方黃河流域）</b>：時代：西周初～春秋中葉（中國最早詩歌總集）；形式：多為「四言」，分風（民歌）、雅、頌；風格：樸實寫實、貼近日常生活（寫實主義之祖）<br/><b>《楚辭》（南方長江流域）</b>：時代：戰國楚國（屈原《離騷》為代表）；形式：長短參差，常帶語氣詞「兮」字；風格：想像奇麗、神話豐富（浪漫主義之祖）</div><div class='mn-sticky'>▸ 馬致遠〈天淨沙・秋思〉＝元代散曲小令（「秋思之祖」）</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u11">
+              <div class="u-head">
+                <span class="u-num">11</span>
+                <div>
+                  <h3>經典古文選讀與寓言智慧</h3>
+                  <div class="u-meta">《論語》《孟子》《世說新語》與寓言 ｜ <span class="badge hot">會考每年約 3 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考儒家（孔子仁與學、孟子義與生於憂患）、道家寓言（莊子庖丁解牛、塞翁失馬）、《世說新語》名士風度，以及「藉事說理」寓言的深層啟示。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>《論語》（語錄體，弟子記錄孔子言行）：核心「仁、恕（己所不欲，勿施於人）、有教無類、因材施教、學思並重（學而不思則罔，思而不學則殆）！」</li><li>《孟子》：主張「性善說、民貴君輕、捨生取義、生於憂患死於安樂」（善用犀利排比與比喻說理！）</li><li>《世說新語》（南朝劉義慶編）：記錄東漢末至東晉名士軼事言行（語言精練雋永！如〈詠雪〉謝道韞、〈陳太丘與友期〉、〈王藍田食雞子〉急性子！）</li><li>文言寓言破題公式：①前段講一個荒謬或有趣的小故事（例：刻舟求劍、揠苗助長、賣油翁、螳螂捕蟬）②後段點出人生或治國大道理（例：墨守成規不知變通、急功近利反害之、熟能生巧不可驕傲、只顧眼前利益忽略背後危機！）</li><li>經典古文主旨速記：《愛蓮說》（出淤泥不染＝君子潔身自愛）、《陋室銘》（斯是陋室，惟吾德馨＝安貧樂道）、《桃花源記》（寄託無戰亂苛政之理想社會）！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>讀古文寓言只選「表面故事描述」，沒選「背後真正要諷刺或勸誡的道理」（會考問『這則故事主要想告訴我們什麼』，一定要選抽象寓意！）</li><li>以為《論語》是孔子自己寫的書（錯！是『孔子弟子及再傳弟子』整理記錄的語錄體！）</li><li>把《賣油翁》「唯手熟爾」理解成貶低陳堯咨（賣油翁其實是用『熟能生巧』委婉勸戒陳堯咨不可恃才傲物！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 會考必考三大典籍特色速記</div><div class='mn-body'><b>《論語》</b>：孔子弟子輯錄・語錄體（談仁、恕、學習態度、交友與君子修養）<br/><b>《孟子》</b>：善用排比與生動寓言（談性善、仁政、捨生取義、生於憂患）<br/><b>《世說新語》</b>：南朝劉義慶・志人筆記小說（刻畫魏晉名士機智、豪放或怪癖性格）<br/><b>先秦諸子寓言</b>：《莊子》《韓非子》《呂氏春秋》（藉小故事諷刺盲點或闡明處世智慧）</div><div class='mn-sticky'>▸ 讀寓言 2 步驟：①看懂誰做了蠢事／聰明事 ②抽象化成「做人處事道理」！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 《愛蓮說》三大花卉象徵與古文托物言志</div><div class='mn-body'><b>菊花（陶淵明）</b>：花之「隱逸者」（不願同流合汙，選擇歸隱避世）<br/><b>牡丹（世人）</b>：花之「富貴者」（象徵世俗追逐榮華富貴（作者委婉批判））<br/><b>蓮花（周敦頤）</b>：花之「君子者」（出淤泥而不染：身處濁世仍保有高潔品格！）</div><div class='mn-sticky'>▸ 「托物言志」＝藉描寫事物（蓮、陋室、松竹）寄託作者志向與情操</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u12">
+              <div class="u-head">
+                <span class="u-num">12</span>
+                <div>
+                  <h3>文言文跨文本比較與主旨推論</h3>
+                  <div class="u-meta">課外文言題組破題心法 ｜ <span class="badge hot">會考每年約 3 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考讀懂陌生課外文言文的四大實戰步驟（看標題出處→抓人時地事→從選項反推文意→比對甲乙兩文立場同異），杜絕腦補過度推論。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>課外文言文不害怕四步驟：①先看「篇名、作者、注釋」（會考注釋超級佛心，幾乎都是解題關鍵字！）②圈出「人物＋動詞」掌握誰對誰做了什麼 ③善用「轉折詞（然、而、但、顧）」與「結論詞（故、是以、乃知）」——作者真正看法幾乎全藏在轉折與結論後面！④先掃四個選項幫助拼湊大意，再回原文「逐字核對證據」！</li><li>雙文本（甲、乙對照）三大關係：①「互相印證／觀點相同」（不同故事講同一道理）②「立場相反／互補」（甲主張嚴法、乙主張寬仁）③「舉例說明」（甲講理論原則、乙給歷史案例）</li><li>刪去錯誤選項三大地雷：①「無中生有」（原文根本沒提）②「以偏概全／過度絕對」（看到『凡是、一定、完全、唯一』要特別小心！）③「因果倒置／張冠李戴」（把甲說的話硬安在乙頭上）！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>遇到一個看不懂的生僻字就卡住發慌（其實跳過那個字、看前後文與注釋依然 100% 能答對！）</li><li>憑自己生活經驗「腦補」選看起來很有道理的選項，卻沒核對「原文到底有沒有這樣寫」！</li><li>略過文言文底下的「注釋」（會考出題老師放注釋一定是有用意的，必讀！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 課外文言文「四步破題心法」</div><div class='mn-body'><b>先看標題與底部「注釋」</b>：注釋是出題老師送的免費地圖，先看再讀文章省一半力<br/><b>標記人物與對話主語</b>：圈出人名與「曰」，避免甲說的話看成乙說的<br/><b>鎖定「然／故／是以」</b>：轉折詞與結論詞後方 90% 就是整篇真正主旨！<br/><b>回原文核對選項證據</b>：刪掉「無中生有、過度絕對、因果倒置」三個地雷選項</div><div class='mn-sticky'>▸ 雙文本必殺技：先幫甲、乙各寫一句 10 字主旨再比對！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 文言文常見斷句信號字速查</div><div class='mn-body'><b>常放「句首」→ 前面斷開！</b>：發語詞：夫、蓋、若夫、嗟夫；連詞轉折：然、故、是以、且、則、豈；人名／代詞重新出現（如「客曰」「子曰」）<br/><b>常放「句尾」→ 後面斷開！</b>：判斷陳述語氣詞：也、矣、焉、耳、而已；疑問感嘆語氣詞：乎、哉、耶、邪、歟；排比對偶句結構相同處可對稱切開！</div><div class='mn-sticky'>▸ 會考文言文 80% 考的是『邏輯推論』，不是考你背幾千個古字！</div></div></div>
+            </section>
+            <div class="group-banner" style="background:#fce7f3;border-left:6px solid #be185d">[國] 國文・閱讀與寫作</div>
+            <section class="unit-block" id="u13">
+              <div class="u-head">
+                <span class="u-num">13</span>
+                <div>
+                  <h3>現代散文、新詩與小說人物推論</h3>
+                  <div class="u-meta">抒情敘事・言外之意與象徵 ｜ <span class="badge hot">會考每年約 4 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考散文情感轉折、小說人物對話潛台詞（嘴上說沒事、動作卻暴露失落）、以及新詩留白與隱喻解讀（別把比喻當字面實景！）。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>小說／散文三大情感線索：①「動作細節」（沉默低頭、捏緊衣角、悄悄把熱湯推過去→藏著關愛或愧疚！）②「景物烘托（借景抒情）」（細雨灰天＝憂傷；微風暖陽＝釋懷希望）③「前後對比變化」（從排斥→理解→懷念）！</li><li>讀出「潛台詞（言外之意）」：台灣親情散文常走『含蓄克制』路線（例：爸爸嘴上罵「亂花錢」，卻把禮物擺在客廳最顯眼處天天擦拭→嘴硬心軟、滿心歡喜！）</li><li>新詩閱讀心法：新詩字數少但「意象濃縮」→ 先找「核心物象（如風箏、燈塔、雨傘、舊門牌）」思考它象徵什麼人生境遇，再讀最後兩行（詩眼收束處）！</li><li>敘事觀點分辨：第一人稱「我」（真實親切，但視角受限於我看到的）；第三人稱全知（能洞悉每個角色內心想法）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>只看人物「嘴上講的字面話」，沒看後面的「動作細節」，結果把『嘴硬心軟／口是心非』完全判讀相反！</li><li>解讀新詩過度死板字面化（例：看到『我把歲月折進抽屜』，以為真的拿尺折日曆，其實是在寫珍藏回憶！）</li><li>把文章中「某個配角的偏見」誤當成「作者本人的立場」！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 白話散文＆小說「讀心術」四雷達</div><div class='mn-body'><b>言行反差</b>：嘴上責備 vs 默默付出動作（讀懂華人親情常見的含蓄關懷）<br/><b>景物烘托</b>：正襯（悲配雨）／反襯（悲配鬧）（環境描寫皆為人物心境服務）<br/><b>前後對比</b>：事件前（不懂／逃避）→ 事件後（體悟）（情感轉折點必出主旨題！）<br/><b>核心象徵物</b>：舊手錶、老樹、家門鑰匙（常承載記憶、傳承或思念）</div><div class='mn-sticky'>▸ 讀新詩先看「標題」，再看「意象象徵」，最後看「尾句收束」！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 正襯 vs 反襯（烘托手法比較）</div><div class='mn-body'><b>正襯（景情一致）</b>：喜事配晴朗花開、哀傷配冷雨枯葉；效果：自然加強當下的情緒氛圍<br/><b>反襯（以樂景寫哀情）</b>：內心孤獨悲痛，周遭卻張燈結綵歡笑熱鬧；效果：透過強烈反差，加倍凸顯主角的格格不入與哀傷！</div><div class='mn-sticky'>▸ 配角的對話不等於作者的立場，務必區分誰說的話！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u14">
+              <div class="u-head">
+                <span class="u-num">14</span>
+                <div>
+                  <h3>科普說明文與圖表判讀</h3>
+                  <div class="u-meta">非連續文本・資訊擷取與跨表比對 ｜ <span class="badge hot">會考每年約 4 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考讀懂圖表座標軸與單位、抓出備註欄的小字例外條件（超高頻陷阱！）、以及把文字敘述精準對應到統計數據或流程步驟。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>圖表題三大必看位置：①「標題與座標軸單位」（是『人數』還是『百分比％』？單位是『千』還是『萬』？）②「圖例顏色」（折線哪條是男哪條是女？）③「底部小字備註／※號注意事項」（90% 的會考陷阱題答案全躲在表格底部的 ※ 備註欄裡！）</li><li>說明文常見說明手法：舉例子、列數字、作比較、下定義、分類別（看到具體數據與對照＝讓資訊客觀精準）</li><li>資訊核對鐵律：遇到「根據上表，阿明一家四口（兩大人、一名 10 歲兒童、一名 68 歲長者）週六買票最少花多少錢？」→ 逐人列出符合條件的票種（含團體票／套票／早鳥／免費條件），切勿漏算假日加價或限制時段！</li><li>區分「事實數據」與「作者推論」：表格裡看得到 2024 年銷量上升（事實），但「上升是因為天氣變熱」若表格沒給氣溫數據，就屬於『無法由本表直接推知』！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>完全略過海報或表格最下方的小字「※ 本優惠不適用於國定假日／週六日」就直接套折扣，整題陣亡！</li><li>把「成長率（％）」看成「總數量」（例：甲公司成長率 50% 比乙公司 10% 高，不代表甲公司總業績比乙公司多，要看原本基數！）</li><li>把「相關性」當成「因果關係」（例：冰淇淋銷量高時溺水人數也高，是因夏天炎熱同時推升兩者，不是吃冰淇淋導致溺水！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 非連續文本（圖表／公告）滿分四步驟</div><div class='mn-body'><b>掃標題・單位・座標軸</b>：分清是「數量」還是「比例％」，注意單位是百、千還是萬<br/><b>必讀底部 ※ 小字備註</b>：限制條件、假日除外、年齡門檻、不可併用全藏在這裡！<br/><b>逐項核對題目情境</b>：人、時、地、數量一一對應打勾，切忌憑印象估算<br/><b>嚴防「無根據推論」</b>：圖表只看得出趨勢，沒寫「原因」的選項就不可腦補！</div><div class='mn-sticky'>▸ 相關 ≠ 因果；百分比高 ≠ 總人數一定多！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 說明文五大常見寫作技巧</div><div class='mn-body'><b>下定義</b>：精確界定名詞本質範圍（「所謂碳足跡，是指…」）<br/><b>列數字</b>：以具體統計數據增強說服力（「每年約 800 萬噸塑膠流入海洋」）<br/><b>舉例子</b>：以熟悉生活實例化解抽象難懂（「例如常見的寶特瓶與吸管…」）<br/><b>作比較</b>：兩物並陳凸顯差距與特徵（「相較於傳統燃油車，電動車…」）</div><div class='mn-sticky'>▸ 長文先讀題幹關鍵字 → 再定位段落精讀，效率翻倍！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u15">
+              <div class="u-head">
+                <span class="u-num">15</span>
+                <div>
+                  <h3>議論文論點、論據與雙文本對照</h3>
+                  <div class="u-meta">論說文三要素・反駁手法・觀點比較 ｜ <span class="badge hot">會考每年約 3 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考議論文三要素（論點＝立場、論據＝例子數據、論證＝推理過程），特別是作者常用的「欲抑先揚／先退一步再反殺」結構！</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>議論文三要素：①「論點」（作者真正想說服你的核心立場，常在首段或末段！）②「論據」（用來證明論點的歷史實例、實驗數據、名人名言）③「論證」（把論據連結到論點的推理方式：舉例、對比、歸納、反證）</li><li>會考最愛考的「讓步轉折結構」：『不可否認，AI 確實能快速整理資料（讓步，不是作者重點！）；<b>然而</b>，若學生因此放棄獨立思考，將喪失最寶貴的判斷力（轉折後面才是作者真正論點！）』</li><li>論據適配度檢查：題目常問「下列哪個新例子最適合補充支持作者觀點？」→ 先確認作者核心論點，再找「因果與方向完全吻合」的例子！</li><li>雙文本（甲文 vs 乙文）分析：看兩位作者針對同一議題（如校園手機管制、AI 繪圖版權、觀光開發 vs 環保），分別站在支持、反對、還是「有條件折衷」立場！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>把作者「先讓步承認對方優點」的那句話誤當成作者真正立場（永遠記住：『固然…但是／不可否認…然而』的『後面』才是核心論點！）</li><li>分不清「反面論據（拿來當反例批判的）」與「正面論據（拿來支持的）」！</li><li>在雙文本題中把「兩者都關心同一議題」誤以為「兩者立場相同」！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 議論文「讓步 → 轉折 → 真論點」解構圖</div><div class='mn-body'><b>拋出爭議議題（或世俗看法）</b>：「許多人認為……」「不可否認，A 確實有……優點」<br/><b>核心轉折詞（拉警報畫線！）</b>：「然而、可是、其實、殊不知、事實上」<br/><b>亮出作者真正論點</b>：轉折詞後這一句，幾乎 100% 是作者核心立場！<br/><b>提出論據（數據／實例／名言）收尾</b>：用具體證據強化說服力，最後呼籲行動或反思</div><div class='mn-sticky'>▸ 「論點＝立場；論據＝證據；論證＝推理橋樑」</div></div><div class='mini-note'><div class='mn-title'>[筆記] 論據配對檢查法</div><div class='mn-body'><b>✔ 合格的好論據</b>：緊扣作者「核心論點」的因果邏輯；真實客觀（統計數據、歷史事實、權威研究）；正向論點配正面事例，反面警世配反面失敗例<br/><b>✘ 干擾選項陷阱</b>：主題沾邊但核心道理完全不同（例：文講『合作』，選項舉『個人苦練』！）；只跟文章中某個次要細節有關，偏離主旨；語氣與作者立場剛好相反</div><div class='mn-sticky'>▸ 雙文本比較：先列「甲主張」與「乙主張」，再看交集與分歧</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u16">
+              <div class="u-head">
+                <span class="u-num">16</span>
+                <div>
+                  <h3>會考寫作：審題立意與六級分結構</h3>
+                  <div class="u-meta">寫作測驗攻略（一） ｜ <span class="badge hot">會考必考寫作！</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考精準審題絕不離題、四段黃金起承轉合（約 550～650 字最佳！），以及如何把平凡生活小事昇華出深刻感悟拿 5～6 級分。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>會考寫作六級分評分四大維度：①「立意取材」（緊扣題旨、取材真實新穎、有深層反思）②「結構組織」（起承轉合流暢、段落比例勻稱，忌頭重腳輕！）③「遣詞造句」（精準生動、畫面感強、善用修辭）④「錯別字標點」（字跡工整、標點正確、少錯字！）</li><li>黃金四段架構（50 分鐘寫約 550～650 字，4 段最穩！）：①第一段「起」（約 80～100 字）：用情境畫面、問句或比喻破題，直接點出核心主題！②第二段「承」（約 180～220 字）：具體敘述事件經過，放慢鏡頭寫出「衝突、困難與細節（五感描寫）」！③第三段「轉」（約 160～200 字）：關鍵轉折點！寫自己如何改變想法、突破瓶頸或獲得新視角！④第四段「合」（約 80～100 字）：回扣首段意象，將個人小故事昇華為普遍人生體悟！</li><li>審題三必查：①看懂「引導文字」要求你寫經驗、看法、還是兩者兼具？②找題目「核心關鍵字」（例：〈青銀共居〉要寫年輕人與長輩雙向互動；〈未成功的嘗試〉重點在『沒成功卻收穫了什麼』，不要最後硬寫成大成功！）③動筆前先花 <b>5 分鐘列簡易大綱</b>！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>拿到題目立刻埋頭狂寫，寫到一半才發現偏題或故事講完只剩 200 字硬塞廢話！（必先花 5 分鐘擬四段大綱！）</li><li>把〈未成功的嘗試〉〈在挫折中學習〉最後強行改成「後來我苦練終於拿到第一名」（錯！這樣反而失去題目要考你面對『不完美與遺憾』的深刻反思，常卡在 4 級分！）</li><li>全篇只寫一段（一逗到底）或字數不到 350 字（結構單薄幾乎不可能上 5 級分！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 會考寫作六級分「黃金四段結構圖」</div><div class='mn-body'><b>第一段：畫面破題・點明主旨（約 90 字）</b>：以具體場景／物品／提問開場，自然帶出核心主題（忌萬用套話）<br/><b>第二段：事件展開・放慢細節（約 210 字）</b>：聚焦「單一深刻事件」，加入五感細節、動作、對話與遭遇的困境衝突<br/><b>第三段：轉折覺醒・深度思考（約 190 字）</b>：轉變契機為何？內心想法如何翻轉？看見了原本沒注意的什麼價值？<br/><b>第四段：首尾呼應・餘韻昇華（約 90 字）</b>：回扣第一段的意象或物品，收束成真誠、不說教的人生體悟！</div><div class='mn-sticky'>▸ 動筆前必花 5 分鐘列大綱，寫完留 5 分鐘抓錯字標點！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 流水帳（4 級分）vs 畫面感（6 級分）改寫示範</div><div class='mn-body'><b>❌ 流水帳寫法（平淡抽像）</b>：「上台前我非常緊張，很怕忘詞出糗。」；「比賽輸了以後我覺得很傷心。」；「經過這件事我學到堅持很重要。」<br/><b>✓ 6 級分畫面感寫法（五感＋動作）</b>：「聚光燈亮起，我攥緊發涼的演講稿，耳邊只剩咚咚作響的心跳聲。」；「計分板歸零那秒，我盯著沾滿紅土的球鞋，喉頭像塞了一團濕棉花。」；「原來掌聲之外，那個願意再次繫緊鞋帶站起來的瞬間，才是我真正的勳章。」</div><div class='mn-sticky'>▸ 記住：寫出「眼神、手部動作、聲音、光影」，文章立刻活起來！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u17">
+              <div class="u-head">
+                <span class="u-num">17</span>
+                <div>
+                  <h3>會考寫作：具體事例與五感描寫</h3>
+                  <div class="u-meta">寫作測驗攻略（二） ｜ <span class="badge hot">會考必考寫作！</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考如何避免「假大空」題材（如每次都寫考前熬夜或跌倒爬起），改用自己專屬的「生活五感素材庫」（校園、家庭、社團、興趣、社會觀察）寫出溫度。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>建立個人「萬用五大真實素材庫」（考前先想好 5 個自己的真實故事，幾乎能套用 90% 會考題！）：①一次學會傾聽或與家人和解的瞬間 ②一次社團／比賽／練習遇挫後的轉念 ③一件陪伴自己長大的日常物品（單車、樂器、球鞋）④一次觀察陌生人或社區的溫暖時刻 ⑤一次改變看世界角度的閱讀或旅行！</li><li>慢鏡頭放大法：把關鍵 10 秒鐘拉長寫成 150 字！加入「視覺（光線表情）、聽覺（環境細響）、觸覺（溫度粗糙）、嗅覺（雨後泥土／廚房湯香）」！</li><li>善用「短對話」讓人物活起來：文章中穿插 1～2 句簡短自然的角色口白（不需長篇大論），能瞬間提升臨場感與真誠度！</li><li>轉折加分句型：「過去我總以為……直到那一刻才明白……」「原來，真正的……從來不是……而是……」</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>為了湊字數把不重要的過程全寫進來（例：寫比賽卻從早上刷牙搭公車寫了 200 字，重點比賽反而只寫 3 行！）</li><li>堆砌浮誇華麗卻空洞的辭藻（「如夢似幻、美不勝收、驚天地泣鬼神」），反而顯得虛假做作！</li><li>編造不合常理的灑狗血劇情（例如考場亂寫親人絕症或車禍奇蹟），閱卷老師一眼看穿反倒扣分！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 五感細節升級工具箱</div><div class='mn-body'><b>視覺（色彩光影）</b>：別只寫『天黑了』（改寫：夕陽把教室走廊染成一片橘紅斜影）<br/><b>聽覺（細微聲響）</b>：別只寫『很安靜』（改寫：安靜得連粉筆劃過黑板的沙沙聲都清晰可聞）<br/><b>觸覺（溫度質地）</b>：別只寫『媽媽很辛苦』（改寫：握住媽媽因長年洗滌而略顯粗糙微涼的手掌）<br/><b>嗅覺／味覺（記憶開關）</b>：氣味最能喚醒情感記憶（改寫：推開家門，熟悉的蔥油香氣瞬間融化整天疲憊）</div><div class='mn-sticky'>▸ 剪輯口訣：「無關鋪陳快轉帶過，情感高潮慢鏡頭特寫！」</div></div><div class='mini-note'><div class='mn-title'>[筆記] 考前必備「五大真實素材庫」</div><div class='mn-body'><b>親情細節</b>：一頓宵夜、一趟接送、一次誤解和解（從細微動作看見無聲關愛）<br/><b>同儕互動</b>：社團分工衝突、一起備戰比賽、陪伴低潮（展現溝通、同理與團隊默契）<br/><b>興趣／挑戰</b>：學樂器、畫畫、運動、做料理卡關突破（寫出與挫折共處、找到自己節奏）<br/><b>生活觀察</b>：菜市場攤販、清潔隊員、社區角落風景（展現對社會與他人的細膩關懷）</div><div class='mn-sticky'>▸ 加 1～2 句自然簡短對話，人物瞬間活起來！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u18">
+              <div class="u-head">
+                <span class="u-num">18</span>
+                <div>
+                  <h3>會考寫作：圖表與情境引導寫作</h3>
+                  <div class="u-meta">寫作測驗攻略（三）新趨勢實戰 ｜ <span class="badge hot">會考必考寫作！</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考「不必訂題目」的新型引導寫作三步法：①解讀現象／數據背後的成因 ②連結自身經驗或社會觀察 ③提出具反思深度的見解與平衡視角。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>新型「無標題情境引導寫作」必看提示：考卷若註明『不必訂題』，就<b>真的不用寫題目</b>，直接第一行空兩格開寫！（若硬寫題目不扣分但沒必要，重點是完整完成引導任務！）</li><li>圖表／標題群寫作三段核心公式（如 112 年影劇類型圖、113 年社群標題現象）：①「現象解讀」（指出圖表／情境中最顯著的反差或趨勢，不要照抄全部數字！）②「深層追問：為什麼會這樣？」（從人性心理、社會節奏、青少年生活脈絡剖析原因，並帶入 1 個具體生活觀察或自身經驗！）③「反思與態度」（我看見了什麼盲點？我選擇用什麼態度面對這種現象？）</li><li>加分關鍵：「多角度思辨」！不要一味單向痛罵（例：只罵社群標題黨很爛），可以先理解為何人們被吸引，再點出背後焦慮或盲點，最後提出成熟平衡的自處之道！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>整篇都在「重複翻譯圖表數字」（第一名 40%、第二名 25%…抄完兩百字卻沒寫出自己的觀點！）</li><li>看到『不必訂題』慌了手腳，不知第一句怎麼開頭（其實直接點出你對該情境／現象的第一印象或提問即可！）</li><li>只談空泛大道理，完全沒有舉出自己或身邊的真實觀察例證！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 新型「圖表／情境引導寫作」四段高分公式</div><div class='mn-body'><b>精準破題・點出焦點趨勢（80 字）</b>：抓取圖表／情境中最醒目的對比現象，順勢拋出本文核心觀點<br/><b>深挖成因・多角度思辨（180 字）</b>：分析為何出現此現象？（人性需求、科技便利、社會節奏或盲點）<br/><b>個人經驗／身邊觀察佐證（200 字）</b>：寫進 1 個自己或親友的真實切片細節，讓議論瞬間有溫度與說服力<br/><b>提出平衡態度與行動期許（100 字）</b>：不極端說教，展現成熟公民面對時代變遷的自省與選擇</div><div class='mn-sticky'>▸ 記住：「現象（是什麼）→ 成因（為什麼）→ 經驗（我見過）→ 態度（怎麼面對）」</div></div><div class='mini-note'><div class='mn-title'>[筆記] 近年會考高頻生活思辨四大主題庫</div><div class='mn-body'><b>科技與專注力</b>：AI 輔助、短影音、手機社群焦慮（工具應為人服務，守住思考與真實連結）<br/><b>世代與人際共融</b>：青銀共居、跨世代溝通、同理傾聽（打破刻板印象，彼此成為生命的禮物）<br/><b>成功、慢與留白</b>：快節奏比較、容許不完美、過程價值（不以單一分數定義自我，找回生活節奏）<br/><b>環境與永續選擇</b>：消費習慣、減塑環保、日常微小行動（從自身選擇出發，連結個人與世界）</div><div class='mn-sticky'>▸ 夾敘夾議＝理性的深度 ＋ 敘事的溫度！</div></div></div>
+            </section>
+            
+
+<script>
+(function() {
+  const input = document.getElementById("readerSearch");
+  const cntEl = document.getElementById("readerCount");
+  const blocks = Array.from(document.querySelectorAll("section.unit-block, section.sec-card"));
+  if (input && blocks.length) {
+    input.addEventListener("input", () => {
+      const kw = input.value.trim().toLowerCase();
+      let shown = 0;
+      blocks.forEach((el) => {
+        const hit = !kw || el.textContent.toLowerCase().includes(kw);
+        el.classList.toggle("hidden-by-filter", !hit);
+        if (hit) shown++;
+      });
+      if (cntEl) cntEl.textContent = kw ? `找到 ${shown} 節` : "";
+    });
+  }
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("../sw.js").catch(() => {});
+  }
+})();
+</script>
+
+</body>
+</html>

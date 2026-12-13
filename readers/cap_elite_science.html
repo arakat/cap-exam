@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>國中會考 A～A++ 精熟壓軸破題手冊｜自然科（6 專題）</title>
+<style>
+@page { size: A4; margin: 13mm 11mm; }
+body {
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  color: #0f172a; font-size: 10.5px; line-height: 1.5; margin: 0;
+}
+.cover {
+  background: #1e1b4b;
+  color: #fff; padding: 20px 22px; border-radius: 14px; border: 2.5px solid #0f172a; margin-bottom: 12px;
+}
+.cover h1 { margin: 0 0 6px; font-size: 21px; color: #fcd34d; }
+.cover p { margin: 0; font-size: 11.8px; color: #f8fafc; }
+.toc-box {
+  border: 2px solid #0f172a; border-radius: 12px; padding: 11px 14px;
+  background: #fffdf6; margin-bottom: 14px; break-inside: avoid;
+}
+.toc-box h2 { margin: 0 0 8px; font-size: 13.5px; color: #be123c; }
+.toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 12px; }
+.toc-item { display: flex; align-items: center; gap: 6px; font-size: 10.2px; padding: 2px 0; border-bottom: 1px dashed #e2e8f0; }
+.toc-num {
+  background: #fcd34d; color: #0f172a; font-weight: 900; padding: 1px 5px;
+  border-radius: 5px; border: 1px solid #0f172a; flex-shrink: 0; font-size: 9.5px;
+}
+.toc-title { font-weight: 800; color: #0f172a; }
+.toc-grp { margin-left: auto; font-size: 9px; color: #be123c; font-weight: 800; flex-shrink: 0; }
+.unit-block {
+  border: 1.8px solid #0f172a; border-radius: 12px; overflow: hidden;
+  margin-bottom: 11px; background: #fffef9; break-inside: avoid;
+}
+.u-head { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1.5px solid #0f172a; }
+.u-num {
+  width: 26px; height: 26px; border-radius: 8px; border: 1.8px solid #0f172a;
+  background: #fcd34d; display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 13px; flex-shrink: 0;
+}
+.u-kicker { font-size: 9.5px; font-weight: 800; color: #475569; }
+.u-head h3 { margin: 0; font-size: 14px; font-weight: 900; }
+.badge {
+  margin-left: auto; font-size: 9.5px; font-weight: 900; padding: 2px 8px;
+  border-radius: 99px; border: 1.2px solid #9f1239; background: #ffe4e6; color: #9f1239;
+}
+.u-focus { margin: 7px 11px 6px; font-size: 10.5px; background: #eff6ff; padding: 5px 8px; border-radius: 6px; }
+.two-col { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; margin: 0 11px 7px; }
+.col-box { border-radius: 8px; padding: 6px 8px; border: 1.2px solid #cbd5e1; }
+.col-box.ok { background: #f0fdf4; border-color: #86efac; }
+.col-box.trap { background: #fff1f2; border-color: #fda4af; color: #881337; }
+.col-box ul { margin: 3px 0 0; padding-left: 14px; }
+.col-box li { margin-bottom: 2px; }
+.notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 11px 7px; }
+.mini-note {
+  background-color: #fffdf4;
+  border: 1.2px solid #94a3b8; border-left: 3.5px solid #be123c; border-radius: 8px; padding: 6px 8px;
+}
+.mn-title { font-weight: 900; font-size: 10.5px; margin-bottom: 3px; color: #be123c; }
+.mn-body { font-size: 9.8px; color: #334155; }
+.mn-sticky { margin-top: 4px; font-size: 9.5px; font-weight: 800; background: #fef08a; padding: 2px 6px; border-radius: 4px; display: inline-block; }
+.a2-wrap { margin: 0 11px 9px; display: flex; flex-direction: column; gap: 5px; }
+.a2-q {
+  background: #fffbeb; border: 1.2px solid #f59e0b; border-left: 4px solid #be123c;
+  border-radius: 6px; padding: 5px 8px; font-size: 9.8px;
+}
+.a2-ans { color: #15803d; font-weight: 900; }
+
+/* === 極速手機／iPad 閱讀最佳化 === */
+html { scroll-behavior: smooth; }
+body {
+  max-width: 960px;
+  margin: 0 auto !important;
+  padding: 66px 14px 48px !important;
+  background: #edf4fb;
+  font-size: 14.5px !important;
+  line-height: 1.68 !important;
+  -webkit-text-size-adjust: 100%;
+}
+.reader-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 999;
+  background: rgba(15, 23, 42, 0.96);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  padding: max(8px, env(safe-area-inset-top)) 12px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-bottom: 2px solid #0284c7;
+}
+.reader-bar a, .reader-bar button {
+  flex-shrink: 0;
+  white-space: nowrap;
+  border: 1.5px solid #334155;
+  background: #1e293b;
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.reader-bar .r-home { background: #fde68a; color: #0f172a; border-color: #0f172a; }
+.reader-bar .r-pdf { background: #0284c7; color: #fff; border-color: #38bdf8; }
+.reader-search {
+  flex: 1 1 130px;
+  min-width: 110px;
+  max-width: 240px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #64748b;
+  background: #fff;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 700;
+  outline: none;
+}
+.toc-item-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 4px;
+  border-bottom: 1px dashed #cbd5e1;
+  border-radius: 6px;
+}
+.toc-item-link:active, .toc-item-link:hover { background: #fef9c3; }
+.u-head h3 { font-size: 17px !important; }
+.u-meta, .u-kicker { font-size: 12.5px !important; }
+.u-focus, .col-box, .mn-title, .mn-body, .a2-q, .f-title, .f-note, table.ref-tbl { font-size: 13.5px !important; }
+.f-eq { font-size: 13.5px !important; padding: 5px 9px !important; word-break: break-word; }
+.mn-sticky, .badge, .sec-tag { font-size: 12px !important; }
+.sec-head { font-size: 15.5px !important; }
+.toc-item, .toc-item-link { font-size: 13px !important; }
+.verb-grid { font-size: 12.5px !important; }
+.unit-block, .sec-card { scroll-margin-top: 72px; }
+.hidden-by-filter { display: none !important; }
+
+@media (max-width: 720px) {
+  .toc-grid, .two-col, .notes-grid, .f-grid { grid-template-columns: 1fr !important; }
+  .verb-grid { grid-template-columns: 1fr 1fr !important; }
+  .cover h1 { font-size: 19px !important; }
+  .cover p { font-size: 13px !important; }
+}
+@media (max-width: 440px) {
+  .verb-grid { grid-template-columns: 1fr !important; }
+}
+@media print {
+  .reader-bar { display: none !important; }
+  body { max-width: none !important; padding: 0 !important; background: #fff !important; font-size: 10.6px !important; line-height: 1.5 !important; }
+  .toc-grid, .two-col, .notes-grid, .f-grid { grid-template-columns: 1fr 1fr !important; }
+}
+
+</style>
+</head>
+<body>
+<div class="reader-bar">
+  <a class="r-home" href="../index.html">⬅️ 雙館首頁</a>
+  <input id="readerSearch" class="reader-search" type="search" placeholder="🔍 頁內快搜公式／單元..." />
+  <span id="readerCount" style="font-size:12px;color:#fde68a;font-weight:800;flex-shrink:0"></span>
+  <button type="button" onclick="window.print()">🖨️ 列印</button>
+  <a class="r-pdf" href="../handbooks/cap_elite_science.pdf" target="_blank">📥 下載 PDF</a>
+</div>
+
+  <div class="cover">
+    <h1>★ 國中會考 A～A++ 精熟壓軸破題手冊｜[自] 自然科（6 大壓軸專題）</h1>
+    <p>108 課綱滿級分衝刺極速輕量分科專冊・包含 A++ 頂標武器、高階翻船雷區、精選筆記與壓軸題詳解</p>
+  </div>
+  <div class="toc-box">
+    <h2>■ 自然科 6 大壓軸專題目錄</h2>
+    <div class="toc-grid"><a class="toc-item-link" href="#u1"><span class='toc-num'>01</span><span class='toc-title'>力學壓軸：v-t 圖折返面積、牛頓連接體與冰塊融化／浮力陷阱</span><span class='toc-grp'>A++ 物理魔王</span></a><a class="toc-item-link" href="#u2"><span class='toc-num'>02</span><span class='toc-title'>光熱壓軸：凸透鏡擋一半與移動趨勢、冰水混合相變計算</span><span class='toc-grp'>A+～A++ 高頻計算</span></a><a class="toc-item-link" href="#u3"><span class='toc-num'>03</span><span class='toc-title'>化學壓軸：限量試劑精算、酸鹼滴定曲線與金屬活性置換</span><span class='toc-grp'>A++ 化學必殺</span></a><a class="toc-item-link" href="#u4"><span class='toc-num'>04</span><span class='toc-title'>電學壓軸：開關切換亮度變化、串並聯功率比與冷次定律</span><span class='toc-grp'>A++ 理化大魔王</span></a><a class="toc-item-link" href="#u5"><span class='toc-num'>05</span><span class='toc-title'>生物壓軸：遺傳譜系推顯隱性、酵素實驗對照組與血糖恆定</span><span class='toc-grp'>A++ 生物素養</span></a><a class="toc-item-link" href="#u6"><span class='toc-num'>06</span><span class='toc-title'>地科壓軸：北半球四季太陽仰角、潮汐每日延後與地面天氣圖</span><span class='toc-grp'>A++ 地科必殺</span></a></div>
+  </div>
+  
+            <section class="unit-block" id="u1">
+              <div class="u-head" style="background:#dcfce7">
+                <span class="u-num">1</span>
+                <div>
+                  <div class="u-kicker">自然 A～A++・力學綜合：運動圖表、連接體與浮力壓強</div>
+                  <h3>力學壓軸：v-t 圖折返面積、牛頓連接體與冰塊融化／浮力陷阱</h3>
+                </div>
+                <span class="badge">A++ 物理魔王</span>
+              </div>
+              <div class="u-focus"><b>◎ 破題關鍵：</b>考讀懂 v-t 圖穿越時間軸（t 軸）才叫折返、雙體系統求共同加速度 a = F/(M+m) 再隔離求繩張力 T，以及「同物體浮在不同液體浮力皆等於物重」！</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ A++ 頂標武器</b><ul><li>v-t 圖三大金律：①「斜率 ＝ 加速度 a」②「圖線與 t 軸圍成的『面積』＝ 位移（t 軸上方正位移、下方負位移；總路徑長要取絕對值相加！）」③「只有在圖線『穿過 t 軸（v 變號）』的瞬間才折返！斜率變負但 v 仍為正只是減速往前走！」</li><li>牛頓第二定律連接體（水平光滑桌面滑車 M 連垂掛砝碼 m）：①整體看加速度 a = (m×g) ÷ (M + m)（千萬別漏掉垂掛砝碼自己的質量 m！）②隔離看水平滑車 M，繩張力 T = M × a（必小於垂掛砝碼重量 m×g！）</li><li>浮力超級陷阱：①同一塊木頭浮在淡水或鹽水 → <b>浮力完全一樣大（都等於木頭重量！）</b>，只是鹽水密度大所以「吃水體積變小（浮得更高）」！②純冰浮在純水中融化 → <b>水面高度不變</b>！純冰浮在「鹽水」中融化 → <b>水面上升</b>（因融水密度 1 < 鹽水密度，佔體積變大！）③浮船上把鐵塊「丟進水裡沉底」→ <b>水面下降</b>（原本在船上撐開等重水體積，丟下去只排開鐵塊自己體積！）</li></ul></div>
+                <div class="col-box trap"><b>▲ 高階翻船雷區</b><ul><li>滑車實驗看到砝碼重 10 N、滑車質量 4 kg，直接算 a = 10÷4 = 2.5（大錯特錯！垂掛砝碼質量 1 kg 也要一起加速，總質量 4+1 = 5 kg → a = 10÷5 = 2 m/s²！）</li><li>看到船浮在海水裡吃水比較淺，就誤選「海水給船的浮力比河水大」（錯！只要都是浮體，浮力永遠等於船重！）</li><li>看到 v-t 圖從向上斜轉成向下斜（尖點），就誤以為物體在尖點折返（錯！那只是開始減速，v 變成 0 且變號才折返！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] A++ 力學「三大高頻陷阱」終極圖解</div><div class='mn-body'><b>v-t 圖折返點</b>：只看「圖線穿越 t 軸（v=0 變號）」（圖線最高點只是加速度變號，車還在往前！）<br/><b>浮體換液體</b>：木塊浮在水 vs 浮在鹽水（浮力相等（= 物重），鹽水吃水體積較小！）<br/><b>滑車＋垂掛砝碼</b>：總質量必須算「M + m」（繩張力 T = M·a 永遠小於砝碼重量 m·g！）<br/><b>摩擦力三段區</b>：靜止推不動 → f靜 = 推力！（動起來變定值 f動（< f最大靜），跟推多大無關！）</div><div class='mn-sticky'>▸ 看到「靜止」或「等速直線」→ 立刻寫下「合力 = 0」！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 浮力液面升降判斷法則</div><div class='mn-body'><b>浮體（物體浮著或被船載著）</b>：浮力 B = 物重 W；排開水體積 V₁ = W ÷ D液；鐵塊在船上時，排開的水體積比鐵塊大很多（約 7.8 倍）！<br/><b>沉體（把鐵塊丟進水裡沉底）</b>：沉底只排開物體自己體積 V₂ = W ÷ D鐵；因為 D鐵 > D水 → V₂ < V₁；總排開水量變少 → 水面「下降」！</div><div class='mn-sticky'>▸ 「浮→沉：水面降；浮→浮：水面不變；純冰融鹽水：水面升」！</div></div></div>
+              <div class="a2-wrap"><div class='a2-q'><b>★ A++ 壓軸題 1：</b>【A++ 浮力液面升降綜合】一艘小玩具船載著一塊「純冰塊」與一顆「實心鐵珠」共同浮在裝有純水的水槽中。接著發生兩件事：①先將「鐵珠」從船上丟進水槽沉到底部；②再將「冰塊」從船上丟進純水中並靜待它完全融化。請問這兩件事依序對水槽水面高度造成的變化為何？<br/><span class='a2-ans'>✓ 正解：(B) ①水面下降；②水面不變</span>｜<span>①鐵珠原本靠船浮著排開「等重水量」，丟下沉底後只排開「鐵珠體積」（變小）→ 水面<b>下降</b>！②冰塊原本在船上排開「等重純水量」，丟入純水仍浮著且融化後變成「同重量純水」，排開體積前後完全相同 → 水面<b>不變</b>！</span></div><div class='a2-q'><b>★ A++ 壓軸題 2：</b>【A++ 動靜摩擦力＋牛頓第二定律】一個質量 5 kg 的木箱靜置於粗糙水平地面上，已知箱與地面間最大靜摩擦力為 20 N、動摩擦力為 15 N。小明先用 12 N 水平力推箱子 2 秒，接著立刻改用 30 N 水平力持續推箱子 4 秒。請問這兩段期間箱子所受的摩擦力大小與後 4 秒的加速度分別為何？<br/><span class='a2-ans'>✓ 正解：(B) 前 2 秒摩擦力 12 N；後 4 秒摩擦力 15 N、a ＝ 3 m/s²</span>｜<span>①前 2 秒：12 N < 最大靜摩擦力 20 N，箱子靜止不動 → 靜摩擦力剛好抵銷推力 = <b>12 N</b>（切勿選 20 N！）；②後 4 秒：30 N > 20 N 推動了，摩擦力降為定值動摩擦力 <b>15 N</b> → 合力 F = 30 − 15 = 15 N → a = 15 ÷ 5 = <b>3 m/s²</b>！</span></div></div>
+            </section>
+            
+            <section class="unit-block" id="u2">
+              <div class="u-head" style="background:#dcfce7">
+                <span class="u-num">2</span>
+                <div>
+                  <div class="u-kicker">自然 A～A++・光學透鏡趨勢與熱學相變混合計算</div>
+                  <h3>光熱壓軸：凸透鏡擋一半與移動趨勢、冰水混合相變計算</h3>
+                </div>
+                <span class="badge">A+～A++ 高頻計算</span>
+              </div>
+              <div class="u-focus"><b>◎ 破題關鍵：</b>考凸透鏡成像動態移動（「物近像遠像變大」）、多液體不同比熱熱平衡計算，以及「加熱時間－溫度曲線」判讀固液氣三態與比熱大小。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ A++ 頂標武器</b><ul><li>凸透鏡兩大高階考點：①<b>把凸透鏡遮住一半</b>：紙屏上「<b>仍呈現完整清晰的像，不會缺一半，只是亮度減半（變暗）！</b>」（因為物體每點發出的光仍會穿過沒被遮住的另一半透鏡會聚！）②<b>成像動態口訣</b>：成實像時（物 > F），「<b>物越靠近 F，像越遠離鏡且越大</b>」；成虛像時（物 < F），「<b>物越靠近 F，虛像越大</b>」（所以『焦點 F』是成像放大到無窮大的分界點！）</li><li>加熱時間－溫度曲線（穩定熱源）：①「<b>斜率越大（升溫越陡）＝ 比熱 s 越小</b>」（因為 ΔT = H/(m·s)）②「<b>水平段 ＝ 狀態改變（熔化／沸騰），溫度不變但仍在吸熱（潛熱）</b>，且<b>水平段越長代表相變吸熱越多</b>」</li><li>冷熱混合熱平衡方程（無熱散失）：m₁ s₁ (T_高 - T_末) = m₂ s₂ (T_末 - T_低)；若含 0°C 冰塊，先算冰「全部融化成 0°C 水」需要 m_冰 × 80 卡，跟熱水降到 0°C 最多可放出的熱量比大小！（熱量不夠 → 末溫直接鎖死 <b>0°C 冰水共存</b>！）</li></ul></div>
+                <div class="col-box trap"><b>▲ 高階翻船雷區</b><ul><li>把凸透鏡遮住上半部，誤選「像的下半部或上半部消失」（大錯！像完整無缺，只是變暗！）</li><li>冷熱混合題遇到「0°C 冰塊加入溫水」，沒先檢查熱水放熱夠不夠融冰就直接套公式，算出「末溫 −15°C」的荒謬答案！</li><li>看加熱曲線斜率時搞反：「斜率越陡」其實代表「越容易升溫＝比熱越小」（例：油升溫比水快 → 油比熱小於水！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 加熱曲線判讀「三段密碼圖」</div><div class='mn-body'><b>單一狀態升溫（H = m·s·ΔT）</b>：線越陡（斜率越大）→ 比熱 s 越小！（固態冰斜率比液態水陡 → s冰 0.5 < s水 1.0！）<br/><b>狀態改變（熔化／汽化），溫度不變！</b>：吸熱用來打斷分子間作用力；水平段越長＝潛熱越大（汽化熱 540 >> 熔化熱 80）<br/><b>換兩倍質量 m 怎麼變？</b>：熔點／沸點不變；但加熱到相同溫度所需時間變 2 倍（斜率減半）！</div><div class='mn-sticky'>▸ 斜段看比熱（越陡越小）、平段看相變（持續吸熱溫不變）！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 凸透鏡「動態移動＆焦距反推」口訣</div><div class='mn-body'><b>倒立縮小實像</b>：物距 p ＞ 2f（例：p = 30 cm 得縮小像 → f ＜ 15 cm！）<br/><b>倒立放大實像</b>：f ＜ p ＜ 2f（例：p = 18 cm 得放大實像 → 9 ＜ f ＜ 18！）<br/><b>正立放大虛像</b>：p ＜ f（例：p = 8 cm 得正立放大 → f ＞ 8 cm！）<br/><b>交集鎖定 f！</b>：把兩次實驗不等式取交集（由上得 9 ＜ f ＜ 15 cm！）</div><div class='mn-sticky'>▸ 焦距範圍反推題＝每個實驗寫出 1 條關於 f 的不等式，最後取交集！</div></div></div>
+              <div class="a2-wrap"><div class='a2-q'><b>★ A++ 壓軸題 1：</b>【A++ 相變加熱曲線精算】如上圖為某未知純物質 50 g 以每分鐘供熱 200 cal 的穩定熱源持續加熱的「溫度－時間」關係圖：0～2 分鐘固態由 10°C 升至 50°C；2～7 分鐘維持 50°C 水平（熔化）；7～12 分鐘液態由 50°C 升至 100°C。請問該物質的「固態比熱」與「每公克熔化熱」分別為何？<br/><span class='a2-ans'>✓ 正解：(A) 固態比熱 0.2 cal/g·°C；熔化熱 20 cal/g</span>｜<span>①固態 0～2 分鐘吸熱 H₁ = 2 × 200 = 400 cal，由 400 = m·s·ΔT = 50 × s × (50 − 10) = 2000s ⇒ <b>s = 0.2 cal/g·°C</b>！②熔化水平段 2～7 分鐘（共 5 分鐘）吸熱 H₂ = 5 × 200 = 1,000 cal，每公克熔化熱 = 1,000 ÷ 50 = <b>20 cal/g</b>！（亦可知液態 7～12 分鐘 1000 = 50×s液×50 ⇒ s液 = 0.4 cal/g·°C！）</span></div><div class='a2-q'><b>★ A++ 壓軸題 2：</b>【A++ 聲光折射與多普勒／回聲綜合】一艘靜止的漁船朝海底垂直發射超聲波（水中聲速 1,500 m/s），經 2.0 秒後收到海底回聲；若漁船改以等速 10 m/s 朝一座垂直峭壁直線航行，在距峭壁 680 公尺處鳴笛（空氣聲速 340 m/s），請問約經過幾秒後漁船會聽到峭壁傳回的回聲？（提示：船與聲波相向奔赴，兩者所走距離總和 ＝ 2 × 680！）<br/><span class='a2-ans'>✓ 正解：(A) 海底深 1,500 m；鳴笛約 3.89 秒聽到回聲</span>｜<span>①海底深度 = 1500 × 2.0 ÷ 2 = <b>1,500 m</b>！②船朝峭壁開去：聲波先飛到峭壁再彈回遇見前進中的船，總距離滿足 340t + 10t = 2 × 680 = 1,360 ⇒ 350t = 1,360 ⇒ t = 136/35 ≈ <b>3.89 秒</b>（比靜止的 4.0 秒更早聽到！）</span></div></div>
+            </section>
+            
+            <section class="unit-block" id="u3">
+              <div class="u-head" style="background:#dcfce7">
+                <span class="u-num">3</span>
+                <div>
+                  <div class="u-kicker">自然 A～A++・化學計量、滴定曲線與氧化還原壓軸</div>
+                  <h3>化學壓軸：限量試劑精算、酸鹼滴定曲線與金屬活性置換</h3>
+                </div>
+                <span class="badge">A++ 化學必殺</span>
+              </div>
+              <div class="u-focus"><b>◎ 破題關鍵：</b>考化學反應式係數比＝莫耳數比（絕非直接質量比！）、酸鹼滴定過程中離子個數變化，以及金屬活性序（K Na Ca Mg Al C Zn Fe Pb H Cu Hg Ag Au）實戰推論。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ A++ 頂標武器</b><ul><li>限量試劑 3 步驟：①先寫平衡化學式（例：2Mg + O₂ → 2MgO）②把兩邊反應物重量都除以分子量換成「<b>莫耳數</b>」③除以各自係數比大小——<b>較小的那個就是『限量試劑（先用完）』</b>，所有生成物都以限量試劑的莫耳數去算！</li><li>酸鹼滴定曲線（例：滴定管裝 NaOH 滴進燒杯 HCl 中）：①開始時燒杯 pH 很小（強酸）②當量點（完全中和）附近 <b>pH 值會垂直暴衝跳升</b>（從約 3 瞬間衝到 11），此時溶液為中性（pH=7）且溫度最高（放熱反應！）③過程中的「觀眾離子」如 Cl⁻ 總莫耳數<b>完全不變</b>（僅因體積變大而濃度微降），而 Na⁺ 莫耳數隨滴入直線上升！</li><li>金屬活性置換：活性大的金屬能把活性小的金屬離子從溶液中「搶走電子」置換出來！（例：Zn + Cu^{2+} → Zn^{2+} + Cu：鋅被氧化溶解變無色，銅被還原析出紅棕色固體，藍色硫酸銅溶液變淡！）</li></ul></div>
+                <div class="col-box trap"><b>▲ 高階翻船雷區</b><ul><li>限量試劑題把「10 g A ＋ 10 g B」直接相加說一定產生 20 g 產物（錯！除非剛好完全反應無剩餘，否則未反應完的過量物會剩下！）</li><li>酸鹼滴定燒杯裡原本有 1 莫耳 HCl，滴入 0.5 莫耳 NaOH 後，誤以為溶液裡 Cl⁻ 變少了（錯！Cl⁻ 根本沒消失，莫耳數仍是 1 莫耳！）</li><li>把氧化劑與還原劑搞反：活性越大的金屬（如 Mg、Zn）越容易「失去電子（自己被氧化）」→ 它是強<b>還原劑</b>！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] A++ 化學計量「莫耳轉換橋」SOP</div><div class='mn-body'><b>寫平衡反應式</b>：確認各物質的莫耳係數比（例：2H₂ + O₂ → 2H₂O 為 2:1:2）<br/><b>質量 ÷ 分子量 ＝ 莫耳數</b>：若兩反應物皆給質量，除以係數找出最小者（限量試劑！）<br/><b>用限量試劑莫耳數推產物 → 再 × 分子量回質量</b>：最後用「反應前總重＝產物＋剩餘物總重」驗算！</div><div class='mn-sticky'>▸ 「質量不能直接比係數，一定要先換莫耳！」</div></div><div class='mini-note'><div class='mn-title'>[筆記] 金屬片置換「重量增減」進階原理</div><div class='mn-body'><b>情況一：Zn(65) 置換 Cu²⁺(64)</b>：每溶解 1 mol Zn（失去 65 g）；就附著析出 1 mol Cu（增加 64 g）；淨變化：64 − 65 = −1 g → 金屬片略微「變輕」！<br/><b>情況二：Fe(56) 置換 Cu²⁺(64)</b>：每溶解 1 mol Fe（失去 56 g）；就附著析出 1 mol Cu（增加 64 g）；淨變化：64 − 56 = +8 g → 金屬片明顯「變重」！</div><div class='mn-sticky'>▸ 金屬片變重還是變輕＝看「析出總原子量 − 溶解總原子量」！</div></div></div>
+              <div class="a2-wrap"><div class='a2-q'><b>★ A++ 壓軸題 1：</b>【A++ 氧化還原綜合推論 1/2】根據上方實驗表，請問四種金屬「對氧的活性由大到小」以及哪一種金屬是「最強還原劑」？<br/><span class='a2-ans'>✓ 正解：(A) 丙 ＞ 甲 ＞ 乙 ＞ 丁；最強還原劑為「丙」</span>｜<span>逐條判讀：①甲＋乙O(＋) ⇒ 甲 > 乙；②甲＋丙O(－) ⇒ 丙 > 甲；③乙＋丁O(＋) ⇒ 乙 > 丁！串接得 <b>丙 > 甲 > 乙 > 丁</b>！活性最大的金屬最會搶氧（讓別人還原），故「丙」是最強還原劑！（而丁O 是最強氧化劑！）</span></div><div class='a2-q'><b>★ A++ 壓軸題 2：</b>【A++ 溶液稀釋＋混合濃度精算】將 200 mL、濃度 1.5 M 的食鹽水，與 300 mL、濃度 0.5 M 的食鹽水混合後，再加入純水稀釋至總體積為 1,000 mL（1 L）。請問最終溶液的莫耳濃度為何？<br/><span class='a2-ans'>✓ 正解：(B) 0.45 M</span>｜<span>算總溶質莫耳數：①0.2 L × 1.5 M = 0.30 mol；②0.3 L × 0.5 M = 0.15 mol → 總溶質 = 0.30 + 0.15 = <b>0.45 mol</b>！稀釋至總體積 1.0 L → 最終濃度 = 0.45 ÷ 1.0 = <b>0.45 M</b>！</span></div></div>
+            </section>
+            
+            <section class="unit-block" id="u4">
+              <div class="u-head" style="background:#dcfce7">
+                <span class="u-num">4</span>
+                <div>
+                  <div class="u-kicker">自然 A～A++・混聯電路、電功率與電磁感應壓軸</div>
+                  <h3>電學壓軸：開關切換亮度變化、串並聯功率比與冷次定律</h3>
+                </div>
+                <span class="badge">A++ 理化大魔王</span>
+              </div>
+              <div class="u-focus"><b>◎ 破題關鍵：</b>考「串聯看 P = I² R（電阻大者較亮！）vs 並聯看 P = V² / R（電阻小者較亮！）」、局部短路判斷，以及電磁感應（冷次定律：來拒去留！）。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ A++ 頂標武器</b><ul><li>燈泡亮度反直覺神題（110V-100W 甲燈 vs 110V-50W 乙燈）：①先算電阻 R = V² / P → 額定功率越大電阻越<b>小</b>（R_甲 < R_乙）！②<b>並聯</b>接 110V（正常家用）：V 相同，看 P = V²/R → 電阻小的 <b>甲(100W) 較亮</b>！③<b>串聯</b>接 110V（超級大陷阱！）：I 相同，看 P = I² R → 電阻大的 <b>乙(50W) 反而更亮</b>（是甲的 2 倍亮）！</li><li>開關切換分析法（理想電池無內阻）：①若開關「並聯」新增一條支路 → 並聯分流後總電阻變<b>小</b>、總電流變<b>大</b> → 串在幹道上的燈泡變<b>亮</b>！②若開關直接並聯跨接在某燈泡兩端（零電阻導線）→ 該燈泡發生「<b>局部短路</b>」立刻<b>熄滅</b>，其餘串聯燈泡分到更多電壓而變<b>亮</b>！</li><li>冷次定律（磁鐵進出線圈感應電流方向）：口訣 <b>「來拒去留」</b>（N 極靠近 → 線圈該端生 N 極排斥它；N 極遠離 → 線圈該端生 S 極拉住它！）再用右手安培定則四指握出感應電流方向！</li></ul></div>
+                <div class="col-box trap"><b>▲ 高階翻船雷區</b><ul><li>把 100W 燈泡與 50W 燈泡串聯，直覺以為「100W 標示比較大就一定比較亮」（錯！那是 110V 並聯規格！串聯時電流相同，電阻大的 50W 燈泡反而亮兩倍！）</li><li>以為磁鐵靜止放在線圈正中間時，磁場最強所以感應電流最大（錯！磁通量沒有「變化」，感應電流 ＝ <b>0</b>！）</li><li>算電費度數忘記把「瓦（W）」換「千瓦（kW）」或把「分鐘」換「小時」（1 度 ＝ 1 kW × 1 hr！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] A++ 電功率「兩把手術刀公式」選用時機</div><div class='mn-body'><b>串聯電路（I 相等）→ 用 P = I²R</b>：電阻 R 越大 → 分壓越大、功率越大（越亮！）；同額定電壓下，「瓦數較小」的燈泡電阻反而大；故 50W 與 100W 串聯 → 50W 燈較亮！<br/><b>並聯電路（V 相等）→ 用 P = V²/R</b>：電阻 R 越小 → 電流越大、功率越大（越亮！）；家用插座皆並聯 110V，互不干擾；故 50W 與 100W 並聯 → 100W 燈較亮！</div><div class='mn-sticky'>▸ 記住「串聯反比額定瓦數、並聯正比額定瓦數」！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 混聯電路「開關 S 閉合」推演 3 步驟</div><div class='mn-body'><b>判斷總電阻 R總 變大還變小</b>：多並聯一條支路（或短路某燈）→ R總 必變小！<br/><b>算幹道總電流 I總 = V總 / R總</b>：R總 變小 → I總 變大 → 幹道上的串聯燈泡必變亮（分壓變大）！<br/><b>用總電壓扣除幹道分壓 → 看剩餘並聯區電壓</b>：幹道吃掉更多電壓 → 剩餘並聯支路分到的電壓變小而微暗！</div><div class='mn-sticky'>▸ 有無「幹道串聯燈泡」決定並聯開關會不會互相影響！</div></div></div>
+              <div class="a2-wrap"><div class='a2-q'><b>★ A++ 壓軸題 1：</b>【A++ 電磁感應＋冷次定律壓軸】將一長條磁鐵以 N 極朝下，從一垂直放置的封閉銅環正上方自由釋放，讓磁鐵垂直穿過銅環繼續向下掉落（不計空氣阻力）。關於磁鐵「剛接近銅環上方」與「剛穿出銅環下方」兩個瞬間，磁鐵所受的磁力方向與加速度大小（與重力加速度 g 比較），下列何者完全正確？<br/><span class='a2-ans'>✓ 正解：(A) 剛接近時磁力向上（a ＜ g）；剛穿出時磁力仍向上（a ＜ g）</span>｜<span>冷次定律「來拒去留」最高段考法！①磁鐵往下接近銅環（來）→ 銅環「排斥」它 → 給磁鐵<b>向上</b>阻力 → a < g；②磁鐵穿過銅環往下遠離（去）→ 銅環「拉住」它 → 給磁鐵仍是<b>向上</b>阻力 → a < g！兩個瞬間都在反抗磁鐵下落（能量守恆：減少的力學能轉成銅環焦耳熱！）</span></div><div class='a2-q'><b>★ A++ 壓軸題 2：</b>【A++ 電解＆電鍍進階】若想在一把鐵湯匙表面均勻「鍍上一層銅」（電鍍銅），關於電池正負極接法與電鍍液選擇，下列操作何者「完全正確」？<br/><span class='a2-ans'>✓ 正解：(A) 鐵湯匙接電池「負極」、純銅片接電池「正極」，浸入硫酸銅（CuSO₄）水溶液；電鍍過程中溶液藍色濃度幾乎不變</span>｜<span>電鍍口訣「<b>負被鍍、正鍍材、液含鍍離子</b>」：①鐵湯匙接負極（吸引 Cu²⁺ 得電子還原鍍上銅）②純銅片接正極（不斷氧化溶解補充 Cu²⁺）③因補充速率＝消耗速率，硫酸銅溶液藍色濃度維持不變！</span></div></div>
+            </section>
+            
+            <section class="unit-block" id="u5">
+              <div class="u-head" style="background:#dcfce7">
+                <span class="u-num">5</span>
+                <div>
+                  <div class="u-kicker">自然 A～A++・遺傳譜系圖、酵素變因與人體恆定實驗</div>
+                  <h3>生物壓軸：遺傳譜系推顯隱性、酵素實驗對照組與血糖恆定</h3>
+                </div>
+                <span class="badge">A++ 生物素養</span>
+              </div>
+              <div class="u-focus"><b>◎ 破題關鍵：</b>考「無中生有＝隱性性狀（雙親必皆為異型合子 Aa×Aa！）」、「酵素活性溫度 pH 不可逆破壞 vs 低溫暫停」、「胰島素／升糖素＋副交感／腎上腺素聯動」。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ A++ 頂標武器</b><ul><li>遺傳譜系圖 2 秒判別口訣：<b>「無中生有是隱性；有中生無是顯性！」</b>（雙親皆無某病，卻生出患病小孩 → 該病必為<b>隱性 aa</b>，且雙親基因型必同為 <b>Aa × Aa</b>！下一胎再患病機率 1/4，若同時問「生出患病女孩」再乘 1/2 ＝ <b>1/8</b>！）</li><li>酵素活性陷阱：①「<b>低溫（0°C）</b>」只會讓酵素活性大幅降低（暫停休眠），<b>升溫回 37°C 後活性可完全恢復！</b>②「<b>高溫煮沸（100°C）</b>」或強酸強鹼會破壞蛋白質立體結構，<b>降溫回 37°C 後『永久失活』無法恢復！</b></li><li>實驗設計鐵律：欲探討「溫度」對反應的影響，則<b>只有『溫度』可以不同（操作變因）</b>，其餘（酵素量、受質濃度、pH、反應時間）全部必須一模一樣（控制變因）！選對照兩組時一定要「恰只有一個變因不同」！</li></ul></div>
+                <div class="col-box trap"><b>▲ 高階翻船雷區</b><ul><li>題目問「雙親 Aa × Aa 已生了一個正常哥哥，第二胎生出『隱性白化症女孩』的機率？」忘記乘性別 1/2（答 1/4 ✘ → 正解 1/4 × 1/2 = <b>1/8</b> ✔！），或誤以為第一胎會影響第二胎機率！</li><li>把「低溫冰過的唾液」退冰回 37°C 後當成已壞掉不能分解澱粉（錯！低溫沒壞，只有高溫煮沸才永久變性！）</li><li>看到「吃飽後血糖升高」把分泌器官寫成肝臟（錯！分泌胰島素的是『胰島』，『肝臟』是把葡萄糖合成肝糖儲存的目標器官！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 生物多試管實驗「變因比對」滿分SOP</div><div class='mn-body'><b>鎖定題目想驗證的「操作變因（X）」</b>：例：驗證『pH 值是否影響胃蛋白酶活性』<br/><b>掃描表格，找『只有 X 不同、其他欄位全相同』的兩支！</b>：若甲乙兩管溫度也不同、pH 也不同 → 雙重變因干擾，立刻淘汰！<br/><b>檢視對照組（空白組）是否排除自然變化</b>：例：加蒸餾水不加酵素那管，用來證明澱粉不會自己變糖！</div><div class='mn-sticky'>▸ 記住：「單一操作變因原則」＝秒殺所有生物實驗組別配對題！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 人體血糖與應激反應「雙系統聯動」</div><div class='mn-body'><b>剛吃完大餐（血糖↑）</b>：胰島分泌「胰島素」（促細胞利用＋肝臟合成肝糖 → 血糖下降）<br/><b>空腹運動（血糖↓）</b>：胰島分泌「升糖素」（促肝糖分解為葡萄糖釋入血液 → 血糖回升）<br/><b>遇猛犬緊急逃命</b>：腎上腺分泌「腎上腺素」（心跳↑、血壓↑、肝糖急分解使血糖↑、腸胃蠕動↓！）<br/><b>血液流向細節★</b>：吃飽後「肝門靜脈」血糖最高！（飢餓時流出肝臟的「肝靜脈」血糖高於肝門靜脈！）</div><div class='mn-sticky'>▸ 吃飽：小腸→肝（肝門靜脈高）；飢餓：肝→全身（肝靜脈高）！</div></div></div>
+              <div class="a2-wrap"><div class='a2-q'><b>★ A++ 壓軸題 1：</b>【A++ 血管血糖濃度比較】健康成年人在「剛吃完一頓豐盛米飯午餐後 1 小時」與「連續 12 小時未進食的隔日清晨」兩個時間點，分別抽測「流入肝臟的肝門靜脈」與「流出肝臟的肝靜脈」血液中的葡萄糖濃度。下列大小關係何者正確？<br/><span class='a2-ans'>✓ 正解：(A) 飯後 1 小時：肝門靜脈 ＞ 肝靜脈；空腹 12 小時：肝靜脈 ＞ 肝門靜脈</span>｜<span>飯後小腸吸收大量葡萄糖經「肝門靜脈」進肝臟，胰島素促肝臟把多餘糖存成肝糖，故流出肝臟的肝靜脈血糖較低（肝門靜脈 > 肝靜脈）；空腹 12 小時小腸無糖吸收，升糖素促肝臟分解肝糖釋放入血，故流出肝臟的肝靜脈血糖較高（肝靜脈 > 肝門靜脈）！</span></div><div class='a2-q'><b>★ A++ 壓軸題 2：</b>【A++ 顯性基因型條件機率】已知酒窩為體染色體顯性性狀（D），無酒窩為隱性（d）。有一對皆有酒窩的夫妻，他們已經生了一個「無酒窩的妹妹」，同時還有一個「有酒窩的哥哥」。請問這位「有酒窩的哥哥」本身帶有隱性基因 d（即基因型為 Dd）的機率為何？<br/><span class='a2-ans'>✓ 正解：(B) 2/3</span>｜<span>超經典 A++ 條件機率！由無酒窩妹妹(dd)確定父母皆為 Dd × Dd → 後代基因型比例為 DD : Dd : dd = 1 : 2 : 1。現在「已知哥哥有酒窩」，直接排除 dd，只剩下 {DD, Dd, Dd} 三種等可能情形！其中為 Dd 的占 <b>2/3</b>！（千萬別選 1/2！）</span></div></div>
+            </section>
+            
+            <section class="unit-block" id="u6">
+              <div class="u-head" style="background:#dcfce7">
+                <span class="u-num">6</span>
+                <div>
+                  <div class="u-kicker">自然 A～A++・星象太陽軌跡、潮汐推算與天氣鋒面</div>
+                  <h3>地科壓軸：北半球四季太陽仰角、潮汐每日延後與地面天氣圖</h3>
+                </div>
+                <span class="badge">A++ 地科必殺</span>
+              </div>
+              <div class="u-focus"><b>◎ 破題關鍵：</b>考北回歸線（嘉義 23.5°N）夏至正午太陽在天頂（影長 0）、台北（25°N）全年正午太陽皆在<b>南方</b>（影子全年朝北！）、以及冷鋒過境「前暖後冷、鋒後降雨」！</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ A++ 頂標武器</b><ul><li>台灣正午太陽方位黃金細節：①<b>台北（25°N，在北回歸線以北）</b>：太陽直射點最北只到 23.5°N，所以台北「<b>一年四季正午太陽永遠偏南，旗桿影子永遠指向正北！</b>」（夏至仰角最高 88.5° 影最短；冬至仰角最低 41.5° 影最長！）②<b>高雄／屏東（22.5°N，在北回歸線以南）</b>：夏至前後太陽直射點跑到北邊（23.5°N），正午太陽會短暫跑到<b>北方</b>、影子朝南！</li><li>潮汐精算鐵律：①一天有 2 次滿潮、2 次乾潮（週期約 <b>12 小時 25 分</b>）②滿潮到下一次乾潮間隔約 <b>6 小時 12.5 分</b> ③<b>隔天同一次滿潮會比今天晚約 50 分鐘</b>！（例：今天 08:00 滿潮 → 今天約 14:12 乾潮、20:25 第二次滿潮；明天早上約 <b>08:50</b> 滿潮！）</li><li>北半球地面天氣圖判讀：①<b>高氣壓（H）</b>：中心氣流「下沉（晴朗乾燥）」，地面<b>順時針向外旋出</b>！②<b>低氣壓（L）</b>：中心氣流「上升（陰雨）」，地面<b>逆時針向內旋入</b>！③<b>冷鋒（藍色三角）</b>過境後：氣溫<b>驟降</b>、氣壓<b>上升</b>、風向由西南轉西北／北風，雨區主要在「<b>鋒面後方（冷氣團側）</b>」！</li></ul></div>
+                <div class="col-box trap"><b>▲ 高階翻船雷區</b><ul><li>以為台灣夏天太陽從「正東」升起（錯！夏至日出「<b>東偏北</b>」、日落「<b>西偏北</b>」，晝長夜短；冬至日出「<b>東偏南</b>」、日落「<b>西偏南</b>」，晝短夜長；只有春分／秋分才是正東升、正西落！）</li><li>以為冷鋒過境後氣壓會下降（錯！冷氣團密度大較重，冷鋒過境後氣溫下降但<b>氣壓上升</b>！）</li><li>推算「6 小時後的潮汐」時，忘記半日潮從滿潮到乾潮約 6 小時 12 分（正好從最滿退到最乾！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 北半球地面天氣圖「冷鋒過境前後」對照表</div><div class='mn-body'><b>冷鋒過境「前」（受暖氣團控制）</b>：氣溫較高、天氣偏溫暖；氣壓較低；風向多偏西南風／南風<br/><b>冷鋒過境「後」（冷氣團推進！）</b>：氣溫「明顯下降」（轉冷！）；氣壓「明顯上升」（冷空氣密度大！）；風向轉西北風／北風；鋒面後方多陣雨！</div><div class='mn-sticky'>▸ 冷鋒三角形尖端指的方向，就是冷鋒前進的方向！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 台灣四季太陽軌跡與仰角速查（以北回歸線 23.5°N 為界）</div><div class='mn-body'><b>夏至（6/21 直射 23.5°N）</b>：日出東偏北、日落西偏北（北半球晝最長夜最短；嘉義 90° 無影！）<br/><b>春秋分（3/21、9/23 赤道 0°）</b>：正東升、正西落（全球晝夜等長（各 12 小時））<br/><b>冬至（12/22 直射 23.5°S）</b>：日出東偏南、日落西偏南（北半球晝最短夜最長；正午影最長！）<br/><b>北極圈內現象</b>：夏至永晝（日不落）、冬至永夜（南半球季節與晝夜完全相反！）</div><div class='mn-sticky'>▸ 台北(25°N)正午影全年朝北；高雄(22.5°N)夏至正午影短暫朝南！</div></div></div>
+              <div class="a2-wrap"><div class='a2-q'><b>★ A++ 壓軸題 1：</b>【A++ 月相＋日落仰角綜合】某天傍晚 18:00 太陽剛從西方地平線落下時，小宇抬頭剛好看到「半圓形月亮（西側亮、東側暗）」高掛在正南方天空的「天頂（中天）」位置！請問這天最可能是農曆幾號？到了當天半夜 24:00 時，這顆月亮會移動到哪個位置？<br/><span class='a2-ans'>✓ 正解：(A) 農曆初七、八（上弦月）；半夜 24:00 時恰從西方地平線落下</span>｜<span>超強天文空間感 A++ 壓軸！上弦月（農曆初七、八，右／西半亮）運行時間固定為：<b>12:00 東升 → 18:00 正南中天 → 24:00 西落</b>！因此 18:00 正好在正南天頂，過 6 小時到 24:00 剛好落至西方地平線！</span></div><div class='a2-q'><b>★ A++ 壓軸題 2：</b>【A++ 板塊地震深度與斷層類型】台灣東部花蓮外海與中央山脈一帶因菲律賓海板塊向西北方推擠歐亞板塊而地震頻傳。關於此聚合性板塊交界帶的地質特徵，下列哪一組配對「完全正確」？<br/><span class='a2-ans'>✓ 正解：(B) 以擠壓應力為主 → 多逆斷層與褶皺山脈、兼有淺／中／深源地震（隨隱沒深度加深）、火山岩以安山岩為主</span>｜<span>聚合性板塊交界＝強烈擠壓（逆斷層＋褶皺造山）、海洋板塊隱沒帶產生淺／中／深源地震、島弧火山岩以<b>安山岩</b>（如大屯山、龜山島）為主！A 是中洋脊張裂性交界特徵。</span></div></div>
+            </section>
+            
+
+<script>
+(function() {
+  const input = document.getElementById("readerSearch");
+  const cntEl = document.getElementById("readerCount");
+  const blocks = Array.from(document.querySelectorAll("section.unit-block, section.sec-card"));
+  if (input && blocks.length) {
+    input.addEventListener("input", () => {
+      const kw = input.value.trim().toLowerCase();
+      let shown = 0;
+      blocks.forEach((el) => {
+        const hit = !kw || el.textContent.toLowerCase().includes(kw);
+        el.classList.toggle("hidden-by-filter", !hit);
+        if (hit) shown++;
+      });
+      if (cntEl) cntEl.textContent = kw ? `找到 ${shown} 節` : "";
+    });
+  }
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("../sw.js").catch(() => {});
+  }
+})();
+</script>
+
+</body>
+</html>

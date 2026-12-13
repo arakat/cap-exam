@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>國中會考 A～A++ 精熟壓軸破題手冊｜英語科（6 專題）</title>
+<style>
+@page { size: A4; margin: 13mm 11mm; }
+body {
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  color: #0f172a; font-size: 10.5px; line-height: 1.5; margin: 0;
+}
+.cover {
+  background: #1e1b4b;
+  color: #fff; padding: 20px 22px; border-radius: 14px; border: 2.5px solid #0f172a; margin-bottom: 12px;
+}
+.cover h1 { margin: 0 0 6px; font-size: 21px; color: #fcd34d; }
+.cover p { margin: 0; font-size: 11.8px; color: #f8fafc; }
+.toc-box {
+  border: 2px solid #0f172a; border-radius: 12px; padding: 11px 14px;
+  background: #fffdf6; margin-bottom: 14px; break-inside: avoid;
+}
+.toc-box h2 { margin: 0 0 8px; font-size: 13.5px; color: #be123c; }
+.toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 12px; }
+.toc-item { display: flex; align-items: center; gap: 6px; font-size: 10.2px; padding: 2px 0; border-bottom: 1px dashed #e2e8f0; }
+.toc-num {
+  background: #fcd34d; color: #0f172a; font-weight: 900; padding: 1px 5px;
+  border-radius: 5px; border: 1px solid #0f172a; flex-shrink: 0; font-size: 9.5px;
+}
+.toc-title { font-weight: 800; color: #0f172a; }
+.toc-grp { margin-left: auto; font-size: 9px; color: #be123c; font-weight: 800; flex-shrink: 0; }
+.unit-block {
+  border: 1.8px solid #0f172a; border-radius: 12px; overflow: hidden;
+  margin-bottom: 11px; background: #fffef9; break-inside: avoid;
+}
+.u-head { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1.5px solid #0f172a; }
+.u-num {
+  width: 26px; height: 26px; border-radius: 8px; border: 1.8px solid #0f172a;
+  background: #fcd34d; display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 13px; flex-shrink: 0;
+}
+.u-kicker { font-size: 9.5px; font-weight: 800; color: #475569; }
+.u-head h3 { margin: 0; font-size: 14px; font-weight: 900; }
+.badge {
+  margin-left: auto; font-size: 9.5px; font-weight: 900; padding: 2px 8px;
+  border-radius: 99px; border: 1.2px solid #9f1239; background: #ffe4e6; color: #9f1239;
+}
+.u-focus { margin: 7px 11px 6px; font-size: 10.5px; background: #eff6ff; padding: 5px 8px; border-radius: 6px; }
+.two-col { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; margin: 0 11px 7px; }
+.col-box { border-radius: 8px; padding: 6px 8px; border: 1.2px solid #cbd5e1; }
+.col-box.ok { background: #f0fdf4; border-color: #86efac; }
+.col-box.trap { background: #fff1f2; border-color: #fda4af; color: #881337; }
+.col-box ul { margin: 3px 0 0; padding-left: 14px; }
+.col-box li { margin-bottom: 2px; }
+.notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 11px 7px; }
+.mini-note {
+  background-color: #fffdf4;
+  border: 1.2px solid #94a3b8; border-left: 3.5px solid #be123c; border-radius: 8px; padding: 6px 8px;
+}
+.mn-title { font-weight: 900; font-size: 10.5px; margin-bottom: 3px; color: #be123c; }
+.mn-body { font-size: 9.8px; color: #334155; }
+.mn-sticky { margin-top: 4px; font-size: 9.5px; font-weight: 800; background: #fef08a; padding: 2px 6px; border-radius: 4px; display: inline-block; }
+.a2-wrap { margin: 0 11px 9px; display: flex; flex-direction: column; gap: 5px; }
+.a2-q {
+  background: #fffbeb; border: 1.2px solid #f59e0b; border-left: 4px solid #be123c;
+  border-radius: 6px; padding: 5px 8px; font-size: 9.8px;
+}
+.a2-ans { color: #15803d; font-weight: 900; }
+
+/* === 極速手機／iPad 閱讀最佳化 === */
+html { scroll-behavior: smooth; }
+body {
+  max-width: 960px;
+  margin: 0 auto !important;
+  padding: 66px 14px 48px !important;
+  background: #edf4fb;
+  font-size: 14.5px !important;
+  line-height: 1.68 !important;
+  -webkit-text-size-adjust: 100%;
+}
+.reader-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 999;
+  background: rgba(15, 23, 42, 0.96);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  padding: max(8px, env(safe-area-inset-top)) 12px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-bottom: 2px solid #0284c7;
+}
+.reader-bar a, .reader-bar button {
+  flex-shrink: 0;
+  white-space: nowrap;
+  border: 1.5px solid #334155;
+  background: #1e293b;
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.reader-bar .r-home { background: #fde68a; color: #0f172a; border-color: #0f172a; }
+.reader-bar .r-pdf { background: #0284c7; color: #fff; border-color: #38bdf8; }
+.reader-search {
+  flex: 1 1 130px;
+  min-width: 110px;
+  max-width: 240px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #64748b;
+  background: #fff;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 700;
+  outline: none;
+}
+.toc-item-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 4px;
+  border-bottom: 1px dashed #cbd5e1;
+  border-radius: 6px;
+}
+.toc-item-link:active, .toc-item-link:hover { background: #fef9c3; }
+.u-head h3 { font-size: 17px !important; }
+.u-meta, .u-kicker { font-size: 12.5px !important; }
+.u-focus, .col-box, .mn-title, .mn-body, .a2-q, .f-title, .f-note, table.ref-tbl { font-size: 13.5px !important; }
+.f-eq { font-size: 13.5px !important; padding: 5px 9px !important; word-break: break-word; }
+.mn-sticky, .badge, .sec-tag { font-size: 12px !important; }
+.sec-head { font-size: 15.5px !important; }
+.toc-item, .toc-item-link { font-size: 13px !important; }
+.verb-grid { font-size: 12.5px !important; }
+.unit-block, .sec-card { scroll-margin-top: 72px; }
+.hidden-by-filter { display: none !important; }
+
+@media (max-width: 720px) {
+  .toc-grid, .two-col, .notes-grid, .f-grid { grid-template-columns: 1fr !important; }
+  .verb-grid { grid-template-columns: 1fr 1fr !important; }
+  .cover h1 { font-size: 19px !important; }
+  .cover p { font-size: 13px !important; }
+}
+@media (max-width: 440px) {
+  .verb-grid { grid-template-columns: 1fr !important; }
+}
+@media print {
+  .reader-bar { display: none !important; }
+  body { max-width: none !important; padding: 0 !important; background: #fff !important; font-size: 10.6px !important; line-height: 1.5 !important; }
+  .toc-grid, .two-col, .notes-grid, .f-grid { grid-template-columns: 1fr 1fr !important; }
+}
+
+</style>
+</head>
+<body>
+<div class="reader-bar">
+  <a class="r-home" href="../index.html">⬅️ 雙館首頁</a>
+  <input id="readerSearch" class="reader-search" type="search" placeholder="🔍 頁內快搜公式／單元..." />
+  <span id="readerCount" style="font-size:12px;color:#fde68a;font-weight:800;flex-shrink:0"></span>
+  <button type="button" onclick="window.print()">🖨️ 列印</button>
+  <a class="r-pdf" href="../handbooks/cap_elite_english.pdf" target="_blank">📥 下載 PDF</a>
+</div>
+
+  <div class="cover">
+    <h1>★ 國中會考 A～A++ 精熟壓軸破題手冊｜[英] 英語科（6 大壓軸專題）</h1>
+    <p>108 課綱滿級分衝刺極速輕量分科專冊・包含 A++ 頂標武器、高階翻船雷區、精選筆記與壓軸題詳解</p>
+  </div>
+  <div class="toc-box">
+    <h2>■ 英語科 6 大壓軸專題目錄</h2>
+    <div class="toc-grid"><a class="toc-item-link" href="#u1"><span class='toc-num'>01</span><span class='toc-title'>長篇克漏字：時態切換、轉折副詞與語意連貫</span><span class='toc-grp'>A++ 閱讀決勝</span></a><a class="toc-item-link" href="#u2"><span class='toc-num'>02</span><span class='toc-title'>長篇閱讀：作者態度、隱含推論與同義改寫</span><span class='toc-grp'>A++ 閱讀核心</span></a><a class="toc-item-link" href="#u3"><span class='toc-num'>03</span><span class='toc-title'>圖表、時刻表、折價規則與雙篇評論比對</span><span class='toc-grp'>會考素養必考</span></a><a class="toc-item-link" href="#u4"><span class='toc-num'>04</span><span class='toc-title'>混合文法魔王：間接問句、感官使役被動、非限定關代</span><span class='toc-grp'>A++ 單題必殺</span></a><a class="toc-item-link" href="#u5"><span class='toc-num'>05</span><span class='toc-title'>1200 字延伸一字多義＆近義動詞精準辨析</span><span class='toc-grp'>A++ 詞彙排雷</span></a><a class="toc-item-link" href="#u6"><span class='toc-num'>06</span><span class='toc-title'>♪ 英聽滿分壓軸：反轉改口、數字運算與弦外之音（附語音播音！）</span><span class='toc-grp'>♪ 內建真人語音模擬</span></a></div>
+  </div>
+  
+            <section class="unit-block" id="u1">
+              <div class="u-head" style="background:#e0f2fe">
+                <span class="u-num">1</span>
+                <div>
+                  <div class="u-kicker">英語 A～A++・長篇克漏字與語篇連貫</div>
+                  <h3>長篇克漏字：時態切換、轉折副詞與語意連貫</h3>
+                </div>
+                <span class="badge">A++ 閱讀決勝</span>
+              </div>
+              <div class="u-focus"><b>◎ 破題關鍵：</b>考不能只看空格前後兩字！必須往回讀前兩句抓「時間座標（過去 vs 現在完成）」、「因果／讓步轉折（however / therefore / otherwise / instead）」，以及動名詞 vs 不定詞搭配。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ A++ 頂標武器</b><ul><li>克漏字「三步檢核」：①先看「整段時態基準」（故事過去發生→全文過去式／過去進行／過去完成；科學事實→現在簡單）②再判「主動 vs 被動」（主詞是物品常為被動！）③最後看「上下文邏輯（順接 / 轉折 / 舉例）」</li><li>高鑑別副詞連接詞辨析：`However`（然而，轉折）、`Instead`（相反地／改為）、`Otherwise`（否則，負面後果）、`Therefore`（因此，結果）、`Besides`（此外，補充）</li><li>關係代名詞 vs 連接詞陷阱：兩句子之間若已經有逗號但「沒有連接詞」，不可直接填 `and` 以外的副詞（例：`..., however, ...` 前面要用句號或分號！逗號連接兩個完整子句必須用 `but / although / which`！）</li></ul></div>
+                <div class="col-box trap"><b>▲ 高階翻船雷區</b><ul><li>看到空格前有 `used to` 就立刻選 V-ing（錯！`used to + V原`＝過去常常；`be used to + V-ing`＝習慣於！少一個 `be` 意思全變！）</li><li>把 `Although` 和 `but` 同時放進同一個句子，或把 `Because` 和 `so` 同時連用（永遠二選一！）</li><li>只讀空格那一句沒看下一句，選錯轉折詞（例：前句說努力、後句說卻沒成功→中間必填轉折！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] A++ 克漏字「五大跨句鎖鑰」</div><div class='mn-body'><b>1. 時間軸基準</b>：抓故事開頭是過去式還是現在式（since 2018 → 現在完成；in 2018 → 過去簡單）<br/><b>2. 主詞能做這動作嗎？</b>：不能 → 立刻改被動 (be + p.p.)（The bridge was built / has been fixed）<br/><b>3. 邏輯轉折詞</b>：順接(Besides/Therefore) vs 轉折(However/Instead)（前否定＋後改選 ＝ Instead!）<br/><b>4. 固定搭配動詞</b>：enjoy/finish/avoid/practice + V-ing（decide/plan/refuse/manage + to V）</div><div class='mn-sticky'>▸ 克漏字鐵律：先花 20 秒不看選項速讀全文抓大意，準確率暴升！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 易混雙胞胎片語總排雷</div><div class='mn-body'><b>to 當不定詞（後接原形 V）</b>：used to + V（過去常常）；be used to + V（被用來…：主詞常為物）；in order to + V（為了…）<br/><b>to 當介系詞（後接 N / V-ing！）</b>：be / get used to + V-ing（習慣於…）；look forward to + V-ing（期待…）；pay attention to + V-ing（注意…）</div><div class='mn-sticky'>▸ 看到 `look forward to` 與 `be used to（習慣）` 直接秒找 V-ing！</div></div></div>
+              <div class="a2-wrap"><div class='a2-q'><b>★ A++ 壓軸題 1：</b>【A++ 克漏字 1/2】請判斷空格 (A) 與 (B) 最精準的邏輯連接詞配對：<br/><span class='a2-ans'>✓ 正解：(A) (A) Therefore; (B) otherwise</span>｜<span>(A) 盯著亮螢幕騙大腦現在還是白天 → <b>因此（Therefore）</b>身體停止分泌褪黑激素；(B) 克制看訊息的衝動 → <b>否則（otherwise）</b>大腦又會完全清醒！</span></div><div class='a2-q'><b>★ A++ 壓軸題 2：</b>【A++ 雙動詞語意陷阱】On the way home, Emily stopped _______ a loaf of bread at the bakery because she suddenly remembered _______ to buy milk earlier, and she also looked forward to _______ dinner with her family.<br/><span class='a2-ans'>✓ 正解：(B) to buy; forgetting; having</span>｜<span>①途中停下腳步『去買』麵包＝`stop to buy`；②突然想起自己先前『已經忘記』買牛奶（已發生的事）＝`remember forgetting`；③`look forward to + V-ing`＝`having`！三合一完美壓軸題！</span></div></div>
+            </section>
+            
+            <section class="unit-block" id="u2">
+              <div class="u-head" style="background:#e0f2fe">
+                <span class="u-num">2</span>
+                <div>
+                  <div class="u-kicker">英語 A～A++・長篇閱讀理解與深層推論</div>
+                  <h3>長篇閱讀：作者態度、隱含推論與同義改寫</h3>
+                </div>
+                <span class="badge">A++ 閱讀核心</span>
+              </div>
+              <div class="u-focus"><b>◎ 破題關鍵：</b>考 `What can we infer from...?`（推論題）、`Why does the writer mention...?`（舉例目的題）、以及 `Which of the following is NOT true?`（細節排雷題）。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ A++ 頂標武器</b><ul><li>同義改寫雷達（Paraphrasing）：原文 `cut down on plastic` → 正解常改寫成 `reduce waste`；原文 `hardly anyone showed up` → 正解改寫成 `few people attended`！看到「字字照抄原文」的選項反而要小心是不是偷改了否定詞！</li><li>推論題（infer / imply）黃金邊界：只能往外推「一步」（合理邏輯延伸），不可腦補「三步」（過度推論）！</li><li>問 `Why does the author mention X in Paragraph 2?`（舉例目的題）：答案永遠在 X 的「前一句（主題句）」！作者舉例是為了支撐該段主題句！</li></ul></div>
+                <div class="col-box trap"><b>▲ 高階翻船雷區</b><ul><li>在 `Which is NOT true?` 題目忘記自己要選「錯的」，看到第一個正確選項就手快劃卡！</li><li>被選項裡「only / always / never / all」等極端詞誘騙（原文只說 `many` 或 `some`）</li><li>讀不懂一個生字就停住卡 2 分鐘（會考長文故意放 2～3 個超綱字，用上下文與詞性跳過或猜字義即可！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 長篇閱讀「3 分鐘滿分攻略 SOP」</div><div class='mn-body'><b>先掃題幹（15 秒，不看 ABCD）</b>：圈出題目人名、數字、段落號（In Paragraph 2）與大寫 NOT<br/><b>速讀每段首尾句＋轉折詞</b>：鎖定主題句（Topic Sentence）與 `but / however / in fact`<br/><b>回文精準定位＋驗證同義改寫</b>：刪掉「極端字（only/all）」「偷換主詞」「無中生有」選項！</div><div class='mn-sticky'>▸ Paraphrasing（同義換字）＝會考英語 A++ 的唯一密碼！</div></div><div class='mini-note'><div class='mn-title'>[筆記] A++ 閱讀四大提問類型破解法</div><div class='mn-body'><b>主旨題 (Main Idea)</b>：Best title / Mainly about（必涵蓋「全文」，只講某一段細節的選項必刪！）<br/><b>推論題 (Inference)</b>：What can we infer / learn?（必須從文章事實合理推出，不可腦補未提內容）<br/><b>字義指涉 (Meaning/Ref)</b>：What does 'it/they' or 'word' mean?（往前找最近合理單複數名詞；看對比/舉例猜詞義）<br/><b>寫作目的 (Purpose)</b>：Why does the writer mention X?（答案就在 X 的前一句（論點句）！）</div><div class='mn-sticky'>▸ 看到 `it / they / this / such` 指涉題，單複數先刪一半選項！</div></div></div>
+              <div class="a2-wrap"><div class='a2-q'><b>★ A++ 壓軸題 1：</b>【A++ 閱讀 1/2】What is Dr. Lin's actual attitude toward "10-Minute Summaries"?<br/><span class='a2-ans'>✓ 正解：(C) She sees summaries as useful previews to pick a book, but warns they cannot replace the deep thinking of full reading.</span>｜<span>關鍵在最後一句！`use summaries to decide WHICH mountain to climb`（當挑選預覽很有用）＋ `never mistake a postcard for the journey`（絕不能取代親自閱讀整本書的深度體驗），這就是 A++ 精準拿捏「有限度肯定＋核心警示」的細膩考法！</span></div><div class='a2-q'><b>★ A++ 壓軸題 2：</b>【A++ 閱讀 2/2】In Dr. Lin's metaphor, what does "a postcard" represent?<br/><span class='a2-ans'>✓ 正解：(B) A quick, surface-level book summary that skips the full experience.</span>｜<span>前句明言 `A summary tells you what the mountain looks like from a postcard`，故明信片喻指「只看表層輪廓、略過完整體驗的速食書摘」。</span></div></div>
+            </section>
+            
+            <section class="unit-block" id="u3">
+              <div class="u-head" style="background:#e0f2fe">
+                <span class="u-num">3</span>
+                <div>
+                  <div class="u-kicker">英語 A～A++・圖表資訊與雙文本比對</div>
+                  <h3>圖表、時刻表、折價規則與雙篇評論比對</h3>
+                </div>
+                <span class="badge">會考素養必考</span>
+              </div>
+              <div class="u-focus"><b>◎ 破題關鍵：</b>考讀懂英文條件限制（`valid on weekdays only`、`minimum order`、`at least 24 hours in advance`），以及比對兩位評論者「都同意」與「意見相反」之處。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ A++ 頂標武器</b><ul><li>英文海報／優惠券必掃 5 大陷阱字：`valid until`（有效期限）、`weekdays vs weekends`（平日 vs 假日）、`per person`（每人）、`non-refundable`（不可退費）、`excluding / except`（不含／除外）！</li><li>雙篇評論比對題（Review A vs Review B）：快速列出 `Price / Food / Service / Location` 四項，標上  或 ，3 秒看出兩人共識與分歧！</li><li>時間推算別漏時差或「提早 30 分鐘報到（arrive 30 mins prior to departure）」！</li></ul></div>
+                <div class="col-box trap"><b>▲ 高階翻船雷區</b><ul><li>看到 `Buy 2, get the 3rd half price`（買二送第三件半價），誤算成全部打五折！</li><li>漏看 `free for kids under 120 cm` 與 `120 cm or taller` 的邊界值（剛好 120 cm 要付錢！）</li><li>把 `biweekly` 或 `every other day`（每隔一天）看成每天！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 英語實境資訊題「五大必看星號區」</div><div class='mn-body'><b>折扣換算</b>：20% off ＝ 打 8 折（減 20%）（2nd item 50% off ＝ 第二件半價）<br/><b>日期＆時間</b>：Weekdays(一~五) / Weekends(六日)（Closed on Mondays（週一公休！））<br/><b>年齡＆身高界線</b>：under 12(不含12) / 12 and over(含12)（看清 under vs or younger！）<br/><b>預約＆退費</b>：in advance(提前) / non-refundable(不退費)（walk-ins welcome(免預約現場可進)）</div><div class='mn-sticky'>▸ 看到 `30% off` 立刻在旁邊寫「× 0.7」，絕不口算弄成三折！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 雙篇評論「/ 矩陣對照法」</div><div class='mn-body'><b>找共識（Both agree）</b>：兩邊都給 （例：都讚服務親切）；或兩邊都給 （例：都嫌週末排隊太久）；文字常以同義字呈現（friendly ↔ helpful）<br/><b>找分歧（Disagree / Differ）</b>：一人給 、另一人給 （例：價格親民 vs 太貴）；注意「反話或讓步」：雖不錯但太小份；只出現在單邊的資訊「不算」分歧也不算共識！</div><div class='mn-sticky'>▸ 「沒提到（Not mentioned）」≠「不同意（Disagree）」！</div></div></div>
+              <div class="a2-wrap"><div class='a2-q'><b>★ A++ 壓軸題 1：</b>【A++ 條款實戰 1/2】Daniel bought a <b>Standard Ticket ($600)</b> for a concert on <b>Sunday at 7:00 p.m.</b> On <b>Thursday at 2:00 p.m.</b> (3 days and 5 hours before the show), he realized he had a family dinner and decided to cancel his ticket. How much refund will he receive?<br/><span class='a2-ans'>✓ 正解：(C) $300</span>｜<span>週四 14:00 距離週日 19:00 為 3 天 5 小時（落在 2–6 days 區間），Standard Ticket 退費 50% → $600 × 50% = $300！</span></div><div class='a2-q'><b>★ A++ 壓軸題 2：</b>【A++ 條款實戰 2/2】Chloe bought a <b>Super-Saver Ticket ($420)</b> for Sunday 7:00 p.m., but caught a cold on Sunday morning at 10:00 a.m. Which of the following is her ONLY valid option under the rules?<br/><span class='a2-ans'>✓ 正解：(C) Transfer the ticket to her sister by changing the guest name in the app before 5:00 p.m. on Sunday.</span>｜<span>Super-Saver 不可退費也不可改期，但允許「開演前至少 2 小時（即週日 17:00 前）」於 App 變更參加者姓名轉讓他人！D 選項 18:30 已超過 2 小時期限！</span></div></div>
+            </section>
+            
+            <section class="unit-block" id="u4">
+              <div class="u-head" style="background:#e0f2fe">
+                <span class="u-num">4</span>
+                <div>
+                  <div class="u-kicker">英語 A～A++・高鑑別混合文法壓軸</div>
+                  <h3>混合文法魔王：間接問句、感官使役被動、非限定關代</h3>
+                </div>
+                <span class="badge">A++ 單題必殺</span>
+              </div>
+              <div class="u-focus"><b>◎ 破題關鍵：</b>考 `Do you know if / whether...`（從句直述語序＋未來式可用 will！）、`be made to V`（被動還原 to！）、`has/have + O + p.p.`（東西被處理）、以及 `, which` 非限定用法（不可用 that！）。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ A++ 頂標武器</b><ul><li>超級陷阱對決：`if` 當「如果（條件副詞子句）」時，未來事用<b>現在簡單式</b>（`If it rains tomorrow, ...`）；但 `if` 當「是否（名詞子句）」時，未來事<b>照常使用未來式 will</b>（`I don't know if it will rain tomorrow.`）！</li><li>使役與感官動詞「被動還原 to」：主動 `Mom made me clean the room.` → 改被動 <b>I was made TO clean the room!</b>（`to` 必須立刻補回來！）</li><li>「找人把東西弄好」：`have / get + 物 + p.p.`（例：`I had my bike fixed yesterday.` 我的腳踏車被修好了，絕不選 `fix`！）</li><li>逗號後面的關係代名詞（非限定用法）：<b>絕對禁用 `that`！</b> 只能用 `, which`（指物或指前面整件事）或 `, who`（指人）！</li></ul></div>
+                <div class="col-box trap"><b>▲ 高階翻船雷區</b><ul><li>看到 `if ... tomorrow` 就條件反射選現在式 `rains`，沒發現這個 `if` 前面是 `Do you know / Ask him`（＝「是否」名詞子句，必須用 `will rain`！）</li><li>看到 `have` 就無腦選原形動詞，忘記受詞是「物（my hair / my watch）」時要用過去分詞 `p.p.`（`have my hair cut / have my watch repaired`）！</li><li>在間接問句裡忘記恢復「主詞＋動詞」直述語序（誤寫 `Do you know where does he live?` ✘ → `where he lives` ✔）！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] A++ 英語「四大文法核彈級陷阱」總覽</div><div class='mn-body'><b>if（如果）vs if（是否）</b>：如果(條件)→現在代未來；是否(名詞)→照用 will（Ask him if he will join us tomorrow.）<br/><b>be made / seen + TO V</b>：使役感官改被動，消失的 to 必須歸位！（He was seen to enter the room.）<br/><b>have + 人 + V vs 物 + p.p.</b>：受詞是人→原形；受詞是物→過去分詞（had my bike stolen / had Tom fix it）<br/><b>逗號後禁止 that！</b>：非限定關代只用 `, which` / `, who`（He won the prize, which surprised us.）</div><div class='mn-sticky'>▸ 看到 `if` 先翻譯成中文：「如果」不用 will，「是否」照用 will！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 特殊疑問詞當主詞的間接問句</div><div class='mn-body'><b>一般間接問句（須改回 S + V）</b>：Where does she live? → Do you know where she lives?；When did the train leave? → Tell me when the train left.；What is he doing? → I wonder what he is doing.<br/><b>疑問詞本身就是主詞（語序不變！）</b>：Who broke the vase? → Do you know who broke the vase?；What happened yesterday? → Tell me what happened yesterday.；Which bus goes to the zoo? → Ask him which bus goes to the zoo.</div><div class='mn-sticky'>▸ 檢查間接問句口訣：「先找主詞，再找動詞，不留多餘助動詞 do/does/did」！</div></div></div>
+              <div class="a2-wrap"><div class='a2-q'><b>★ A++ 壓軸題 1：</b>【A++ 雙重文法疊加】Tom passed the difficult piano exam on his very first try, _______ made his parents so proud that they couldn't stop smiling.<br/><span class='a2-ans'>✓ 正解：(C) which</span>｜<span>逗號後面為非限定關係子句，用來代替「前面整件事（Tom 第一次就通過困難鋼琴考）」，<b>絕對不可用 `that` 或 `what`</b>，唯一正解是 `which`！</span></div><div class='a2-q'><b>★ A++ 壓軸題 2：</b>【A++ 複合從句與主謂一致】Not only the captain but also the two younger players _______ practicing hard every morning since the new coach arrived.<br/><span class='a2-ans'>✓ 正解：(B) have been</span>｜<span>雙重考點：①`Not only A but also B` 動詞單複數看「較近的主詞 B（`the two younger players`，複數）」②後接 `since + 過去式` 必搭現在完成進行式 `have been + V-ing`！</span></div></div>
+            </section>
+            
+            <section class="unit-block" id="u5">
+              <div class="u-head" style="background:#e0f2fe">
+                <span class="u-num">5</span>
+                <div>
+                  <div class="u-kicker">英語 A～A++・一字多義與高階近義字辨析</div>
+                  <h3>1200 字延伸一字多義＆近義動詞精準辨析</h3>
+                </div>
+                <span class="badge">A++ 詞彙排雷</span>
+              </div>
+              <div class="u-focus"><b>◎ 破題關鍵：</b>考同一個熟悉單字在商業、新聞、科學語境下的第二、第三意思，以及極易混用的形近動詞三態（lie/lay、rise/raise、borrow/lend）。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ A++ 頂標武器</b><ul><li>會考十大『熟詞生義』神字：`run`（經營一家店／機器運轉）、`cover`（報導新聞／涵蓋範圍／支付費用）、`charge`（收費／充電／負責）、`matter`（要緊、有關係）、`treat`（款待請客／治療／對待）、`fine`（罰款！）、`save`（省下／拯救／儲存）、`book`（預訂房間機票）、`stand`（忍受：`can't stand`）、`work`（有效／運作正常！）</li><li>魔鬼三態配對：① `rise - rose - risen`（自己上升，不及物：The sun rises）vs `raise - raised - raised`（舉起／募款／養育，及物：raise hands / raise money / raise kids）</li><li>魔鬼三態配對②：`lie - lay - lain`（躺／位於）vs `lie - lied - lied`（說謊）vs `lay - laid - laid`（放置／下蛋）！</li></ul></div>
+                <div class="col-box trap"><b>▲ 高階翻船雷區</b><ul><li>看到 `The medicine didn't work.` 以為藥去上班（`work`＝產生效果、管用！）</li><li>看到 `He was fined $1,000 for speeding.` 以為他身體很好（`fine` 當動詞＝處以罰款！）</li><li>把 `The sun raised in the east` 當對的（太陽自己升起是不及物 `rose`，不能用 `raised`！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 會考 A++「八大熟詞生義」速查表</div><div class='mn-body'><b>run / work</b>：run＝經營、運行｜work＝有效、奏效（run a café / This plan works!）<br/><b>charge / fine</b>：charge＝收費、充電｜fine(v.)＝罰款（free of charge(免費) / fined $600）<br/><b>cover / save</b>：cover＝涵蓋、報導｜save＝省去、存檔（cover the news / save time）<br/><b>stand / treat</b>：stand＝忍受｜treat＝對待、治療、請客（can't stand noise / My treat!(我請客)）</div><div class='mn-sticky'>▸ 讀閱讀測驗發現「原意套進去怪怪的」→ 立刻啟動『熟詞生義』雷達！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 形近高難度動詞對決表</div><div class='mn-body'><b>不及物（自己發生，無受詞）</b>：rise – rose – risen（上升、漲起）；lie – lay – lain（躺、位於）；happen / take place（發生，絕無被動！）<br/><b>及物（對某物做動作，必接受詞）</b>：raise – raised – raised（舉起、養育、募款）；lay – laid – laid（放置、產卵下蛋）；affect（v. 影響）vs effect（n. 效果）</div><div class='mn-sticky'>▸ 看到空格後面馬上接名詞受詞 → 立刻選及物動詞（raise / lay）！</div></div></div>
+              <div class="a2-wrap"><div class='a2-q'><b>★ A++ 壓軸題 1：</b>【A++ 熟詞生義四選一】Read: "Grandpa has <b>run</b> this small noodle stand for forty years. Even though his hands shake a little now, he can't <b>stand</b> the thought of closing it." What do <b>run</b> and <b>stand</b> mean here?<br/><span class='a2-ans'>✓ 正解：(B) manage / operate a business; tolerate / bear</span>｜<span>`run a stand`＝經營攤位；`can't stand`＝無法忍受！一題雙考熟詞生義，精準直擊 A++！</span></div><div class='a2-q'><b>★ A++ 壓軸題 2：</b>【A++ 魔鬼三態】Exhausted after the marathon, Eric _______ down on the grass for an hour while his coach _______ a cold towel gently on his forehead.<br/><span class='a2-ans'>✓ 正解：(B) lay; laid</span>｜<span>Eric 自己「躺下（lie-lay-lain）」過去式為 `lay`；教練把冰毛巾「放在（lay-laid-laid）」他額頭（有受詞 `a cold towel`）過去式為 `laid`！</span></div></div>
+            </section>
+            
+            <section class="unit-block" id="u6">
+              <div class="u-head" style="background:#e0f2fe">
+                <span class="u-num">6</span>
+                <div>
+                  <div class="u-kicker">英語 A～A++・♪ 英語聽力壓軸語音實戰</div>
+                  <h3>♪ 英聽滿分壓軸：反轉改口、數字運算與弦外之音（附語音播音！）</h3>
+                </div>
+                <span class="badge">♪ 內建真人語音模擬</span>
+              </div>
+              <div class="u-focus"><b>◎ 破題關鍵：</b>訓練「不看文字稿、純靠耳朵聽兩遍」抓出：①先提議 A→改 B→最後折衷 C ②打折／找零／提前到達時間計算 ③委婉拒絕（例：`I'd love to, but...` / `Maybe next time`）。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ A++ 頂標武器</b><ul><li>聽力最高頻「委婉拒絕密碼」：`I'd love to, but...`、`I wish I could, ...`、`I'm afraid I'm tied up.`、`Let's take a rain check.` → 全部代表 <b>「不能去 / 拒絕！」</b></li><li>時間與價錢「邊聽邊寫速記」：聽到 `originally 4:00, pushed back 30 mins, arrive 15 mins early` → 立刻心算 4:00 + 30m = 4:30 開演，提早 15 分集合＝<b>4:15</b>！</li><li>弦外之音（Implied Meaning）：男問「Did you enjoy the movie?」女答「Well, the popcorn was great.」→ 言下之意：<b>電影很無聊／不喜歡這部電影</b>！</li></ul></div>
+                <div class="col-box trap"><b>▲ 高階翻船雷區</b><ul><li>聽到第一個時間或價錢就秒選，忽略第二句 `Wait, it's Tuesday, so it's half off!` 或 `Let's push it back half an hour.`</li><li>把 `a quarter to seven`（6:45）聽成 `7:15`（a quarter past seven）！</li><li>聽到 `Not at all` / `Go right ahead` 回覆 `Would you mind if...?` 時誤以為對方拒絕（其實是「完全不介意，請便！」）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] ♪ 英聽 A++「四大反轉訊號詞」</div><div class='mn-body'><b>臨時改口</b>：Wait / Actually / On second thought（後面說的才是最終決定！）<br/><b>委婉拒絕</b>：I'd love to, but... / I wish I could...（代表無法參加（NO!））<br/><b>時間加減</b>：moved up(提前) / pushed back(延後)（a quarter to 8 ＝ 7:45）<br/><b>禮貌反諷</b>：At least the snacks were nice...（避談主體改誇配角＝主體很糟！）</div><div class='mn-sticky'>▸ 英聽壓軸心法：用本頁「♪ 播放模擬錄音」先閉眼聽兩遍再選，答完再展開原文核對！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 易混口語問答「反直覺回答」清單</div><div class='mn-body'><b>聽起來像拒絕，其實是「好／可以！」</b>：Would you mind opening the door? → Not at all!（完全不介意＝幫你開！）；Do you mind if I sit here? → Of course not. Go ahead!（請坐！）；Can't complain!（沒啥好抱怨的＝過得挺不錯！）<br/><b>聽起來像答應，其實是「不行／委婉拒絕」</b>：Sounds great, but my hands are full this weekend.（週末忙翻去不了）；I'm afraid I'll have to pass this time.（這次只好先跳過）；It's not really my cup of tea.（這不是我的菜＝不喜歡）</div><div class='mn-sticky'>▸ 否定疑問句（Isn't he...?）口訣：「事實對就 Yes，事實錯就 No！」</div></div></div>
+              <div class="a2-wrap"><div class='a2-q'><b>★ A++ 壓軸題 1：</b>♪【A++ 弦外之音】What can we infer from the conversation?<br/><span class='a2-ans'>✓ 正解：(B) The woman found the movie too long and boring, so the man decided not to pay for a theater ticket.</span>｜<span>女方說「下半場至少看了五次手錶（checked my watch five times）」＝暗示電影拖戲無聊；男方笑回「懂了，那我等免費上線再看」，推知他決定不花錢進戲院！</span></div><div class='a2-q'><b>★ A++ 壓軸題 2：</b>♪【A++ 多重條件排除】Which movie and showtime did the man finally choose?<br/><span class='a2-ans'>✓ 正解：(C) Forest Runner at 7:15 p.m.</span>｜<span>多層條件推理：Ocean Dreams 7:00 售完；8:30 場次片長 2 小時看到 10:30 會趕不上 9:45 火車；故最後改選 `Forest Runner at 7:15 p.m.`（片長 90 分鐘，8:45 散場剛好趕得上火車）！</span></div></div>
+            </section>
+            
+
+<script>
+(function() {
+  const input = document.getElementById("readerSearch");
+  const cntEl = document.getElementById("readerCount");
+  const blocks = Array.from(document.querySelectorAll("section.unit-block, section.sec-card"));
+  if (input && blocks.length) {
+    input.addEventListener("input", () => {
+      const kw = input.value.trim().toLowerCase();
+      let shown = 0;
+      blocks.forEach((el) => {
+        const hit = !kw || el.textContent.toLowerCase().includes(kw);
+        el.classList.toggle("hidden-by-filter", !hit);
+        if (hit) shown++;
+      });
+      if (cntEl) cntEl.textContent = kw ? `找到 ${shown} 節` : "";
+    });
+  }
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("../sw.js").catch(() => {});
+  }
+})();
+</script>
+
+</body>
+</html>

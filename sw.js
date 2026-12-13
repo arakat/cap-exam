@@ -1,10 +1,13 @@
 /* 國中會考雙館互動網 Service Worker v3.0 — 專為 iPhone / iPad 主畫面 App 秒開加速設計 */
-const CACHE_NAME = "cap-exam-v3-0";
+const CACHE_NAME = "cap-exam-v3-2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./standard.html",
   "./elite.html",
+  "./readers/cap_formula_math.html",
+  "./readers/cap_formula_physchem.html",
+  "./readers/cap_grammar_english.html",
   "./manifest.json",
   "./apple-touch-icon.png",
 ];
@@ -40,8 +43,21 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // PDF 手冊較大：走網路優先，不佔預載頻寬
+  // 輕量化 PDF 手冊：讀過一次自動快取進本機，下次 0 秒秒開（背景仍會自動檢查更新）
   if (url.pathname.endsWith(".pdf")) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then((cache) =>
+        cache.match(req).then((cached) => {
+          const netFetch = fetch(req)
+            .then((res) => {
+              if (res && res.ok) cache.put(req, res.clone());
+              return res;
+            })
+            .catch(() => cached);
+          return cached || netFetch;
+        })
+      )
+    );
     return;
   }
 

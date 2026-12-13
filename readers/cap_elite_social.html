@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>國中會考 A～A++ 精熟壓軸破題手冊｜社會科（6 專題）</title>
+<style>
+@page { size: A4; margin: 13mm 11mm; }
+body {
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  color: #0f172a; font-size: 10.5px; line-height: 1.5; margin: 0;
+}
+.cover {
+  background: #1e1b4b;
+  color: #fff; padding: 20px 22px; border-radius: 14px; border: 2.5px solid #0f172a; margin-bottom: 12px;
+}
+.cover h1 { margin: 0 0 6px; font-size: 21px; color: #fcd34d; }
+.cover p { margin: 0; font-size: 11.8px; color: #f8fafc; }
+.toc-box {
+  border: 2px solid #0f172a; border-radius: 12px; padding: 11px 14px;
+  background: #fffdf6; margin-bottom: 14px; break-inside: avoid;
+}
+.toc-box h2 { margin: 0 0 8px; font-size: 13.5px; color: #be123c; }
+.toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 12px; }
+.toc-item { display: flex; align-items: center; gap: 6px; font-size: 10.2px; padding: 2px 0; border-bottom: 1px dashed #e2e8f0; }
+.toc-num {
+  background: #fcd34d; color: #0f172a; font-weight: 900; padding: 1px 5px;
+  border-radius: 5px; border: 1px solid #0f172a; flex-shrink: 0; font-size: 9.5px;
+}
+.toc-title { font-weight: 800; color: #0f172a; }
+.toc-grp { margin-left: auto; font-size: 9px; color: #be123c; font-weight: 800; flex-shrink: 0; }
+.unit-block {
+  border: 1.8px solid #0f172a; border-radius: 12px; overflow: hidden;
+  margin-bottom: 11px; background: #fffef9; break-inside: avoid;
+}
+.u-head { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1.5px solid #0f172a; }
+.u-num {
+  width: 26px; height: 26px; border-radius: 8px; border: 1.8px solid #0f172a;
+  background: #fcd34d; display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 13px; flex-shrink: 0;
+}
+.u-kicker { font-size: 9.5px; font-weight: 800; color: #475569; }
+.u-head h3 { margin: 0; font-size: 14px; font-weight: 900; }
+.badge {
+  margin-left: auto; font-size: 9.5px; font-weight: 900; padding: 2px 8px;
+  border-radius: 99px; border: 1.2px solid #9f1239; background: #ffe4e6; color: #9f1239;
+}
+.u-focus { margin: 7px 11px 6px; font-size: 10.5px; background: #eff6ff; padding: 5px 8px; border-radius: 6px; }
+.two-col { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; margin: 0 11px 7px; }
+.col-box { border-radius: 8px; padding: 6px 8px; border: 1.2px solid #cbd5e1; }
+.col-box.ok { background: #f0fdf4; border-color: #86efac; }
+.col-box.trap { background: #fff1f2; border-color: #fda4af; color: #881337; }
+.col-box ul { margin: 3px 0 0; padding-left: 14px; }
+.col-box li { margin-bottom: 2px; }
+.notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 11px 7px; }
+.mini-note {
+  background-color: #fffdf4;
+  border: 1.2px solid #94a3b8; border-left: 3.5px solid #be123c; border-radius: 8px; padding: 6px 8px;
+}
+.mn-title { font-weight: 900; font-size: 10.5px; margin-bottom: 3px; color: #be123c; }
+.mn-body { font-size: 9.8px; color: #334155; }
+.mn-sticky { margin-top: 4px; font-size: 9.5px; font-weight: 800; background: #fef08a; padding: 2px 6px; border-radius: 4px; display: inline-block; }
+.a2-wrap { margin: 0 11px 9px; display: flex; flex-direction: column; gap: 5px; }
+.a2-q {
+  background: #fffbeb; border: 1.2px solid #f59e0b; border-left: 4px solid #be123c;
+  border-radius: 6px; padding: 5px 8px; font-size: 9.8px;
+}
+.a2-ans { color: #15803d; font-weight: 900; }
+
+/* === 極速手機／iPad 閱讀最佳化 === */
+html { scroll-behavior: smooth; }
+body {
+  max-width: 960px;
+  margin: 0 auto !important;
+  padding: 66px 14px 48px !important;
+  background: #edf4fb;
+  font-size: 14.5px !important;
+  line-height: 1.68 !important;
+  -webkit-text-size-adjust: 100%;
+}
+.reader-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 999;
+  background: rgba(15, 23, 42, 0.96);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  padding: max(8px, env(safe-area-inset-top)) 12px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-bottom: 2px solid #0284c7;
+}
+.reader-bar a, .reader-bar button {
+  flex-shrink: 0;
+  white-space: nowrap;
+  border: 1.5px solid #334155;
+  background: #1e293b;
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.reader-bar .r-home { background: #fde68a; color: #0f172a; border-color: #0f172a; }
+.reader-bar .r-pdf { background: #0284c7; color: #fff; border-color: #38bdf8; }
+.reader-search {
+  flex: 1 1 130px;
+  min-width: 110px;
+  max-width: 240px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #64748b;
+  background: #fff;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 700;
+  outline: none;
+}
+.toc-item-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 4px;
+  border-bottom: 1px dashed #cbd5e1;
+  border-radius: 6px;
+}
+.toc-item-link:active, .toc-item-link:hover { background: #fef9c3; }
+.u-head h3 { font-size: 17px !important; }
+.u-meta, .u-kicker { font-size: 12.5px !important; }
+.u-focus, .col-box, .mn-title, .mn-body, .a2-q, .f-title, .f-note, table.ref-tbl { font-size: 13.5px !important; }
+.f-eq { font-size: 13.5px !important; padding: 5px 9px !important; word-break: break-word; }
+.mn-sticky, .badge, .sec-tag { font-size: 12px !important; }
+.sec-head { font-size: 15.5px !important; }
+.toc-item, .toc-item-link { font-size: 13px !important; }
+.verb-grid { font-size: 12.5px !important; }
+.unit-block, .sec-card { scroll-margin-top: 72px; }
+.hidden-by-filter { display: none !important; }
+
+@media (max-width: 720px) {
+  .toc-grid, .two-col, .notes-grid, .f-grid { grid-template-columns: 1fr !important; }
+  .verb-grid { grid-template-columns: 1fr 1fr !important; }
+  .cover h1 { font-size: 19px !important; }
+  .cover p { font-size: 13px !important; }
+}
+@media (max-width: 440px) {
+  .verb-grid { grid-template-columns: 1fr !important; }
+}
+@media print {
+  .reader-bar { display: none !important; }
+  body { max-width: none !important; padding: 0 !important; background: #fff !important; font-size: 10.6px !important; line-height: 1.5 !important; }
+  .toc-grid, .two-col, .notes-grid, .f-grid { grid-template-columns: 1fr 1fr !important; }
+}
+
+</style>
+</head>
+<body>
+<div class="reader-bar">
+  <a class="r-home" href="../index.html">⬅️ 雙館首頁</a>
+  <input id="readerSearch" class="reader-search" type="search" placeholder="🔍 頁內快搜公式／單元..." />
+  <span id="readerCount" style="font-size:12px;color:#fde68a;font-weight:800;flex-shrink:0"></span>
+  <button type="button" onclick="window.print()">🖨️ 列印</button>
+  <a class="r-pdf" href="../handbooks/cap_elite_social.pdf" target="_blank">📥 下載 PDF</a>
+</div>
+
+  <div class="cover">
+    <h1>★ 國中會考 A～A++ 精熟壓軸破題手冊｜[社] 社會科（6 大壓軸專題）</h1>
+    <p>108 課綱滿級分衝刺極速輕量分科專冊・包含 A++ 頂標武器、高階翻船雷區、精選筆記與壓軸題詳解</p>
+  </div>
+  <div class="toc-box">
+    <h2>■ 社會科 6 大壓軸專題目錄</h2>
+    <div class="toc-grid"><a class="toc-item-link" href="#u1"><span class='toc-num'>01</span><span class='toc-title'>臺灣史壓軸：雙史料年代定錨、開港經濟轉折與日治三期統治</span><span class='toc-grp'>A++ 歷史核心</span></a><a class="toc-item-link" href="#u2"><span class='toc-num'>02</span><span class='toc-title'>中世史壓軸：地理大發現物種交換、工業帝國主義與冷戰格局</span><span class='toc-grp'>A++ 跨區史觀</span></a><a class="toc-item-link" href="#u3"><span class='toc-num'>03</span><span class='toc-title'>地理自然壓軸：等高線山谷山脊、氣候圖秒辨與焚風洋流</span><span class='toc-grp'>A++ 地理必殺</span></a><a class="toc-item-link" href="#u4"><span class='toc-num'>04</span><span class='toc-title'>人文地理壓軸：人口金字塔扶養比精算、工業區位與跨國分工</span><span class='toc-grp'>A++ 地理數據</span></a><a class="toc-item-link" href="#u5"><span class='toc-num'>05</span><span class='toc-title'>公民法律壓軸：民刑行政三責精判、救濟路徑與少年事件</span><span class='toc-grp'>A++ 法律實戰</span></a><a class="toc-item-link" href="#u6"><span class='toc-num'>06</span><span class='toc-title'>公民經濟壓軸：比較利益精算、供需雙移位與匯率進出口</span><span class='toc-grp'>A++ 經濟計算魔王</span></a></div>
+  </div>
+  
+            <section class="unit-block" id="u1">
+              <div class="u-head" style="background:#ffedd5">
+                <span class="u-num">1</span>
+                <div>
+                  <div class="u-kicker">社會 A～A++・臺灣史雙史料與跨時期政策比較</div>
+                  <h3>臺灣史壓軸：雙史料年代定錨、開港經濟轉折與日治三期統治</h3>
+                </div>
+                <span class="badge">A++ 歷史核心</span>
+              </div>
+              <div class="u-focus"><b>◎ 破題關鍵：</b>考「荷西（鹿皮／蔗糖／大員）→ 鄭氏（軍屯／反清／海禁走私）→ 清初（渡台禁令／郊商／一府二鹿三艋舺）→ 清末開港（淡水茶樟腦／打狗糖／經濟重心北移！）→ 日治三期（兒玉後藤／總督專制／林獻堂議會請願／皇民化戰時體制）」！</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ A++ 頂標武器</b><ul><li>臺灣經濟重心「南→北」大翻轉分水嶺：<b>1860 年開港通商</b>！開港前以南部稻米、蔗糖銷中國大陸（郊商）為主；開港後<b>茶葉、樟腦</b>暴紅且主產於中北部丘陵，由<b>淡水</b>出口（透過洋行直銷歐美！），促使臺北稻埕崛起、1885 建省後政經重心正式北移！</li><li>日治時期三大統治階段定錨密碼：①<b>1895–1919 初期（無方針／鎮壓＋基礎建設）</b>：六三法、保甲壯丁團、兒玉源太郎＆後藤新平（土地林野調查、專賣局、縱貫鐵路、嘉南大圳籌建）②<b>1919–1937 內地延長主義（同化＋文官總督）</b>：受一戰民族自決浪潮影響，改派首任文官總督田健治郎、放寬台日共學，同時林獻堂、蔣渭水發起<b>臺灣文化協會</b>與<b>臺灣議會設置請願運動</b>！③<b>1937–1945 皇民化時期（中日戰爭爆發！）</b>：改日本姓名、說國語（日語）家庭、參拜神社、志願兵與徵兵、推動南進基地工業化（日月潭水力發電！）</li><li>戰後土地改革三步驟（1949–1953）：①三七五減租（減佃農負擔）②公地放領（公有地低價賣農民）③耕者有其田（徵收地主超額田地，給四大公營公司股票補償 → 促成地主轉資本家＋自耕農大增！）</li></ul></div>
+                <div class="col-box trap"><b>▲ 高階翻船雷區</b><ul><li>看到「洋行、買辦、茶葉銷歐美」，誤以為是荷蘭時期或日治時期（大錯！那是 <b>1860 清末開港通商</b>的招牌特徵！荷蘭時期是『荷蘭東印度公司 VOC』賣鹿皮、蔗糖，當時還沒種茶葉！）</li><li>把「嘉南大圳（八田與一，1930 完工）」跟「曹公圳（清領鳳山，1837）」或「八堡圳（清領彰化，施世榜）」的年代搞混！</li><li>以為臺灣文化協會（1921）主張武裝抗日（錯！1915 西來庵事件後武裝抗日告終，1920 年代改走「非武裝、體制內合法請願與文化啟蒙」路線！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 臺灣史「六大時期商品＆地名」快速定錨表</div><div class='mn-body'><b>荷西（1624–1662）</b>：鹿皮、蔗糖、大員、熱蘭遮城、新港文書（VOC 東印度公司、郭懷一事件）<br/><b>鄭氏（1662–1683）</b>：承天府、軍屯(左營/新營)、孔廟、走私南洋（對抗清朝海禁政策）<br/><b>清初（1683–1860）</b>：渡台禁令、郊商、八堡圳、械鬥、一府二鹿三艋舺（稻米蔗糖銷中國大陸）<br/><b>清末開港（1860–1895）</b>：洋行、買辦、茶/樟腦/糖、馬偕/巴克禮、劉銘傳鐵路（經濟重心北移臺北！）</div><div class='mn-sticky'>▸ 看到『茶葉／樟腦／洋行』＝ 必為 1860 清末開港以後！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 日治時期「三階段統治轉折」因果鏈</div><div class='mn-body'><b>初期（武官專制＋近代基礎建設）</b>：六三法鎮壓武裝抗日＋土地人口調查、專賣制度、縱貫鐵路完成財政獨立<br/><b>內地延長（文官總督＋非武裝政治社會運動）</b>：一戰後民族自決浪潮 → 改柔懷同化；林獻堂／蔣渭水發起議會請願與文化協會<br/><b>皇民化（戰時總動員＋南進工業化）</b>：中日戰爭爆發 → 強迫改姓名、說日語、拜神社、徵兵＋日月潭水力發電軍需工業</div><div class='mn-sticky'>▸ 1915 西來庵（最後漢人武裝抗日）→ 1921 文化協會（非武裝啟蒙）！</div></div></div>
+              <div class="a2-wrap"><div class='a2-q'><b>★ A++ 壓軸題 1：</b>【A++ 跨時期政策對比】清領末期劉銘傳（1885–1891）與日治前期兒玉源太郎／後藤新平（1898–1906）在臺灣都曾大力推行「清賦（土地丈量調查）」與「興建鐵路」。關於兩者推行背景與結果的比較，下列何者最精準？<br/><span class='a2-ans'>✓ 正解：(A) 兩者清丈土地皆為掌握隱田、增加政府財政稅收；劉銘傳受限經費與地方阻撓僅建成基隆至新竹段，日治時期則憑藉國家強權完成全島縱貫鐵路並使臺灣財政獨立</span>｜<span>極具深度歷史比較！兩者背後財政動機相通（清查隱田增稅＋現代交通強化統治），差別在執行力與完成度：劉銘傳僅通基隆—臺北—新竹（後由邵友濂停工），日治總督府則完成基隆—高雄縱貫鐵路並結合土地林野調查與專賣達成財政自給！</span></div><div class='a2-q'><b>★ A++ 壓軸題 2：</b>【A++ 戰後臺灣政經演變定錨】小華翻閱外公的舊相簿，看到四張不同年代的生活照：①港口滿載洋菇罐頭與紡織品準備銷往美國（加工出口區剪綵）；②十項建設高速公路通車典禮；③報紙頭版寫著『解除戒嚴、開放黨禁報禁』；④新竹科學園區半導體晶圓廠落成。請問這四張照片依時間先後排序，下列何者正確？<br/><span class='a2-ans'>✓ 正解：(A) ① → ② → ④ → ③</span>｜<span>超細膩年代定錨！①1960 年代出口導向（1966 高雄加工出口區成立）；②1970 年代十大建設（1974–1979，中山高 1978 全線通車）；④<b>1980 年</b>新竹科學園區成立（產業升級高科技！）；③<b>1987 年</b>解除戒嚴！故精確順序為 ①(1966) → ②(1978) → ④(1980) → ③(1987)！</span></div></div>
+            </section>
+            
+            <section class="unit-block" id="u2">
+              <div class="u-head" style="background:#ffedd5">
+                <span class="u-num">2</span>
+                <div>
+                  <div class="u-kicker">社會 A～A++・世界史與中國史因果推演</div>
+                  <h3>中世史壓軸：地理大發現物種交換、工業帝國主義與冷戰格局</h3>
+                </div>
+                <span class="badge">A++ 跨區史觀</span>
+              </div>
+              <div class="u-focus"><b>◎ 破題關鍵：</b>考「哥倫布大交換（歐亞馬匹／天花➜美洲；美洲白銀／玉米／馬鈴薯／番薯➜歐亞）」、「歐洲 19 世紀工業革命→新帝國主義瓜分亞非」、「一戰凡爾賽條約→二戰→冷戰（馬歇爾計畫／北約 vs 華約）」。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ A++ 頂標武器</b><ul><li>16 世紀「哥倫布大交換」全球連鎖：①美洲高產耐旱作物（<b>玉米、番薯、馬鈴薯、番茄、辣椒</b>）傳入中國明清與歐洲 → 荒山丘陵也能種糧 → 引爆「<b>清代人口暴增（破 3～4 億）</b>」與歐洲人口起飛！②美洲大量白銀流入中國 → 促成明朝「<b>一條鞭法（銀兩納稅）</b>」普及！③歐洲病菌（天花）卻造成美洲原住民大量死亡 → 歐洲人改從非洲販運黑奴形成「<b>三角貿易</b>」！</li><li>中國近代四階段救亡圖存（由淺入深！）：①<b>器物（自強運動，1861–1894）</b>：師夷長技以制夷，甲午戰敗宣告失敗 ②<b>制度（戊戌變法 1898 君主立憲 → 辛亥革命 1911 民主共和）</b> ③<b>思想文化（新文化運動 1915：民主與科學、白話文運動！）</b></li><li>冷戰兩大陣營（1947–1991）：美國為首「資本主義民主陣營」（杜魯門主義圍堵＋<b>馬歇爾計畫</b>經濟援歐＋<b>北大西洋公約組織 NATO</b>）vs 蘇聯為首「共產陣營」（<b>華沙公約組織</b>）！韓戰（1950）爆發讓美國派第七艦隊協防臺灣海峽並提供美援，徹底改變臺灣命運！</li></ul></div>
+                <div class="col-box trap"><b>▲ 高階翻船雷區</b><ul><li>以為「番薯、玉米、辣椒」是漢代張騫通西域傳進中國的（大錯！張騫傳來的是葡萄、苜蓿、胡蘿蔔、石榴等西域作物；番薯／玉米／辣椒／花生／馬鈴薯全是 <b>16 世紀地理大發現（明末）</b> 才從美洲傳來的！）</li><li>把「文藝復興（強調人文主義、現世享受）」跟「啟蒙運動（18 世紀強調理性、三權分立、天賦人權）」混淆！</li><li>以為一戰後成立的「國際聯盟」成功阻止了二戰（錯！國聯因美國未加入且缺乏武力制裁而無力阻止德、義、日侵略；二戰後才改組成立具安理會的「聯合國」！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 全球史「三大連鎖蝴蝶效應」思維圖</div><div class='mn-body'><b>美洲白銀＆作物 → 改寫明清中國</b>：番薯玉米救荒養活 4 億人；美洲白銀流入支撐一條鞭法銀本位！<br/><b>歐洲工業革命 → 新帝國主義瓜分亞非</b>：急需「原料＋傾銷市場＋投資地」→ 鴉片戰爭開門＋1884 柏林會議瓜分非洲<br/><b>1929 經濟大恐慌 → 法西斯崛起 → 二戰 → 冷戰</b>：德義極權擴張引爆二戰 → 戰後美蘇兩極對立＋亞非殖民地獨立潮！</div><div class='mn-sticky'>▸ 看到『白銀／番薯／天花／黑奴』＝ 16 世紀地理大發現！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 西方三大思想解放運動秒辨表</div><div class='mn-body'><b>文藝復興（14–16C 義大利）</b>：人文主義（肯定人與現世價值）（達文西、米開朗基羅、莎士比亞（繪畫文學起飛））<br/><b>宗教改革（16C 德意志）</b>：馬丁路德反贖罪券、因信稱義（打破羅馬教廷獨大，誕生基督新教！）<br/><b>科學革命（16–17C）</b>：實驗＋數學推理（日心說、萬有引力）（哥白尼、伽利略、牛頓）<br/><b>啟蒙運動（17–18C 法英）</b>：理性、天賦人權、三權分立、主權在民（洛克、孟德斯鳩、盧梭 → 催生美國獨立與法國大革命！）</div><div class='mn-sticky'>▸ 文藝(美與人) → 宗教(破教會) → 科學(求自然律) → 啟蒙(爭人權憲政)！</div></div></div>
+              <div class="a2-wrap"><div class='a2-q'><b>★ A++ 壓軸題 1：</b>【A++ 古代制度變遷比較】比較中國歷史上「漢代察舉制」「魏晉南北朝九品官人法」與「隋唐至明清科舉制度」三種選才制度對社會階級流動的影響，下列哪一項分析最精準？<br/><span class='a2-ans'>✓ 正解：(A) 九品官人法造成「上品無寒門，下品無勢族」的世族壟斷；隋唐以後科舉改以公開考試取才，大幅打破門第限制並促進寒門子弟的垂直社會流動</span>｜<span>選官演變核心脈絡：漢察舉（看孝廉德行，漸被豪強把持）→ 魏晉九品官人法（演變為只看門第家世，世族壟斷）→ 隋唐科舉（公開考試不問家世，開啟寒門士子向上流動大門）！</span></div><div class='a2-q'><b>★ A++ 壓軸題 2：</b>【A++ 二戰後冷戰連動】1947 年美國推出「馬歇爾計畫」提供西歐鉅額經濟重建援助，1949 年成立北大西洋公約組織（NATO）；1950 年代又與日本、南韓、中華民國（臺灣）簽署共同防禦條約。這些橫跨歐亞兩洲的外交行動，共同服務於美國在冷戰時期的哪一項核心戰略？<br/><span class='a2-ans'>✓ 正解：(B) 圍堵政策（Containment：透過經濟援助與區域軍事同盟，防止蘇聯與共產勢力向外擴張）</span>｜<span>從西歐馬歇爾計畫／北約，到東亞韓戰協防與中美共同防禦條約，全都是冷戰時期「圍堵政策（防止骨牌效應赤化）」的全球布局！</span></div></div>
+            </section>
+            
+            <section class="unit-block" id="u3">
+              <div class="u-head" style="background:#ffedd5">
+                <span class="u-num">3</span>
+                <div>
+                  <div class="u-kicker">社會 A～A++・等高線地形、氣候圖與洋流季風疊圖</div>
+                  <h3>地理自然壓軸：等高線山谷山脊、氣候圖秒辨與焚風洋流</h3>
+                </div>
+                <span class="badge">A++ 地理必殺</span>
+              </div>
+              <div class="u-focus"><b>◎ 破題關鍵：</b>考等高線「凸向高處＝山谷（有河流！）、凸向低處＝山脊（分水嶺！）」、溫雨圖「看最高溫月份分南北半球（1月高＝南半球！）＋看雨季與高溫是否同期（夏乾冬雨＝地中海！）」。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ A++ 頂標武器</b><ul><li>等高線地形「四句秒殺口訣」：①「<b>密陡疏緩</b>」（等高線越密坡越陡、水流速越快！）②「<b>凸高為谷（有河）、凸低為脊（分水嶺）</b>」（河流一定流在山谷，且流向永遠與 V 字尖端指向<b>相反</b>，往低處流！）③「<b>水庫壩址</b>」選口袋形盆地的<b>狹窄出口（峽谷處）</b>（工程省、蓄水大！）④「<b>高度落差與氣溫</b>」：每上升 1,000 公尺氣溫下降約 <b>6°C</b>！</li><li>陌生氣候圖「三步鎖定法」（10 秒秒殺全世界氣候！）：
+• <b>第一步：看溫度曲線形狀分南北半球</b> → 7 月最高溫＝<b>北半球</b>；1 月最高溫（7 月最低谷！）＝<b>南半球</b>（如澳洲雪梨、開普敦、智利聖地牙哥！）
+• <b>第二步：看最冷月均溫分熱／溫／寒帶</b> → 全年 > 18°C＝熱帶；最冷月 0°C～18°C＝副熱帶／溫帶海洋／地中海；最冷月 < 0°C＝溫帶大陸／溫帶季風！
+• <b>第三步：看降水季節（最關鍵！）</b> → 「<b>夏乾冬雨（雨溫曲線剛好反向！）</b>」＝ <b>地中海型氣候</b>（唯一夏乾冬雨，超好認！）；「<b>全年均勻有雨、年溫差小</b>」＝ <b>溫帶海洋性氣候</b>（西風＋暖流：西歐、紐西蘭！）；「<b>夏雨冬乾（雨溫同向）</b>」＝ <b>季風氣候／熱帶莽原</b>！</li><li>迎風坡降雨 vs 背風坡焚風：暖濕氣流遇山爬升冷卻降雨（迎風坡，每上升 1 km 降 6°C）→ 越過山頂成乾空氣下沉增溫（背風坡，每下降 1 km 升 <b>10°C</b>！）→ 形成高溫乾燥「<b>焚風</b>」（例：颱風過中央山脈在臺東大武吹焚風）！</li></ul></div>
+                <div class="col-box trap"><b>▲ 高階翻船雷區</b><ul><li>看到氣候圖「7 月雨量超高、1 月極乾且 1 月氣溫高達 25°C、7 月降到 12°C」，誤選夏雨冬乾季風（大錯特錯！1 月最熱＝<b>南半球</b>，所以 7 月是它的『冬天』！這是<b>南半球的地中海型氣候</b>，例：南非開普敦、澳洲伯斯！）</li><li>等高線看到 V 字尖端指向北方高處，就誤以為河流向北流（錯！水往低處流，V 尖指高處＝上游在北，河流其實是<b>由北向南流</b>！）</li><li>看到高緯度西岸港口（如挪威卑爾根 60°N）冬天竟然不結冰，忘了是「<b>北大西洋暖流＋西風</b>」的功勞！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 陌生氣候圖「3 秒 100% 鎖定」判讀決策樹</div><div class='mn-body'><b>先看溫度曲線：拱形(7月高)=北半球｜U 形(1月高)=南半球！</b>：先確認哪個月才是當地「夏天」跟「冬天」！<br/><b>看「雨溫是否反向」→ 夏乾冬雨＝唯一地中海型！</b>：夏天高溫少雨（副熱帶高壓）、冬天溫和多雨（西風移入）<br/><b>若全年有雨且年溫差小＝溫帶海洋；全年高溫多雨＝熱帶雨林</b>：夏雨冬乾則看最冷月：>18°C 熱帶季風/莽原；0–18°C 副熱帶季風；<0°C 溫帶季風！</div><div class='mn-sticky'>▸ 第一步永遠先定「南北半球（看 1 月還是 7 月熱）」！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 等高線地形「五大必考建築選址」規則</div><div class='mn-body'><b>水庫壩址</b>：盆地出口最狹窄的峽谷處（施工成本最低、上游蓄水庫容最大）<br/><b>露營區／聚落</b>：地勢平坦開闊（線稀疏）、近河但高於洪水位（✘ 絕不可紮營在狹窄山谷河床（防暴洪土石流！））<br/><b>瞭望台／基地台</b>：山頂或高處山脊（線凸低），無更高山頭遮擋（兩點間若有更高凸起＝「不可通視」！）<br/><b>登山步道</b>：老少咸宜選「等高線稀疏（緩坡）」或之字盤山（溯溪攀岩才選山谷與陡崖！）</div><div class='mn-sticky'>▸ 「凸高為谷（河）、凸低為脊（嶺）、密陡疏緩」</div></div></div>
+              <div class="a2-wrap"><div class='a2-q'><b>★ A++ 壓軸題 1：</b>【A++ 洋流與氣候異常】南美洲西岸秘魯沿海（約 10°S）明明緯度很低、緊鄰太平洋，為何氣候卻極度乾燥形成世界最乾的阿塔卡馬沙漠，同時外海又擁有世界級豐富漁場？<br/><span class='a2-ans'>✓ 正解：(A) 沿岸有強勁的「秘魯涼流（寒流）」流經使空氣下冷上暖不易對流成雨（沿海起霧卻無雨），同時深層冷海水湧升帶上大量營養鹽滋養浮游生物與魚群！</span>｜<span>秘魯涼流（寒流）雙重地理效應：降溫減濕（使熱帶沿海沙漠化）＋湧升流帶上底層營養鹽（成就世界大漁場；聖嬰年湧升減弱時魚群大減、沿岸反而暴雨成災！）</span></div><div class='a2-q'><b>★ A++ 壓軸題 2：</b>【A++ GIS 疊圖分析選址】某連鎖咖啡品牌運用地理資訊系統（GIS）在台灣都會區挑選新門市，設定三項必備條件：①距捷運站出口 300 公尺以內 ②位於商業區土地使用分區 ③周邊 500 公尺內無其他同品牌分店。請問 GIS 最適合透過哪兩種核心分析功能依序完成篩選？<br/><span class='a2-ans'>✓ 正解：(A) 「環域分析（Buffer）」劃出捷運 300m 與同業 500m 範圍，再透過「疊圖分析（Overlay）」與商業區圖層取交集／差集！</span>｜<span>「距離某點／線多少公尺內」＝<b>環域分析</b>；將多張不同主題圖層（土地分區＋捷運環域＋排除同業環域）重疊取符合區＝<b>疊圖分析</b>！</span></div></div>
+            </section>
+            
+            <section class="unit-block" id="u4">
+              <div class="u-head" style="background:#ffedd5">
+                <span class="u-num">4</span>
+                <div>
+                  <div class="u-kicker">社會 A～A++・人口金字塔、產業區位與全球化</div>
+                  <h3>人文地理壓軸：人口金字塔扶養比精算、工業區位與跨國分工</h3>
+                </div>
+                <span class="badge">A++ 地理數據</span>
+              </div>
+              <div class="u-focus"><b>◎ 破題關鍵：</b>考精算幼年／老年／總扶養比、從金字塔底部收縮與頂部膨脹判別已開發（低金字塔／彈頭倒金字塔）vs 開發中（正金字塔），以及全球化『微笑曲線』高附加價值區段。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ A++ 頂標武器</b><ul><li>人口三階段與「扶養比」精算公式：
+• <b>幼年人口</b>：0～14 歲｜<b>壯年（青壯年工作）人口</b>：15～64 歲｜<b>老年人口</b>：65 歲以上！
+• <b>扶養比 ＝ (幼年人口 ＋ 老年人口) ÷ 壯年人口 × 100%</b>！（數值越高代表每個工作人口要養越多老小，負擔越重！）
+• 高齡化社會（老年≥7%）→ 高齡社會（≥14%）→ <b>超高齡社會（≥20%，台灣已邁入！）</b></li><li>工業六大區位核心配對：①<b>原料區位</b>（原料重且笨重、易腐爛或失重比高：製糖廠、水泥廠、魚罐頭！）②<b>市場區位</b>（成品易碎、易腐、體積變大或需即時服務：瓶裝汽水、麵包烘焙、印刷報業、家具！）③<b>勞力區位</b>（需大量廉價人工：成衣、製鞋組裝）④<b>動力區位</b>（極度耗電：煉鋁廠！）⑤<b>技術／知識區位</b>（緊鄰大學與研發機構：半導體設計、生技！）⑥<b>交通區位</b>（臨深水港轉運進口重原料：高雄臨海石化／一貫作業大鋼廠！）</li><li>全球化「微笑曲線」：兩端利潤最高（左端：<b>研發設計專利</b>；右端：<b>品牌行銷通路</b>）；中間利潤最低（<b>代工組裝製造</b>）！台灣產業升級就是從中間代工往兩端與高階精密製造邁進！</li></ul></div>
+                <div class="col-box trap"><b>▲ 高階翻船雷區</b><ul><li>算扶養比時把分母誤除以「總人口 100%」（大錯特錯！分母永遠是「<b>壯年人口（15～64 歲）</b>」，絕不是總人口！）</li><li>把「瓶裝汽水／啤酒廠」當成原料區位（錯！汽水主要成分是到處都有的水，裝瓶後又重又易碎運費極貴，所以是標準<b>市場區位</b>！製糖廠才是 10 噸甘蔗才榨 1 噸糖的<b>原料區位</b>！）</li><li>以為「自然增加率（出生率 − 死亡率）」為負數時，該城市總人口一定減少（錯！若『社會增加率（移入 − 移出）』大幅為正，例如竹科／桃園大量青壯年移入，總人口仍會正成長！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 人口金字塔「三代變遷」與經濟意涵</div><div class='mn-body'><b>正金字塔（底寬頂尖）</b>：高出生率、高死亡率（幼年多）（非洲／南亞部分開發中國家（幼年扶養重））<br/><b>鐘形／彈頭形（中間寬）</b>：出生率下降、壯年比例最高（人口紅利！）（東南亞新興工業國（勞力充沛起飛期））<br/><b>倒金字塔／壺形（底縮頂寬）</b>：少子化＋高齡化（老年≥20% 超高齡！）（臺灣、日本、南韓、西歐（長照與缺工壓力！））</div><div class='mn-sticky'>▸ 看到底部明顯往內凹縮＝少子化；頂部變寬＝高齡化！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 全球化跨國企業「微笑曲線」空間分工</div><div class='mn-body'><b>研發設計＆晶片專利（美國矽谷、臺灣竹科）</b>：技術密集、高附加價值<br/><b>零組件組裝製造（中國、越南、印度）</b>：勞力密集、壓低成本（近年因工資上漲與關稅轉移東南亞／印度！）<br/><b>全球品牌行銷＆售後生態系（歐美日總部）</b>：掌握消費者定價權與最高品牌溢價！</div><div class='mn-sticky'>▸ 產業外移＝尋求更低生產成本或避開關稅壁壘！</div></div></div>
+              <div class="a2-wrap"><div class='a2-q'><b>★ A++ 壓軸題 1：</b>【A++ 跨國供應鏈重組】某美系知名運動鞋品牌原本 70% 的球鞋在中國沿海工廠代工，近五年來卻陸續將超過一半的代工產線轉移至越南與印尼，同時卻仍將「鞋款結構設計中心」留在美國總部。請問該品牌此舉最能展現全球化下的哪兩種現象？<br/><span class='a2-ans'>✓ 正解：(A) 「空間專業分工（研發留高技術核心區、組裝移往低工資與避關稅區）」與「區位因子隨時間動態改變（中國工資上漲＋關稅考量）」</span>｜<span>標準微笑曲線空間分工（高附價研發留歐美核心、勞力密集組裝隨工資與關稅壁壘動態遷往東南亞）！</span></div><div class='a2-q'><b>★ A++ 壓軸題 2：</b>【A++ 區域差異與人口遷移】統計發現，臺灣「新竹縣市」與「桃園市」近十年來呈現「總人口正成長且平均年齡在全國偏低」，而「嘉義縣」與「雲林縣」則呈現「人口負成長且老年人口比例超過 21%」。造成這項區域差異最核心的地理因素為何？<br/><span class='a2-ans'>✓ 正解：(B) 產業結構與就業機會差距（科技園區／工業區帶動大量青壯年『社會增加移入』新竹桃園；傳統農業縣青壯年外流，留下高齡人口）</span>｜<span>青壯年隨二、三級產業就業機會往北部都會與竹科遷移（社會增加＋帶動生育），使農業縣出現「外流＋老化」雙重疊加現象。</span></div></div>
+            </section>
+            
+            <section class="unit-block" id="u5">
+              <div class="u-head" style="background:#ffedd5">
+                <span class="u-num">5</span>
+                <div>
+                  <div class="u-kicker">社會 A～A++・憲法救濟、民刑行政與少年法實戰</div>
+                  <h3>公民法律壓軸：民刑行政三責精判、救濟路徑與少年事件</h3>
+                </div>
+                <span class="badge">A++ 法律實戰</span>
+              </div>
+              <div class="u-focus"><b>◎ 破題關鍵：</b>考「法律責任三軌並行互不抵銷」、「民事（和解／調解／訴訟）vs 刑事（檢察官起訴／告訴乃論 6 個月內可撤告）vs 行政（申訴／訴願／行政訴訟）」、「無罪推定與罪刑法定」。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ A++ 頂標武器</b><ul><li>一個違法行為常同時引爆「三種法律責任」（彼此獨立，<b>罰了錢不等於免坐牢，賠了錢也不等於免罰鍰</b>！）：
+• <b>民事責任</b>（私人對私人）：損害賠償、回復原狀、違約金（例：酒駕撞壞別人的車賠 20 萬！）
+• <b>刑事責任</b>（國家追訴犯罪）：有期徒刑、拘役、<b>罰金</b>（例：酒駕公共危險罪判刑 3 個月或易科罰金！）
+• <b>行政責任</b>（行政機關處分）：<b>罰鍰</b>、吊銷駕照、勒令停業（例：交通局開出 9 萬元酒駕罰鍰＋吊扣牌照！）</li><li>救濟管道精準配對（超級必考！）：
+• 不服「政府罰鍰／退學／撤照」等<b>行政處分</b> → 先向原機關之上級機關提「<b>訴願</b>」→ 仍不服再向<b>行政法院</b>提「<b>行政訴訟</b>」！（特例：<b>交通違規罰單</b>免經訴願，直接向<b>高等行政法院地方行政訴訟庭</b>提行政訴訟！）
+• 私人借錢不還／車禍求償（<b>民事</b>）→ 鄉鎮市調解委員會調解（法院核定後具與確定判決同等效力！）或向<b>地方法院民事庭</b>起訴！
+• 遭遇竊盜／詐欺（<b>非告訴乃論</b>，檢察官知悉必偵辦，和解了也不能撤銷起訴！）vs 普通傷害／誹謗／毀損（<b>告訴乃論</b>，須於知悉犯人起 <b>6 個月內</b>提告，一審言詞辯論終結前可撤回告訴！）</li><li>《少年事件處理法》年齡界線（108 課綱最新修法！）：
+• <b>12～未滿 18 歲少年</b>觸法 → 移送「<b>少年法院（庭）</b>」優先採「保護處分」（訓誡、保護管束、安置輔導、感化教育），只有 14 歲以上犯最輕本刑 5 年以上重罪或情節重大才移送檢察官進刑事程序！
+• <b>未滿 14 歲</b>（刑法無責任能力，不罰刑事，但 12～14 歲仍有少年保護處分；<b>未滿 12 歲兒童</b>已除罪化回歸教育輔導與社福，不送少年法院！）；<b>民事滿 18 歲完全行為能力</b>（2023 年新民法成年已降為 <b>18 歲</b>！）</li></ul></div>
+                <div class="col-box trap"><b>▲ 高階翻船雷區</b><ul><li>把「罰金（刑事責任，留前科！）」跟「罰鍰（行政責任，無刑事前科！）」混為一談！</li><li>以為 19 歲大學生去租屋簽約還需要父母同意（錯！2023 年起民法成年年齡已下修為 <b>18 歲</b>，滿 18 歲即具完全行為能力，簽約結婚皆不必法定代理人同意！）</li><li>以為「竊盜（偷東西）」只要事後還錢達成民事和解，檢察官就會撤案不追究（錯！竊盜是<b>非告訴乃論</b>，和解只能當法官從輕量刑參考，不能撤銷刑事追訴！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 公民「民・刑・行政」三軌救濟與責任總覽</div><div class='mn-body'><b>民事糾紛（私人對私人）</b>：買賣、租賃、車禍賠償、繼承（調解（鄉鎮市調解會）→ 地方法院民事庭）<br/><b>刑事犯罪（國家罰犯罪）</b>：竊盜、詐欺、傷害、酒駕公共危險（檢察官偵查起訴 → 法院刑事庭（徒刑/罰金））<br/><b>行政處分（人民對政府）</b>：開罰鍰、停業、拆違建、退學（先向「上級機關提訴願」→ 再提「行政訴訟」！）<br/><b>少年保護（12～未滿18歲）</b>：以「保護優先、教養代替處罰」（少年法院裁定訓誡／保護管束／感化教育）</div><div class='mn-sticky'>▸ 記住：「民18、刑18、公投18、選舉20、少事12–18」！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 憲法「比例原則」三大子原則實戰辨識</div><div class='mn-body'><b>適當性原則（合目的性）</b>：政府採取的手段必須「真的有助於」達成預期目的<br/><b>必要性原則（最小侵害）</b>：有多種同樣有效的方法時，必選對人民權利「傷害最小」的那種（別用大砲打小鳥！）<br/><b>衡量性原則（狹義比例）</b>：手段造成的損害，不得遠大於所追求的公共利益（得不償失！）</div><div class='mn-sticky'>▸ 「不要用大砲打小鳥」＝ 比例原則最白話記法！</div></div></div>
+              <div class="a2-wrap"><div class='a2-q'><b>★ A++ 壓軸題 1：</b>【A++ 憲法基本權＆比例原則】某市政府為降低深夜飆車噪音，發布自治條例規定：「凡晚間 10 點後騎乘機車經過市區主幹道者，不論排氣管有無改裝或超標，一律強制沒收機車並處 10 萬元罰鍰。」若市民主張該規定違憲，下列哪一項憲法原則最能直接擊中其違憲核心？<br/><span class='a2-ans'>✓ 正解：(A) 違反「比例原則」（為了防噪音卻連合法靜音通勤機車也全面沒收重罰，既欠缺最小侵害必要性，手段與目的顯失均衡）</span>｜<span>防範少數改裝噪音車，明明可以採用「科技測噪拍照、僅針對超標者開罰限期改善」等侵害更小的有效手段，卻全面無差別沒收所有夜間通勤機車，標準違反「<b>比例原則（必要性與衡量性）</b>」！</span></div><div class='a2-q'><b>★ A++ 壓軸題 2：</b>【A++ 無罪推定與正當法律程序】偵查階段中，警方破獲一起詐騙案並逮捕嫌疑人王某，在檢察官尚未起訴、法院尚未審判前，部分媒體竟直接以頭條標題稱王某為「冷血詐欺主嫌、證據確鑿」，甚至公布其住址與家人照片。請問此舉最直接衝擊刑事訴訟中的哪一項核心原則？<br/><span class='a2-ans'>✓ 正解：(B) 無罪推定原則（任何人在未經法院依法審判證明有罪確定前，皆應推定為無罪，不可未審先判）</span>｜<span>「偵查不公開」與「無罪推定原則」保障被告在法院判決確定前不被輿論未審先判，同時舉證責任由「檢察官」負擔！</span></div></div>
+            </section>
+            
+            <section class="unit-block" id="u6">
+              <div class="u-head" style="background:#ffedd5">
+                <span class="u-num">6</span>
+                <div>
+                  <div class="u-kicker">社會 A～A++・供需雙變動、比較利益與匯率通膨</div>
+                  <h3>公民經濟壓軸：比較利益精算、供需雙移位與匯率進出口</h3>
+                </div>
+                <span class="badge">A++ 經濟計算魔王</span>
+              </div>
+              <div class="u-focus"><b>◎ 破題關鍵：</b>考「比較利益永遠看『機會成本較低者』，就算兩人都不如對方（無絕對利益）依然有比較利益可雙贏分工！」、「供需同移必有一量確定、一量不確定」，以及「外部成本內部化（碳費／污染稅）」。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ A++ 頂標武器</b><ul><li>比較利益「5 秒必勝算表」：
+• 公式：<b>做 1 單位 A 的機會成本 ＝ 放棄的 B 產量 ÷ 得到的 A 產量</b>！
+• 鐵律：<b>兩人不可能同時在兩樣產品上都擁有比較利益！</b> 只要算完第一樣產品誰的機會成本比較低（該人就專做第一樣），<b>另一個人自動就對第二樣產品具有比較利益！</b>
+• 即使甲兩樣都做得比乙快（甲兩樣都有「絕對利益」），只要機會成本不同，分工交易後兩人總產量仍會變多！</li><li>供需曲線「同時移動（雙變動）」終極口訣：
+• <b>D 右移（需求↑）＋ S 左移（供給↓）</b>（例：寒流來襲火鍋需求大增＋蔬菜寒害減產）：兩股力量都把價格往上推 → <b>均衡價格 P「一定上升」</b>；但一拉量增、一拉量減 → <b>均衡交易量 Q「不一定（看誰移得多）」</b>！
+• <b>D 右移（需求↑）＋ S 右移（供給↑）</b>：兩股力量都推高交易量 → <b>均衡量 Q「一定上升」</b>；但<b>價格 P「不一定」</b>！</li><li>匯率升貶速記（以美元兌台幣為例）：
+• 原本 1 USD = 32 TWD → 變成 1 USD = <b>30 TWD</b>（花較少台幣就能換 1 美元 ＝ <b>臺幣升值</b>！）：
+  ✓ 有利：<b>出國留學旅遊、進口商</b>（買外國貨變便宜！）
+  ❌ 不利：<b>出口商</b>（賺進來的美元換回台幣縮水了，外國人買台灣貨也變貴！）
+• 相反地，1 USD = 30 → <b>33 TWD</b>（<b>臺幣貶值</b>）：有利<b>出口商與外國觀光客來台</b>，不利進口與出國！</li></ul></div>
+                <div class="col-box trap"><b>▲ 高階翻船雷區</b><ul><li>算比較利益時，把「產量較多（絕對利益）」當成「比較利益」，結果說「甲兩樣都比較強，所以不用跟乙合作」（大錯特錯！比較利益看的是『機會成本比例』！）</li><li>把「1 美元兌台幣從 30 元漲到 33 元」看成「台幣升值」（大錯！數字變大代表要花『更多台幣』才換得到 1 美元 ＝ <b>美元升值、台幣貶值</b>！）</li><li>忘記「外顯成本＋隱含成本（放棄的最高薪資／利息）」＝總機會成本！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 供需曲線「雙變動」四象限結果速查表</div><div class='mn-body'><b>D↑（右）＋ S↓（左）</b>：價格 P：↑ ＋ ↑ ＝ 必漲！（交易量 Q：↑ vs ↓ ＝ 不一定！（颱風＋中秋烤肉！））<br/><b>D↑（右）＋ S↑（右）</b>：交易量 Q：↑ ＋ ↑ ＝ 必增！（價格 P：↑ vs ↓ ＝ 不一定！（電動車爆紅＋技術量產！））<br/><b>D↓（左）＋ S↑（右）</b>：價格 P：↓ ＋ ↓ ＝ 必跌！（交易量 Q：↓ vs ↑ ＝ 不一定！）<br/><b>D↓（左）＋ S↓（左）</b>：交易量 Q：↓ ＋ ↓ ＝ 必減！（價格 P：↓ vs ↑ ＝ 不一定！）</div><div class='mn-sticky'>▸ 雙移位永遠「一確定、一不一定」，絕不會兩個都確定！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 外部效果（外部成本 vs 外部效益）政府對策</div><div class='mn-body'><b>外部成本（負外部性：害到旁人未付費）</b>：例：工廠偷排廢水、高碳排、二手菸；問題：市場產量「過多」、價格未反映環境代價；政府對策：課徵「污染稅／碳費」（使外部成本內部化 → 供給左移、價漲量減！）<br/><b>外部效益（正外部性：造福旁人未收費）</b>：例：接種傳染病疫苗、屋頂種樹綠化、基礎教育；問題：私人不願自掏腰包，市場產量「過少」；政府對策：「公費補助／減稅獎勵」（降低成本鼓勵多做！）</div><div class='mn-sticky'>▸ 外部成本→課稅/開罰；外部效益→補助/公辦！</div></div></div>
+              <div class="a2-wrap"><div class='a2-q'><b>★ A++ 壓軸題 1：</b>【A++ 供需雙變動壓軸】如上圖，今年中秋節前夕發生兩件大事：①連日豪雨造成臺灣中部高麗菜產區淹水大減產（供給左移 S₁→S₂）；②適逢烤肉與火鍋旺季，消費者採購高麗菜意願大增（需求右移 D₁→D₂）。在兩股力量同時作用下，市場均衡價格（P）與均衡交易量（Q）的變化結果何者「唯一確定」？<br/><span class='a2-ans'>✓ 正解：(A) 均衡價格 P「一定上升」；均衡交易量 Q「不一定（須視供需移動幅度大小而定）」</span>｜<span>①供給減少（S 左移）→ P↑、Q↓；②需求增加（D 右移）→ P↑、Q↑！兩者疊加：P 同方向必<b>上升</b>；Q 一增一減方向相反 → <b>不一定</b>（看哪一條線移動幅度更大）！</span></div><div class='a2-q'><b>★ A++ 壓軸題 2：</b>【A++ 外部成本內部化】某石化園區工廠長期排放未處理廢氣造成鄰近居民呼吸道疾病與農作物減產，卻未計入產品售價中。政府決定修法對高污染工廠開徵高額「環境碳費／空污費」。從經濟學供需模型角度來看，這項政策會造成該石化產品的供給曲線與均衡狀態如何變動？<br/><span class='a2-ans'>✓ 正解：(A) 企業生產成本上升 → 供給曲線向左移動 → 市場均衡價格上升、均衡產量減少（達成外部成本內部化並抑制過度污染生產）</span>｜<span>課徵空污費／碳費直接墊高廠商邊際生產成本 → 供給曲線「左移」 → 產品售價上漲（反映真實社會成本）、高污染產量縮減，這就是「外部成本內部化」！</span></div></div>
+            </section>
+            
+
+<script>
+(function() {
+  const input = document.getElementById("readerSearch");
+  const cntEl = document.getElementById("readerCount");
+  const blocks = Array.from(document.querySelectorAll("section.unit-block, section.sec-card"));
+  if (input && blocks.length) {
+    input.addEventListener("input", () => {
+      const kw = input.value.trim().toLowerCase();
+      let shown = 0;
+      blocks.forEach((el) => {
+        const hit = !kw || el.textContent.toLowerCase().includes(kw);
+        el.classList.toggle("hidden-by-filter", !hit);
+        if (hit) shown++;
+      });
+      if (cntEl) cntEl.textContent = kw ? `找到 ${shown} 節` : "";
+    });
+  }
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("../sw.js").catch(() => {});
+  }
+})();
+</script>
+
+</body>
+</html>

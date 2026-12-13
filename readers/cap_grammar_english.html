@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>國中英語 12 大核心文法總整理（附高頻不規則動詞三態表）</title>
+<style>
+@page { size: A4; margin: 12mm 11mm; }
+* { box-sizing: border-box; }
+body {
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  color: #0f172a;
+  font-size: 10.6px;
+  line-height: 1.52;
+  margin: 0;
+}
+.cover {
+  color: #fff;
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 2.5px solid #0f172a;
+  margin-bottom: 12px;
+}
+.cover h1 { margin: 0 0 5px; font-size: 22px; }
+.cover p { margin: 0; font-size: 11.8px; opacity: 0.96; }
+.sec-card {
+  border: 1.8px solid #0f172a;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  background: #fffef9;
+  break-inside: avoid;
+}
+.sec-head {
+  padding: 7px 12px;
+  font-size: 13.5px;
+  font-weight: 900;
+  border-bottom: 1.5px solid #0f172a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sec-tag {
+  font-size: 9.5px;
+  font-weight: 800;
+  background: #ffffff;
+  border: 1px solid #0f172a;
+  border-radius: 99px;
+  padding: 1px 8px;
+}
+.sec-body { padding: 9px 12px; }
+.f-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.f-box {
+  background-color: #fffdf4;
+  border: 1.3px solid #94a3b8;
+  border-radius: 8px;
+  padding: 7px 9px;
+}
+.f-title { font-weight: 900; font-size: 11px; color: #0f172a; margin-bottom: 3px; }
+.f-eq {
+  font-family: "SF Mono", "Menlo", "PingFang TC", monospace;
+  font-size: 11.2px;
+  font-weight: 900;
+  color: #1d4ed8;
+  background: #eff6ff;
+  border-left: 3.5px solid #2563eb;
+  padding: 3px 7px;
+  border-radius: 4px;
+  margin: 3px 0 4px;
+  display: block;
+}
+.f-eq.red { color: #b91c1c; background: #fef2f2; border-left-color: #dc2626; }
+.f-eq.green { color: #15803d; background: #f0fdf4; border-left-color: #16a34a; }
+.f-eq.purple { color: #6d28d9; background: #f5f3ff; border-left-color: #7c3aed; }
+.f-note { font-size: 9.8px; color: #334155; }
+.trap-strip {
+  margin-top: 7px;
+  background: #fff1f2;
+  border: 1.2px solid #fda4af;
+  border-left: 4px solid #e11d48;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 10px;
+  color: #881337;
+  font-weight: 700;
+}
+table.ref-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.8px;
+  margin-top: 4px;
+}
+table.ref-tbl th, table.ref-tbl td {
+  border: 1px solid #94a3b8;
+  padding: 4px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+table.ref-tbl th {
+  background: #f1f5f9;
+  font-weight: 900;
+  color: #0f172a;
+}
+.verb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px 8px;
+  font-size: 9.4px;
+}
+.verb-row {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  padding: 3px 6px;
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+.verb-en { font-weight: 900; color: #0f172a; }
+.verb-zh { color: #475569; font-weight: 700; flex-shrink: 0; }
+
+/* === 極速手機／iPad 閱讀最佳化 === */
+html { scroll-behavior: smooth; }
+body {
+  max-width: 960px;
+  margin: 0 auto !important;
+  padding: 66px 14px 48px !important;
+  background: #edf4fb;
+  font-size: 14.5px !important;
+  line-height: 1.68 !important;
+  -webkit-text-size-adjust: 100%;
+}
+.reader-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 999;
+  background: rgba(15, 23, 42, 0.96);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  padding: max(8px, env(safe-area-inset-top)) 12px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-bottom: 2px solid #0284c7;
+}
+.reader-bar a, .reader-bar button {
+  flex-shrink: 0;
+  white-space: nowrap;
+  border: 1.5px solid #334155;
+  background: #1e293b;
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.reader-bar .r-home { background: #fde68a; color: #0f172a; border-color: #0f172a; }
+.reader-bar .r-pdf { background: #0284c7; color: #fff; border-color: #38bdf8; }
+.reader-search {
+  flex: 1 1 130px;
+  min-width: 110px;
+  max-width: 240px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #64748b;
+  background: #fff;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 700;
+  outline: none;
+}
+.toc-item-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 4px;
+  border-bottom: 1px dashed #cbd5e1;
+  border-radius: 6px;
+}
+.toc-item-link:active, .toc-item-link:hover { background: #fef9c3; }
+.u-head h3 { font-size: 17px !important; }
+.u-meta, .u-kicker { font-size: 12.5px !important; }
+.u-focus, .col-box, .mn-title, .mn-body, .a2-q, .f-title, .f-note, table.ref-tbl { font-size: 13.5px !important; }
+.f-eq { font-size: 13.5px !important; padding: 5px 9px !important; word-break: break-word; }
+.mn-sticky, .badge, .sec-tag { font-size: 12px !important; }
+.sec-head { font-size: 15.5px !important; }
+.toc-item, .toc-item-link { font-size: 13px !important; }
+.verb-grid { font-size: 12.5px !important; }
+.unit-block, .sec-card { scroll-margin-top: 72px; }
+.hidden-by-filter { display: none !important; }
+
+@media (max-width: 720px) {
+  .toc-grid, .two-col, .notes-grid, .f-grid { grid-template-columns: 1fr !important; }
+  .verb-grid { grid-template-columns: 1fr 1fr !important; }
+  .cover h1 { font-size: 19px !important; }
+  .cover p { font-size: 13px !important; }
+}
+@media (max-width: 440px) {
+  .verb-grid { grid-template-columns: 1fr !important; }
+}
+@media print {
+  .reader-bar { display: none !important; }
+  body { max-width: none !important; padding: 0 !important; background: #fff !important; font-size: 10.6px !important; line-height: 1.5 !important; }
+  .toc-grid, .two-col, .notes-grid, .f-grid { grid-template-columns: 1fr 1fr !important; }
+}
+
+</style>
+</head>
+<body>
+<div class="reader-bar">
+  <a class="r-home" href="../index.html">⬅️ 雙館首頁</a>
+  <input id="readerSearch" class="reader-search" type="search" placeholder="🔍 頁內快搜公式／單元..." />
+  <span id="readerCount" style="font-size:12px;color:#fde68a;font-weight:800;flex-shrink:0"></span>
+  <button type="button" onclick="window.print()">🖨️ 列印</button>
+  <a class="r-pdf" href="../handbooks/cap_grammar_english.pdf" target="_blank">📥 下載 PDF</a>
+</div>
+
+  <div class="cover" style="background:#0369a1">
+    <h1>[英] 國中英語 12 大核心文法總整理（108 課綱會考必背地圖）</h1>
+    <p>一次搞定會考單題、長篇克漏字與閱讀測驗的全部核心文法：八大時態、被動語態、不定詞與動名詞、感官使役、花費四公式、比較級、連接詞排雷、三大子句與 80 個必考不規則動詞三態！</p>
+  </div>
+
+  <section class="sec-card">
+    <div class="sec-head" style="background:#e0f2fe"><span>一、國中會考必考「八大時態」結構與時間關鍵字</span><span class="sec-tag">單題＆克漏字必考</span></div>
+    <div class="sec-body">
+      <table class="ref-tbl">
+        <tr><th style="width:17%">時態</th><th style="width:24%">動詞公式</th><th style="width:31%">必背時間關鍵字</th><th style="width:28%">經典例句與會考鐵則</th></tr>
+        <tr><td><b>1. 現在簡單式</b></td><td>V / V-s(es)</td><td>every day, always, usually, often</td><td>事實、習慣；▲ <b>時間／條件副詞子句以現在式代未來式</b>（If it rains tomorrow, I will stay home.）</td></tr>
+        <tr><td><b>2. 過去簡單式</b></td><td>V-ed / 不規則過去式</td><td>yesterday, last..., ...ago, in 2020</td><td>過去已結束的事：He visited Tainan two days ago.</td></tr>
+        <tr><td><b>3. 未來簡單式</b></td><td>will + V / be going to + V</td><td>tomorrow, next..., in two hours, soon</td><td>will 表臨時決定/推測；be going to 表計畫。</td></tr>
+        <tr><td><b>4. 現在進行式</b></td><td>am/is/are + V-ing</td><td>now, right now, Look!, Listen!</td><td>此刻正在進行；come/go/leave 可表「即將」。</td></tr>
+        <tr><td><b>5. 過去進行式</b></td><td>was/were + V-ing</td><td>at 8 last night, when + 過去式</td><td>過去某時間點「正在」：I was studying when he called.</td></tr>
+        <tr><td><b>6. 現在完成式★</b></td><td><b>have / has + p.p.</b></td><td><b>since + 過去點</b>, <b>for + 一段時間</b>, already, yet, ever, never</td><td>持續至今／經驗／完成：She has lived here since 2021. ▲ <b>have been to</b>(去過已回) vs <b>have gone to</b>(去了還沒回)！</td></tr>
+        <tr><td><b>7. 過去完成式</b></td><td>had + p.p.</td><td>by the time / before + 過去式</td><td>「過去的過去」：The train had left before we arrived.</td></tr>
+        <tr><td><b>8. 被動語態★</b></td><td><b>be + p.p.</b>（可配各時態）</td><td>by + 動作執行者（或主詞為事物）</td><td>is/was/will be/has been + p.p.；▲ <b>happen, occur, appear, belong to 無被動式！</b></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec-card">
+    <div class="sec-head" style="background:#fef3c7"><span>二、動詞三大魔王：不定詞 (to V) vs 動名詞 (V-ing)・感官使役・花費四公式</span><span class="sec-tag">年年必出 2～3 題</span></div>
+    <div class="sec-body">
+      <div class="f-grid">
+        <div class="f-box">
+          <div class="f-title">1. 不定詞 (to V) vs 動名詞 (V-ing)</div>
+          <span class="f-eq">必接 V-ing：enjoy, practice, finish, mind, avoid, keep, quit, feel like, look forward to</span>
+          <span class="f-eq">必接 to V：decide, want, hope, plan, agree, refuse, promise, expect</span>
+          <div class="f-note">▲ <b>意思完全不同</b>：remember/forget <b>to V</b>（記得/忘記「去做」未做）vs <b>V-ing</b>（「做過」已做）；stop <b>to V</b>（停下來去做另一事）vs <b>V-ing</b>（停止正在做的事）。</div>
+        </div>
+        <div class="f-box">
+          <div class="f-title">2. 感官動詞＆使役動詞（必考主動／被動）</div>
+          <span class="f-eq red">使役 make / have / let + O + 原形 V（被動接 p.p.）</span>
+          <span class="f-eq">感官 see / watch / hear / feel / notice + O + 原形 V / V-ing</span>
+          <div class="f-note">▲ <b>改成被動語態時，原形 V 必須還原 to</b>：He was made <b>to clean</b> the room. / She was seen <b>to enter</b> the shop.（help 可接 原V 或 to V！）</div>
+        </div>
+        <div class="f-box">
+          <div class="f-title">3. 四大「花費」公式（主詞決定動詞！）</div>
+          <span class="f-eq green">人 + spend + 時間/錢 + V-ing / on N</span>
+          <span class="f-eq green">It + takes + 人 + 時間 + to V ｜ 事物 + costs + 人 + 錢</span>
+          <span class="f-eq green">人 + pay + 錢 + for + 物品</span>
+        </div>
+        <div class="f-box">
+          <div class="f-title">4. 授與動詞＆頻率／狀態易混淆</div>
+          <span class="f-eq">give / send / show / lend + 物 + <b>to</b> + 人</span>
+          <span class="f-eq">buy / make / cook / get + 物 + <b>for</b> + 人</span>
+          <div class="f-note"><b>used to + 原V</b>（過去曾經）vs <b>be used to + V-ing/N</b>（習慣於…）。<b>borrow</b> A from B（借入）vs <b>lend</b> A to B（借出）。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-card">
+    <div class="sec-head" style="background:#dcfce7"><span>三、介系詞・比較級最高級・連接詞排雷・附加問句與倒裝</span><span class="sec-tag">克漏字高頻考點</span></div>
+    <div class="sec-body">
+      <div class="f-grid">
+        <div class="f-box">
+          <div class="f-title">1. 時間地點介系詞＆不定代名詞</div>
+          <span class="f-eq green">at 時間點(at 7:00, at night) ＜ on 特定某天/早晚(on Sunday morning) ＜ in 月季年</span>
+          <div class="f-note">不可數名詞（永遠配單數動詞/much/a little）：<b>news, advice, information, homework, money, weather</b>。兩者剩下用 <b>the other</b>；三個以上不特定用 <b>another</b>；剩餘全部用 <b>the others</b>。</div>
+        </div>
+        <div class="f-box">
+          <div class="f-title">2. 比較級與最高級五大句型</div>
+          <span class="f-eq green">原級：as + 原級 + as ｜ 比較級：much / even / far + 比較級 + than</span>
+          <span class="f-eq green">越…越…：The + 比較級..., the + 比較級... ｜ 最…之一：one of the + 最高級 + 複數N</span>
+          <div class="f-note">情緒分詞：<b>V-ed 修飾「人」感到…</b>（interested/excited/bored）；<b>V-ing 修飾「事物」令人…</b>（interesting/exciting）。</div>
+        </div>
+        <div class="f-box">
+          <div class="f-title">3. 連接詞三大鐵則＆對等配對</div>
+          <span class="f-eq red">Although / Though 絕不與 but 連用！Because 絕不與 so 連用！</span>
+          <span class="f-eq">so + adj./adv. + that + 子句 ｜ too + adj. + to V ｜ adj. + enough + to V</span>
+          <div class="f-note"><b>not only A but also B</b> / <b>either A or B</b> / <b>neither A nor B</b> 動詞皆「就近跟 B 一致」；<b>both A and B</b> 永遠複數！<b>However</b> 為副詞，前後需句點或分號＋逗號。</div>
+        </div>
+        <div class="f-box">
+          <div class="f-title">4. 附加問句與附和倒裝句</div>
+          <span class="f-eq">原則：前肯後否、前否後肯（never/seldom/little/few 視為否定！）</span>
+          <div class="f-note">特例：Let's..., <b>shall we?</b> ｜ 祈使句..., <b>will you?</b> ｜ There is..., <b>isn't there?</b><br/>附和倒裝：肯定 <b>So + 助/be + S</b>（我也是）；否定 <b>Neither + 助/be + S</b>（我也不是）。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-card">
+    <div class="sec-head" style="background:#f3e8ff"><span>四、三大子句完全制霸（名詞子句・形容詞關代子句・副詞子句）</span><span class="sec-tag">精熟 A～A++ 必殺</span></div>
+    <div class="sec-body">
+      <div class="f-grid">
+        <div class="f-box">
+          <div class="f-title">1. 名詞子句＆間接問句（會考必考語序！）</div>
+          <span class="f-eq purple">① that + 完整子句 ｜ ② whether (if) + S + V (... or not)（是否）</span>
+          <span class="f-eq red">③ 間接問句：疑問詞 + 主詞 + 動詞（絕不可倒裝！）</span>
+          <div class="f-note">例：Tell me <b>where the station is</b>.（不可寫 where is the station!）例外：<b>Do you know who broke the window?</b>（who 本身當主詞）。</div>
+        </div>
+        <div class="f-box">
+          <div class="f-title">2. 形容詞子句（關係代名詞 who / which / that / whose）</div>
+          <span class="f-eq purple">先行詞人→who/that｜物→which/that｜所有格→whose + N｜受格可省略</span>
+          <div class="f-note">▲ <b>絕不可用 that</b>：① <b>逗號後面</b>（非限定用法）② <b>介系詞後面</b>（in which）！<br/>▲ <b>只能用 that</b>：先行詞含「人＋物」、最高級、序數、the only / the very / all / no。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-card">
+    <div class="sec-head" style="background:#fce7f3"><span>五、國中會考高頻不規則動詞三態速查表（精選 80 組）</span><span class="sec-tag">完成式＆被動必背</span></div>
+    <div class="sec-body">
+      <div class="verb-grid"><div class='verb-row'><span class='verb-en'>be – was/were – been</span><span class='verb-zh'>是</span></div><div class='verb-row'><span class='verb-en'>become – became – become</span><span class='verb-zh'>變成</span></div><div class='verb-row'><span class='verb-en'>begin – began – begun</span><span class='verb-zh'>開始</span></div><div class='verb-row'><span class='verb-en'>bite – bit – bitten</span><span class='verb-zh'>咬</span></div><div class='verb-row'><span class='verb-en'>blow – blew – blown</span><span class='verb-zh'>吹</span></div><div class='verb-row'><span class='verb-en'>break – broke – broken</span><span class='verb-zh'>打破</span></div><div class='verb-row'><span class='verb-en'>bring – brought – brought</span><span class='verb-zh'>帶來</span></div><div class='verb-row'><span class='verb-en'>build – built – built</span><span class='verb-zh'>建造</span></div><div class='verb-row'><span class='verb-en'>buy – bought – bought</span><span class='verb-zh'>買</span></div><div class='verb-row'><span class='verb-en'>catch – caught – caught</span><span class='verb-zh'>抓住</span></div><div class='verb-row'><span class='verb-en'>choose – chose – chosen</span><span class='verb-zh'>選擇</span></div><div class='verb-row'><span class='verb-en'>come – came – come</span><span class='verb-zh'>來</span></div><div class='verb-row'><span class='verb-en'>cost – cost – cost</span><span class='verb-zh'>花費</span></div><div class='verb-row'><span class='verb-en'>cut – cut – cut</span><span class='verb-zh'>切</span></div><div class='verb-row'><span class='verb-en'>do – did – done</span><span class='verb-zh'>做</span></div><div class='verb-row'><span class='verb-en'>draw – drew – drawn</span><span class='verb-zh'>畫</span></div><div class='verb-row'><span class='verb-en'>drink – drank – drunk</span><span class='verb-zh'>喝</span></div><div class='verb-row'><span class='verb-en'>drive – drove – driven</span><span class='verb-zh'>開車</span></div><div class='verb-row'><span class='verb-en'>eat – ate – eaten</span><span class='verb-zh'>吃</span></div><div class='verb-row'><span class='verb-en'>fall – fell – fallen</span><span class='verb-zh'>掉落</span></div><div class='verb-row'><span class='verb-en'>feed – fed – fed</span><span class='verb-zh'>餵養</span></div><div class='verb-row'><span class='verb-en'>feel – felt – felt</span><span class='verb-zh'>感覺</span></div><div class='verb-row'><span class='verb-en'>fight – fought – fought</span><span class='verb-zh'>打架</span></div><div class='verb-row'><span class='verb-en'>find – found – found</span><span class='verb-zh'>找到</span></div><div class='verb-row'><span class='verb-en'>fly – flew – flown</span><span class='verb-zh'>飛</span></div><div class='verb-row'><span class='verb-en'>forget – forgot – forgotten</span><span class='verb-zh'>忘記</span></div><div class='verb-row'><span class='verb-en'>forgive – forgave – forgiven</span><span class='verb-zh'>原諒</span></div><div class='verb-row'><span class='verb-en'>freeze – froze – frozen</span><span class='verb-zh'>結冰</span></div><div class='verb-row'><span class='verb-en'>get – got – gotten/got</span><span class='verb-zh'>得到</span></div><div class='verb-row'><span class='verb-en'>give – gave – given</span><span class='verb-zh'>給</span></div><div class='verb-row'><span class='verb-en'>go – went – gone</span><span class='verb-zh'>去</span></div><div class='verb-row'><span class='verb-en'>grow – grew – grown</span><span class='verb-zh'>成長</span></div><div class='verb-row'><span class='verb-en'>hear – heard – heard</span><span class='verb-zh'>聽見</span></div><div class='verb-row'><span class='verb-en'>hide – hid – hidden</span><span class='verb-zh'>躲藏</span></div><div class='verb-row'><span class='verb-en'>hit – hit – hit</span><span class='verb-zh'>打擊</span></div><div class='verb-row'><span class='verb-en'>hold – held – held</span><span class='verb-zh'>握住</span></div><div class='verb-row'><span class='verb-en'>hurt – hurt – hurt</span><span class='verb-zh'>受傷</span></div><div class='verb-row'><span class='verb-en'>keep – kept – kept</span><span class='verb-zh'>保持</span></div><div class='verb-row'><span class='verb-en'>know – knew – known</span><span class='verb-zh'>知道</span></div><div class='verb-row'><span class='verb-en'>lay – laid – laid</span><span class='verb-zh'>放置/下蛋</span></div><div class='verb-row'><span class='verb-en'>lead – led – led</span><span class='verb-zh'>帶領</span></div><div class='verb-row'><span class='verb-en'>leave – left – left</span><span class='verb-zh'>離開</span></div><div class='verb-row'><span class='verb-en'>lend – lent – lent</span><span class='verb-zh'>借出</span></div><div class='verb-row'><span class='verb-en'>lie – lay – lain</span><span class='verb-zh'>躺</span></div><div class='verb-row'><span class='verb-en'>lose – lost – lost</span><span class='verb-zh'>遺失</span></div><div class='verb-row'><span class='verb-en'>make – made – made</span><span class='verb-zh'>製作</span></div><div class='verb-row'><span class='verb-en'>mean – meant – meant</span><span class='verb-zh'>意指</span></div><div class='verb-row'><span class='verb-en'>meet – met – met</span><span class='verb-zh'>遇見</span></div><div class='verb-row'><span class='verb-en'>pay – paid – paid</span><span class='verb-zh'>付錢</span></div><div class='verb-row'><span class='verb-en'>put – put – put</span><span class='verb-zh'>放</span></div><div class='verb-row'><span class='verb-en'>read – read – read</span><span class='verb-zh'>閱讀</span></div><div class='verb-row'><span class='verb-en'>ride – rode – ridden</span><span class='verb-zh'>騎</span></div><div class='verb-row'><span class='verb-en'>ring – rang – rung</span><span class='verb-zh'>響鈴</span></div><div class='verb-row'><span class='verb-en'>rise – rose – risen</span><span class='verb-zh'>上升</span></div><div class='verb-row'><span class='verb-en'>run – ran – run</span><span class='verb-zh'>跑</span></div><div class='verb-row'><span class='verb-en'>say – said – said</span><span class='verb-zh'>說</span></div><div class='verb-row'><span class='verb-en'>see – saw – seen</span><span class='verb-zh'>看見</span></div><div class='verb-row'><span class='verb-en'>sell – sold – sold</span><span class='verb-zh'>賣</span></div><div class='verb-row'><span class='verb-en'>send – sent – sent</span><span class='verb-zh'>寄</span></div><div class='verb-row'><span class='verb-en'>shake – shook – shaken</span><span class='verb-zh'>搖動</span></div><div class='verb-row'><span class='verb-en'>shine – shone – shone</span><span class='verb-zh'>閃耀</span></div><div class='verb-row'><span class='verb-en'>sing – sang – sung</span><span class='verb-zh'>唱歌</span></div><div class='verb-row'><span class='verb-en'>sit – sat – sat</span><span class='verb-zh'>坐</span></div><div class='verb-row'><span class='verb-en'>sleep – slept – slept</span><span class='verb-zh'>睡覺</span></div><div class='verb-row'><span class='verb-en'>speak – spoke – spoken</span><span class='verb-zh'>說(語言)</span></div><div class='verb-row'><span class='verb-en'>spend – spent – spent</span><span class='verb-zh'>花費</span></div><div class='verb-row'><span class='verb-en'>stand – stood – stood</span><span class='verb-zh'>站立</span></div><div class='verb-row'><span class='verb-en'>steal – stole – stolen</span><span class='verb-zh'>偷竊</span></div><div class='verb-row'><span class='verb-en'>swim – swam – swum</span><span class='verb-zh'>游泳</span></div><div class='verb-row'><span class='verb-en'>take – took – taken</span><span class='verb-zh'>拿/搭</span></div><div class='verb-row'><span class='verb-en'>teach – taught – taught</span><span class='verb-zh'>教導</span></div><div class='verb-row'><span class='verb-en'>tear – tore – torn</span><span class='verb-zh'>撕裂</span></div><div class='verb-row'><span class='verb-en'>tell – told – told</span><span class='verb-zh'>告訴</span></div><div class='verb-row'><span class='verb-en'>think – thought – thought</span><span class='verb-zh'>想</span></div><div class='verb-row'><span class='verb-en'>throw – threw – thrown</span><span class='verb-zh'>丟</span></div><div class='verb-row'><span class='verb-en'>understand – understood – understood</span><span class='verb-zh'>了解</span></div><div class='verb-row'><span class='verb-en'>wake – woke – woken</span><span class='verb-zh'>醒來</span></div><div class='verb-row'><span class='verb-en'>wear – wore – worn</span><span class='verb-zh'>穿戴</span></div><div class='verb-row'><span class='verb-en'>win – won – won</span><span class='verb-zh'>贏</span></div><div class='verb-row'><span class='verb-en'>write – wrote – written</span><span class='verb-zh'>寫</span></div></div>
+    </div>
+  </section>
+
+<script>
+(function() {
+  const input = document.getElementById("readerSearch");
+  const cntEl = document.getElementById("readerCount");
+  const blocks = Array.from(document.querySelectorAll("section.unit-block, section.sec-card"));
+  if (input && blocks.length) {
+    input.addEventListener("input", () => {
+      const kw = input.value.trim().toLowerCase();
+      let shown = 0;
+      blocks.forEach((el) => {
+        const hit = !kw || el.textContent.toLowerCase().includes(kw);
+        el.classList.toggle("hidden-by-filter", !hit);
+        if (hit) shown++;
+      });
+      if (cntEl) cntEl.textContent = kw ? `找到 ${shown} 節` : "";
+    });
+  }
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("../sw.js").catch(() => {});
+  }
+})();
+</script>
+
+</body>
+</html>

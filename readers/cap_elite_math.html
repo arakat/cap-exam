@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>國中會考 A～A++ 精熟壓軸破題手冊｜數學科（8 專題）</title>
+<style>
+@page { size: A4; margin: 13mm 11mm; }
+body {
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  color: #0f172a; font-size: 10.5px; line-height: 1.5; margin: 0;
+}
+.cover {
+  background: #1e1b4b;
+  color: #fff; padding: 20px 22px; border-radius: 14px; border: 2.5px solid #0f172a; margin-bottom: 12px;
+}
+.cover h1 { margin: 0 0 6px; font-size: 21px; color: #fcd34d; }
+.cover p { margin: 0; font-size: 11.8px; color: #f8fafc; }
+.toc-box {
+  border: 2px solid #0f172a; border-radius: 12px; padding: 11px 14px;
+  background: #fffdf6; margin-bottom: 14px; break-inside: avoid;
+}
+.toc-box h2 { margin: 0 0 8px; font-size: 13.5px; color: #be123c; }
+.toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 12px; }
+.toc-item { display: flex; align-items: center; gap: 6px; font-size: 10.2px; padding: 2px 0; border-bottom: 1px dashed #e2e8f0; }
+.toc-num {
+  background: #fcd34d; color: #0f172a; font-weight: 900; padding: 1px 5px;
+  border-radius: 5px; border: 1px solid #0f172a; flex-shrink: 0; font-size: 9.5px;
+}
+.toc-title { font-weight: 800; color: #0f172a; }
+.toc-grp { margin-left: auto; font-size: 9px; color: #be123c; font-weight: 800; flex-shrink: 0; }
+.unit-block {
+  border: 1.8px solid #0f172a; border-radius: 12px; overflow: hidden;
+  margin-bottom: 11px; background: #fffef9; break-inside: avoid;
+}
+.u-head { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1.5px solid #0f172a; }
+.u-num {
+  width: 26px; height: 26px; border-radius: 8px; border: 1.8px solid #0f172a;
+  background: #fcd34d; display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 13px; flex-shrink: 0;
+}
+.u-kicker { font-size: 9.5px; font-weight: 800; color: #475569; }
+.u-head h3 { margin: 0; font-size: 14px; font-weight: 900; }
+.badge {
+  margin-left: auto; font-size: 9.5px; font-weight: 900; padding: 2px 8px;
+  border-radius: 99px; border: 1.2px solid #9f1239; background: #ffe4e6; color: #9f1239;
+}
+.u-focus { margin: 7px 11px 6px; font-size: 10.5px; background: #eff6ff; padding: 5px 8px; border-radius: 6px; }
+.two-col { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; margin: 0 11px 7px; }
+.col-box { border-radius: 8px; padding: 6px 8px; border: 1.2px solid #cbd5e1; }
+.col-box.ok { background: #f0fdf4; border-color: #86efac; }
+.col-box.trap { background: #fff1f2; border-color: #fda4af; color: #881337; }
+.col-box ul { margin: 3px 0 0; padding-left: 14px; }
+.col-box li { margin-bottom: 2px; }
+.notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 11px 7px; }
+.mini-note {
+  background-color: #fffdf4;
+  border: 1.2px solid #94a3b8; border-left: 3.5px solid #be123c; border-radius: 8px; padding: 6px 8px;
+}
+.mn-title { font-weight: 900; font-size: 10.5px; margin-bottom: 3px; color: #be123c; }
+.mn-body { font-size: 9.8px; color: #334155; }
+.mn-sticky { margin-top: 4px; font-size: 9.5px; font-weight: 800; background: #fef08a; padding: 2px 6px; border-radius: 4px; display: inline-block; }
+.a2-wrap { margin: 0 11px 9px; display: flex; flex-direction: column; gap: 5px; }
+.a2-q {
+  background: #fffbeb; border: 1.2px solid #f59e0b; border-left: 4px solid #be123c;
+  border-radius: 6px; padding: 5px 8px; font-size: 9.8px;
+}
+.a2-ans { color: #15803d; font-weight: 900; }
+
+/* === 極速手機／iPad 閱讀最佳化 === */
+html { scroll-behavior: smooth; }
+body {
+  max-width: 960px;
+  margin: 0 auto !important;
+  padding: 66px 14px 48px !important;
+  background: #edf4fb;
+  font-size: 14.5px !important;
+  line-height: 1.68 !important;
+  -webkit-text-size-adjust: 100%;
+}
+.reader-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 999;
+  background: rgba(15, 23, 42, 0.96);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  padding: max(8px, env(safe-area-inset-top)) 12px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-bottom: 2px solid #0284c7;
+}
+.reader-bar a, .reader-bar button {
+  flex-shrink: 0;
+  white-space: nowrap;
+  border: 1.5px solid #334155;
+  background: #1e293b;
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.reader-bar .r-home { background: #fde68a; color: #0f172a; border-color: #0f172a; }
+.reader-bar .r-pdf { background: #0284c7; color: #fff; border-color: #38bdf8; }
+.reader-search {
+  flex: 1 1 130px;
+  min-width: 110px;
+  max-width: 240px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #64748b;
+  background: #fff;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 700;
+  outline: none;
+}
+.toc-item-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 4px;
+  border-bottom: 1px dashed #cbd5e1;
+  border-radius: 6px;
+}
+.toc-item-link:active, .toc-item-link:hover { background: #fef9c3; }
+.u-head h3 { font-size: 17px !important; }
+.u-meta, .u-kicker { font-size: 12.5px !important; }
+.u-focus, .col-box, .mn-title, .mn-body, .a2-q, .f-title, .f-note, table.ref-tbl { font-size: 13.5px !important; }
+.f-eq { font-size: 13.5px !important; padding: 5px 9px !important; word-break: break-word; }
+.mn-sticky, .badge, .sec-tag { font-size: 12px !important; }
+.sec-head { font-size: 15.5px !important; }
+.toc-item, .toc-item-link { font-size: 13px !important; }
+.verb-grid { font-size: 12.5px !important; }
+.unit-block, .sec-card { scroll-margin-top: 72px; }
+.hidden-by-filter { display: none !important; }
+
+@media (max-width: 720px) {
+  .toc-grid, .two-col, .notes-grid, .f-grid { grid-template-columns: 1fr !important; }
+  .verb-grid { grid-template-columns: 1fr 1fr !important; }
+  .cover h1 { font-size: 19px !important; }
+  .cover p { font-size: 13px !important; }
+}
+@media (max-width: 440px) {
+  .verb-grid { grid-template-columns: 1fr !important; }
+}
+@media print {
+  .reader-bar { display: none !important; }
+  body { max-width: none !important; padding: 0 !important; background: #fff !important; font-size: 10.6px !important; line-height: 1.5 !important; }
+  .toc-grid, .two-col, .notes-grid, .f-grid { grid-template-columns: 1fr 1fr !important; }
+}
+
+</style>
+</head>
+<body>
+<div class="reader-bar">
+  <a class="r-home" href="../index.html">⬅️ 雙館首頁</a>
+  <input id="readerSearch" class="reader-search" type="search" placeholder="🔍 頁內快搜公式／單元..." />
+  <span id="readerCount" style="font-size:12px;color:#fde68a;font-weight:800;flex-shrink:0"></span>
+  <button type="button" onclick="window.print()">🖨️ 列印</button>
+  <a class="r-pdf" href="../handbooks/cap_elite_math.pdf" target="_blank">📥 下載 PDF</a>
+</div>
+
+  <div class="cover">
+    <h1>★ 國中會考 A～A++ 精熟壓軸破題手冊｜[數] 數學科（8 大壓軸專題）</h1>
+    <p>108 課綱滿級分衝刺極速輕量分科專冊・包含 A++ 頂標武器、高階翻船雷區、精選筆記與壓軸題詳解</p>
+  </div>
+  <div class="toc-box">
+    <h2>■ 數學科 8 大壓軸專題目錄</h2>
+    <div class="toc-grid"><a class="toc-item-link" href="#u1"><span class='toc-num'>01</span><span class='toc-title'>輔助線破題：長方形摺紙、平行線折線與旋轉全等</span><span class='toc-grp'>A++ 幾何起手式</span></a><a class="toc-item-link" href="#u2"><span class='toc-num'>02</span><span class='toc-title'>相似壓軸：A字／X字、子母相似、梯形切割與面積比</span><span class='toc-grp'>A++ 必考王牌</span></a><a class="toc-item-link" href="#u3"><span class='toc-num'>03</span><span class='toc-title'>圓形壓軸：切線垂直半徑、切線等長、公切線與圓冪相似</span><span class='toc-grp'>A++ 壓軸常客</span></a><a class="toc-item-link" href="#u4"><span class='toc-num'>04</span><span class='toc-title'>三心壓軸：平行四邊形隱藏重心、鈍角外心與內心比值</span><span class='toc-grp'>A++ 幾何壓軸</span></a><a class="toc-item-link" href="#u5"><span class='toc-num'>05</span><span class='toc-title'>二次函數壓軸：商業定價極值、拋物線截距面積與係數判別</span><span class='toc-grp'>A++ 代數核心</span></a><a class="toc-item-link" href="#u6"><span class='toc-num'>06</span><span class='toc-title'>數論平方數、等差等比規律建模與不等式整數解</span><span class='toc-grp'>A+～A++ 必考代數</span></a><a class="toc-item-link" href="#u7"><span class='toc-num'>07</span><span class='toc-title'>統計與機率壓軸：雙班盒狀圖推論、加權平均與不放回機率</span><span class='toc-grp'>A++ 高頻陷阱區</span></a><a class="toc-item-link" href="#u8"><span class='toc-num'>08</span><span class='toc-title'>非選題 2 題滿分攻略：策略決策建模與幾何證明書寫標準</span><span class='toc-grp'>衝 A++ 必拿 6 分</span></a></div>
+  </div>
+  
+            <section class="unit-block" id="u1">
+              <div class="u-head" style="background:#f3e8ff">
+                <span class="u-num">1</span>
+                <div>
+                  <div class="u-kicker">數學 A～A++・複合幾何與輔助線神技</div>
+                  <h3>輔助線破題：長方形摺紙、平行線折線與旋轉全等</h3>
+                </div>
+                <span class="badge">A++ 幾何起手式</span>
+              </div>
+              <div class="u-focus"><b>◎ 破題關鍵：</b>考「摺疊前後邊角全等＋平行線內錯角➜必藏等腰三角形」「設未知數 x 列畢氏定理」與「過鋸齒轉折點畫平行輔助線」。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ A++ 頂標武器</b><ul><li>長方形摺紙兩大鐵律：①「摺疊前後全等」（被摺過去的邊長、角度完全不變！）②「摺痕＋平行對邊＝必出現『等腰三角形』」（因為對稱角相等＋內錯角相等！）③要求折點距離 → 立刻把短邊設 x、另一段設 (L-x) 代入直角三角形畢氏定理！</li><li>平行線鋸齒狀多折線：只要看到兩條平行線間彎來彎去，<b>「過每一個尖角轉折點畫一條平行輔助線」</b>，立刻化為一連串內錯角／同側內角秒殺！</li><li>手拉手旋轉全等模型：兩個共頂點的正三角形（或正方形）並排，連接對應頂點必藏 <b>SAS 全等三角形</b>（兩邊各為大小正多邊形邊長、夾角皆為 60° + θ 或 90° + θ）！</li></ul></div>
+                <div class="col-box trap"><b>▲ 高階翻船雷區</b><ul><li>做長方形摺紙題時忘記「被摺過去的斜邊＝原長方形長邊（或寬邊）」，少用了一個等長條件就列不出畢氏定理！</li><li>看到圖形沒畫輔助線就硬猜角度（會考 A++ 幾何圖通常故意把關鍵的 1 條輔助線留白給你畫！）</li><li>兩平行線被折線夾角時，把「向右開口角總和＝向左開口角總和」方向看反！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] A++ 幾何「三大萬能輔助線口訣」</div><div class='mn-body'><b>看到「摺疊」</b>：找對稱等長邊 ＋ 設 x 列畢氏（長方形摺疊＋平行線 → 必生等腰三角形！）<br/><b>看到「平行多折」</b>：過每個轉折尖點作平行線（內錯角拆解 → 向左開口和 ＝ 向右開口和）<br/><b>看到「共頂點雙正圖形」</b>：鎖定旋轉中心找 SAS 手拉手全等（雙正△夾 60°；雙正方形夾 90°！）<br/><b>看到「中點」</b>：倍長中線 或 連中點線（平行底邊且一半）（直角三角形斜邊中點 → 連中線＝斜邊一半！）</div><div class='mn-sticky'>▸ 長方形摺紙題 90% 解法＝「等腰（內錯角）」＋「設 x 畢氏定理」！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 長方形對角線摺疊「x 設元解題SOP」</div><div class='mn-body'><b>標出等腰三角形</b>：對摺角相等＋平行線內錯角相等 → 兩底角相等 → 兩腰等長 (AF = CF)<br/><b>把兩腰設為 x，剩餘段設為 (長 − x)</b>：把邊長全部集中到旁邊那個直角三角形！<br/><b>列畢氏定理（x² 自動消掉變一元一次！）</b>：寬² + (長 − x)² = x² → 3 秒算出 x 與重疊面積！</div><div class='mn-sticky'>▸ 看到 `x²` 兩邊同時出現自動消掉＝算對方向的最佳驗證！</div></div></div>
+              <div class="a2-wrap"><div class='a2-q'><b>★ A++ 壓軸題 1：</b>【A++ 手拉手旋轉全等】如上圖，在線段 AE 同側作兩個正三角形 △ABC 與 △CDE（A、C、E 共線，邊長分別為 5 與 7）。連接 AD 與 BE 交於 P 點，請問 ∠APB 的度數與線段 BE、AD 的大小關係為何？<br/><span class='a2-ans'>✓ 正解：(A) AD ＝ BE，且 ∠APB ＝ 60°</span>｜<span>因為 CA = CB、CD = CE，且 A、C、E 共線知 ∠ACD = 60° + 60° = 120° = ∠BCE，故 △ACD ≅ △BCE（SAS）！由此得 AD = BE 且 ∠CAD = ∠CBE。在 △PAB 中：∠PAB = 60° − ∠CAD，∠PBA = 60° + ∠CBE = 60° + ∠CAD → 兩底角和 = 120° → 故 ∠APB = 180° − 120° = 60°！</span></div><div class='a2-q'><b>★ A++ 壓軸題 2：</b>【A++ 最短路徑（將軍飲馬對稱法）】在直角坐標平面上，已知定點 A(1, 3) 與 B(7, 5)，若點 P 在 X 軸上自由移動，則 PA ＋ PB 的「最小值」為何？此時 P 點坐標為何？<br/><span class='a2-ans'>✓ 正解：(A) 最小值 10；P(3.25, 0)</span>｜<span>作 A(1, 3) 關於 X 軸的對稱點 A'(1, −3)！連 A'B 即為最短距離：√((7-1)² + (5 - (-3))²) = √(6² + 8²) = √100 = 10！直線 A'B 斜率為 8/6 = 4/3，方程式 y + 3 = 4/3(x - 1)，代 y = 0 得 3 = 4/3(x-1) ⇒ x - 1 = 9/4 = 2.25 ⇒ x = 3.25！故 P(3.25, 0)！</span></div></div>
+            </section>
+            
+            <section class="unit-block" id="u2">
+              <div class="u-head" style="background:#f3e8ff">
+                <span class="u-num">2</span>
+                <div>
+                  <div class="u-kicker">數學 A～A++・相似三角形與比例線段壓軸</div>
+                  <h3>相似壓軸：A字／X字、子母相似、梯形切割與面積比</h3>
+                </div>
+                <span class="badge">A++ 必考王牌</span>
+              </div>
+              <div class="u-focus"><b>◎ 破題關鍵：</b>考一眼抓出圖中隱藏的「AA 相似（共同角／平行線／同為 90° 互餘）」並瞬間轉換成邊長比例與「面積比＝邊長平方比」。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ A++ 頂標武器</b><ul><li>三大秒殺相似模型：①「A 字＆X 字（看到平行線立刻找！）」②「直角子母相似（斜邊作高：h² = p · q、a² = p · c、b² = q · c）」③「一線三等角（K 字型：一條直線上三個 90° 或三個相等角 → 兩旁三角形必 AA 相似！）」</li><li>面積比兩條鐵律：①「相似三角形」面積比 ＝ <b>對應邊長平方比（a² : b²）</b> ②「等高三角形（不相似！）」面積比 ＝ <b>底邊比（a : b）</b>！（梯形對角線切出四塊：若上底:下底 = a:b，則四塊面積比永遠是 <b>a² : ab : ab : b²</b>！）</li><li>內角平分線性質：△ABC 中 AD 平分 ∠A 交 BC 於 D，則 <b>AB : AC = BD : DC</b>！</li></ul></div>
+                <div class="col-box trap"><b>▲ 高階翻船雷區</b><ul><li>把「等高三角形面積比（看底邊一次方）」跟「相似三角形面積比（看邊長平方）」搞混！（超級致命！）</li><li>算梯形對角線切出的左右兩塊（蝴蝶翅膀）面積時，忘記左右兩塊面積「永遠相等」，且等於上下兩塊面積的幾何平均數（√(S_上 · S_下)）！</li><li>相似對應頂點順序寫反，導致分子分母代顛倒！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] A++ 相似形「四大黃金模型」圖鑑</div><div class='mn-body'><b>梯形對角線模型</b>：上底 a、下底 b（AD // BC）（四塊面積比 ＝ a² : ab : ab : b²）<br/><b>直角子母模型</b>：Rt△ 斜邊作高分出 p, q（h² = pq｜a² = pc｜b² = qc）<br/><b>一線三垂直（K 字）</b>：同一直線上出現三個 90°（互餘角傳遞 → 兩側 Rt△ 必相似／全等！）<br/><b>平行四邊形 X 字</b>：邊上取分點連對頂點交對角線（平行對邊自動製造 X 字相似比！）</div><div class='mn-sticky'>▸ 看到『角平分線』別忘 AB : AC = BD : DC！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 幾何面積比轉換「防錯雙規則」</div><div class='mn-body'><b>兩三角形「相似」→ 邊長「平方比」</b>：△ADE ~ △ABC，若 AD:AB = 2:3；則 △ADE : △ABC = 4 : 9；下方梯形 DECB = 9 − 4 = 5（不是 3−2=1！）<br/><b>兩三角形「共高（同頂點）」→ 底邊「一次方比」</b>：△ABD 與 △ACD 共頂點 A（高相同）；若 BD : DC = 2 : 3；則 △ABD : △ACD = 2 : 3（絕不平方！）</div><div class='mn-sticky'>▸ A 字形永遠先算「小邊 : 總邊（AD : AB）」再平方！</div></div></div>
+              <div class="a2-wrap"><div class='a2-q'><b>★ A++ 壓軸題 1：</b>【A++ 一線三等角壓軸】如上圖，等邊（正）三角形 ABC 邊長為 9，D 在 BC 上且 BD ＝ 3（DC ＝ 6）。在 AC 邊上取一點 E 使 ∠ADE ＝ 60°。請問線段 CE 的長度為何？<br/><span class='a2-ans'>✓ 正解：(B) 2</span>｜<span>一線三 60° 經典壓軸！因為 ∠B = ∠ADE = ∠C = 60°，在平角 B–D–C 處：∠1(∠BDA) + 60° + ∠2(∠CDE) = 180° → ∠1 + ∠2 = 120°；又在 △ABD 中 ∠1 + ∠BAD = 120° → 得 <b>∠BAD = ∠CDE</b>！加上 ∠B = ∠C = 60°，秒證 <b>△ABD ~ △DCE（AA）</b>！列比例：AB/DC = BD/CE ⇒ 9/6 = 3/CE ⇒ CE = 2！</span></div><div class='a2-q'><b>★ A++ 壓軸題 2：</b>【A++ 角平分線＋相似複合】在 △ABC 中，AB ＝ 6、AC ＝ 9、BC ＝ 10。若 AD 為 ∠BAC 的內角平分線交 BC 於 D，過 D 作 DE // AB 交 AC 於 E，請問線段 DE 的長度為何？<br/><span class='a2-ans'>✓ 正解：(B) 3.6</span>｜<span>①由內角平分線性質：BD : DC = AB : AC = 6 : 9 = 2 : 3 → 故 DC : BC = 3 : 5！②因 DE // AB，得 △CDE ~ △CBA（A 字相似）→ DE/AB = DC/BC = 3/5 ⇒ DE = 6 × 3/5 = 3.6！（甚至完全不需要用到 BC = 10 這個冗餘數字，乾脆俐落！）</span></div></div>
+            </section>
+            
+            <section class="unit-block" id="u3">
+              <div class="u-head" style="background:#f3e8ff">
+                <span class="u-num">3</span>
+                <div>
+                  <div class="u-kicker">數學 A～A++・圓的切線、弦切角與綜合幾何</div>
+                  <h3>圓形壓軸：切線垂直半徑、切線等長、公切線與圓冪相似</h3>
+                </div>
+                <span class="badge">A++ 壓軸常客</span>
+              </div>
+              <div class="u-focus"><b>◎ 破題關鍵：</b>考「兩圓外公切線／內公切線長（平移連心線造直角三角形）」、「圓外切四邊形對邊和相等」、「直徑對 90°＋圓內接四邊形對角互補」，以及相交弦 AA 相似。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ A++ 頂標武器</b><ul><li>圓形三大必畫輔助線：①看到<b>切點</b> → 立刻「連圓心與切點」（必得 90°！）②看到<b>弦</b> → 「過圓心作弦心距」（必垂直平分弦，造直角三角形！）③看到<b>直徑</b> → 「連圓周上一點」（必得 90° 圓周角！）</li><li>切線長＆圓外切四邊形：圓外一點作兩切線必等長（PA = PB）；因此任何「圓外切四邊形」必滿足 <b>對邊和相等（AB + CD = AD + BC）</b>！</li><li>公切線長公式（平移造直角△）：兩圓半徑 R, r、連心線長 d → <b>外公切線長 = √(d² - (R-r)²)</b>；<b>內公切線長 = √(d² - (R+r)²)</b>！</li><li>圓內兩弦相交（AB 與 CD 交於 P）：由同弧圓周角相等秒證 △PAC ~ △PDB → <b>PA × PB = PC × PD</b>（相交弦定理）！</li></ul></div>
+                <div class="col-box trap"><b>▲ 高階翻船雷區</b><ul><li>看到「圓外切四邊形（圓在裡面）」和「圓內接四邊形（圓在外面）」把性質搞反！（圓外切＝<b>對邊和相等</b>；圓內接＝<b>對角互補 180°</b>！）</li><li>求兩圓外公切線長時，把 (R - r) 錯寫成 (R + r)！（外公切線兩圓在同側減半徑，內公切線在異側加半徑！）</li><li>忽略「兩圓外切時連心線長 d = R + r」，以為題目沒給連心線長！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 圓形壓軸「四大秒畫輔助線」清單</div><div class='mn-body'><b>1. 見切點 → 連圓心</b>：半徑 ⊥ 切線（90°）（馬上啟動畢氏定理或母子相似！）<br/><b>2. 見弦 → 作弦心距</b>：垂徑定理平分弦（r² = 弦心距² + (半弦)²）<br/><b>3. 見直徑 → 連圓周點</b>：直徑所對圓周角必為 90°（常與斜邊高、圓內接四邊形聯動）<br/><b>4. 見雙圓公切線 → 平移連心線</b>：外切線用 (R−r)，內切線用 (R+r)（外切兩圓外公切線＝2√Rr！）</div><div class='mn-sticky'>▸ 看到『圓外切等腰梯形』：腰長 = (上底+下底)/2，高 = 2r！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 外切四邊形 vs 內接四邊形防混對照</div><div class='mn-body'><b>圓內接四邊形（四頂點在圓上）</b>：對角互補：∠A + ∠C = 180°；外角等於內對角；若為平行四邊形 → 必為長方形！<br/><b>圓外切四邊形（四邊與圓相切）</b>：對邊和相等：AB + CD = AD + BC；面積 ＝ ½ × 內切圓半徑 r × 周長；若為平行四邊形 → 必為菱形！</div><div class='mn-sticky'>▸ 「內接看角（180°），外切看邊（對邊和等）」！</div></div></div>
+              <div class="a2-wrap"><div class='a2-q'><b>★ A++ 壓軸題 1：</b>【A++ 圓＋切線＋相似壓軸】在直角 △ABC 中，∠C ＝ 90°、AC ＝ 8、BC ＝ 6。今以股 AC 上某點 O 為圓心作一圓，使其同時與股 BC 相切於 C 點，且與斜邊 AB 相切於 D 點。請問此圓 O 的半徑 r 為何？<br/><span class='a2-ans'>✓ 正解：(C) 3</span>｜<span>面積法或切線等長皆可秒殺！斜邊 AB = √(8² + 6²) = 10。①連 OB 把 △ABC 切成 △OBC 與 △OAB（兩塊高皆為切點半徑 r）：△ ABC = 24 = 1/2(6)r + 1/2(10)r = 8r ⇒ r = 3！②也可用切線等長驗證：BD = BC = 6 → AD = 4，Rt△ADO 中 r² + 4² = (8-r)² ⇒ 16r = 48 ⇒ r = 3！</span></div><div class='a2-q'><b>★ A++ 壓軸題 2：</b>【A++ 圓內接四邊形＋直徑】四邊形 ABCD 內接於一圓，其中對角線 AC 恰好為此圓的直徑（長度為 10）。若 AB ＝ 6、AD ＝ 5√2，且點 B、D 分居直徑 AC 兩側，請問四邊形 ABCD 的總面積為何？<br/><span class='a2-ans'>✓ 正解：(B) 49</span>｜<span>因 AC = 10 為直徑，故 ∠ABC = ∠ADC = 90°！①Rt△ABC 中 BC = √(10² − 6²) = 8，面積 = 1/2 × 6 × 8 = 24；②Rt△ADC 中 CD = √(10² − (5√2)²) = √(100 − 50) = 5√2，面積 = 1/2 × 5√2 × 5√2 = 25！總面積 = 24 + 25 = 49！</span></div></div>
+            </section>
+            
+            <section class="unit-block" id="u4">
+              <div class="u-head" style="background:#f3e8ff">
+                <span class="u-num">4</span>
+                <div>
+                  <div class="u-kicker">數學 A～A++・三角形三心與平行四邊形重心</div>
+                  <h3>三心壓軸：平行四邊形隱藏重心、鈍角外心與內心比值</h3>
+                </div>
+                <span class="badge">A++ 幾何壓軸</span>
+              </div>
+              <div class="u-focus"><b>◎ 破題關鍵：</b>考「平行四邊形對角線＋邊中點 → 製造重心（三等分對角線！）」、「坐標平面求外心（直角秒取斜邊中點）」、「鈍角外心與圓周角 360°−2∠A」。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ A++ 頂標武器</b><ul><li>平行四邊形「隱藏重心」神結構：平行四邊形 ABCD 中，M、N 分別為 BC、CD 中點，連 AM、AN 交對角線 BD 於 P、Q → 因對角線互相平分，P 是 △ABC 重心、Q 是 △ACD 重心 → <b>BP = PQ = QD（完美三等分對角線 BD！）</b></li><li>等腰三角形三心共線：頂角平分線＝底邊中線＝底邊高（三線合一），故「外心 O、內心 I、重心 G 全部落在同一條對稱軸高上！」（設外接圓半徑 R，於直角三角形列 (h-R)² + (底/2)² = R² 秒求 R！）</li><li>坐標系外心秒殺：①若三點構成直角三角形（兩股平行 X、Y 軸），外心直接＝<b>斜邊兩端點的中點</b>！②直角三角形外心 O 與重心 G 距離 ＝ <b>斜邊長的 1/6</b>！</li></ul></div>
+                <div class="col-box trap"><b>▲ 高階翻船雷區</b><ul><li>等腰三角形求外接圓半徑 R 時，忘記外心 O 落在底邊高的延伸線上（或內部高上），直接把高除以 2 當 R（錯！只有直角三角形才是斜邊一半！）</li><li>平行四邊形隱藏重心切出的三角形面積比算錯（記住：△ABC 中三中線切 6 塊等面積，每塊占平行四邊形的 1/12！）</li><li>鈍角 △ABC 外心 O，誤用 `∠BOC = 2∠A`（錯！鈍角時 ∠A > 90°，2∠A 超過 180°，正確是 `∠BOC = 360° − 2∠A`！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] A++ 三心「三大進階模型」總匯</div><div class='mn-body'><b>平行四邊形藏重心</b>：頂點連兩對邊中點交對角線（對角線完美三等分（1 : 1 : 1）！）<br/><b>等腰三角形求外接圓 R</b>：設 OA = OB = R，於底半直角△列畢氏（(h − R)² + (底/2)² = R²）<br/><b>內心面積＋角平分線</b>：△IAB : △IBC : △ICA ＝ c : a : b（r ＝ 2×面積 ÷ 周長）<br/><b>坐標系重心速算</b>：G = ((x₁+x₂+x₃)/3, (y₁+y₂+y₃)/3)（直角坐標內心 I = (r, r)（直角在原點）！）</div><div class='mn-sticky'>▸ 平行四邊形遇到「邊中點＋對角線」→ 99% 考重心 2:1！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 鈍角 vs 銳角外心角度對照</div><div class='mn-body'><b>銳角 △ABC（外心 O 在內部）</b>：∠A 對劣弧 BC（度數 2∠A < 180°）；圓心角 ∠BOC ＝ 2∠A；例：∠A = 65° → ∠BOC = 130°<br/><b>鈍角 △ABC（外心 O 在外部）</b>：∠A 對優弧 BC（度數 2∠A > 180°）；劣弧 BC ＝ 360° − 2∠A；故圓心角 ∠BOC ＝ 360° − 2∠A！（例：∠A=115° → 130°）</div><div class='mn-sticky'>▸ 看到外心問角度 → 第一秒檢查題目有沒有講「銳角／鈍角」！</div></div></div>
+              <div class="a2-wrap"><div class='a2-q'><b>★ A++ 壓軸題 1：</b>【A++ 三心綜合】在 △ABC 中，三邊長為 AB ＝ 10、BC ＝ 14、CA ＝ 12，G 為重心、I 為內心。已知直線 IG 恰好「平行」於底邊 BC，若問這件事是否成立（即任意三角形中『IG // BC』的充要條件為何）？請利用重心與內心到底邊 BC 的距離推導！<br/><span class='a2-ans'>✓ 正解：(A) 成立！因為重心到 BC 距離為 h/3、內心到 BC 距離為 r = 2×面積/周長 = h·BC/(AB+BC+CA)，當 AB + CA ＝ 2·BC 時必平行！本題 10+12=22 ≠ 28，故「不平行」</span>｜<span>超神推導！設 BC 邊高為 h：①重心 G 到 BC 距離 = 1/3h；②內心 I 到 BC 距離 = r = (2△)/(a+b+c) = (a · h)/(a+b+c)。若 IG // BC，則兩距離相等：1/3h = (a · h)/(a+b+c) ⇒ a+b+c = 3a ⇒ b + c = 2a（即另外兩邊和＝該邊 2 倍！）本題中 AB + CA = 22 ≠ 2 × 14，故不平行 BC（反而 10 + 14 = 24 = 2 × 12，故 IG 平行於 CA！）。</span></div><div class='a2-q'><b>★ A++ 壓軸題 2：</b>【A++ 隱藏重心進階面積】承平行四邊形 ABCD（面積 72），M 為 BC 中點、N 為 CD 中點，AM、AN 交 BD 於 P、Q。請問五邊形 PMCNQ 的面積為何？<br/><span class='a2-ans'>✓ 正解：(C) 24</span>｜<span>由隱藏重心知 BP = PQ = QD（三等分 BD）。在 △BCD（面積 36）中：△BPM 底邊 BM = 1/2BC、高為 D 到 BC 高的 1/3（因 BP:BD = 1:3），故 △ BPM = 1/2×1/3× 36 = 6！同理 △ DQN = 6！故五邊形 PMCNQ = 36 - 6 - 6 = 24！</span></div></div>
+            </section>
+            
+            <section class="unit-block" id="u5">
+              <div class="u-head" style="background:#f3e8ff">
+                <span class="u-num">5</span>
+                <div>
+                  <div class="u-kicker">數學 A～A++・二次函數極值、平移與圖形交點</div>
+                  <h3>二次函數壓軸：商業定價極值、拋物線截距面積與係數判別</h3>
+                </div>
+                <span class="badge">A++ 代數核心</span>
+              </div>
+              <div class="u-focus"><b>◎ 破題關鍵：</b>考「利用拋物線對稱性（兩等高點中點即對稱軸 x=h！）」「配方法找最大利潤」「拋物線平移時 a 不變只改 (h, k)」。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ A++ 頂標武器</b><ul><li>拋物線「左右對稱」超級神鑰：若拋物線上兩點 (x₁, y₀) 與 (x₂, y₀) 的 <b>y 座標相同</b>，則對稱軸必為 <b>x = (x₁ + x₂)/(2)</b>！（完全不用硬解三元聯立，直接秒出頂點 x 坐標 h！）</li><li>商業定價最大營收建模：設漲價 x 次，總收入 R(x) = (新單價) × (新數量) = (p₀ + Δp · x)(q₀ - Δq · x) → 直接找兩根 x₁, x₂（讓括號為 0 的值），<b>最大值一定發生在兩根正中央 x = (x₁ + x₂)/(2)！</b>（免展開配方 5 秒秒殺！）</li><li>看圖判別 y = ax² + bx + c 係數正負：① <b>a 看開口</b>（上正下負）② <b>c 看 Y 軸交點</b>（原點上方正、下方負）③ <b>b 看對稱軸</b>（口訣「<b>左同右異</b>」：頂點在 Y 軸左側則 a, b 同號；右側則 a, b 異號！）④ <b>b² - 4ac 看與 X 軸交點數</b>（2 交點 >0、1 交點 =0、無交點 <0）⑤ <b>a+b+c 看 x=1 時的 y 值</b>；<b>a-b+c 看 x=-1 時的 y 值</b>！</li></ul></div>
+                <div class="col-box trap"><b>▲ 高階翻船雷區</b><ul><li>商業極值題算出頂點 x = 3.5，卻忘了「票價調整次數必須是整數」，沒把最接近的整數 x = 3 與 x = 4 代回檢查！</li><li>把「拋物線向右平移 3 單位」寫成 `y = a(x + 3)²`（寫反了！右減左加 → 應為 `y = a(x − 3)²`！）</li><li>忘記「拱橋／隧道最高點放原點 (0, h) 或 (0, 0)」建模最省算力！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 看圖判別 y = ax² + bx + c 六大係數密技</div><div class='mn-body'><b>a（開口）＆ c（Y 截距）</b>：上開 a>0、下開 a<0；交 Y 正軸 c>0（代 x = 0 即得 y = c）<br/><b>b（看對稱軸：左同右異）</b>：對稱軸 x = −b/(2a)（頂點在左 → ab > 0；在右 → ab < 0！）<br/><b>b² − 4ac（X 軸交點數）</b>：2 交點(>0)、相切(=0)、不交(<0)（一眼數與 X 軸碰幾次！）<br/><b>a+b+c / a−b+c / 4a+2b+c</b>：分別就是代 x = 1、x = −1、x = 2！（直接看該 x 處圖形在 X 軸上方或下方！）</div><div class='mn-sticky'>▸ 記住「左同右異」＋「代 x = 1, −1, 2」＝圖形判別題全殺！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 拱橋／投籃拋物線建模 3 步驟</div><div class='mn-body'><b>設頂點在 Y 軸上 (0, h)</b>：方程式瞬間簡化成 y = ax² + h（只有兩個未知數！）<br/><b>代入已知水寬／落點求 a</b>：例：水面寬 12 → 過 (6, 0) 代入秒算出負數 a<br/><b>代入題目要求的高度或船寬驗算</b>：注意「寬度 4 公尺的船正中通過」要代 <b>x = 2</b>（一半寬度！不是 x = 4！）</div><div class='mn-sticky'>▸ 隧道過車題永遠代「車寬的一半（x = W/2）」！</div></div></div>
+              <div class="a2-wrap"><div class='a2-q'><b>★ A++ 壓軸題 1：</b>【A++ 拋物線與三角形面積】已知拋物線 y = x² - 4x - 5 與 X 軸交於 A、B 兩點，頂點為 V。請問 △VAB 的面積為何？<br/><span class='a2-ans'>✓ 正解：(C) 27</span>｜<span>①因式分解 y = (x - 5)(x + 1) → 與 X 軸兩交點 A(−1, 0)、B(5, 0) → 底邊 AB = 5 - (-1) = 6！②配方 y = (x - 2)² - 9 → 頂點 V(2, −9) → 高 = |-9| = 9！③面積 = 1/2 × 6 × 9 = 27！</span></div><div class='a2-q'><b>★ A++ 壓軸題 2：</b>【A++ 雙拋物線平移複合】將拋物線 y = -2x² + 8x - 3 先「向左平移 3 單位」，再「向下平移 4 單位」，最後再「以 X 軸為對稱軸上下翻轉」，得到的新二次函數頂點坐標與開口係數為何？<br/><span class='a2-ans'>✓ 正解：(A) 頂點 (−1, −1)；開口係數 a ＝ +2</span>｜<span>①原式配方：y = -2(x² - 4x + 4) + 8 - 3 = -2(x - 2)² + 5 → 原頂點 (2, 5)、a = −2。②左移 3、下移 4 → 新頂點 (2-3, 5-4) = (-1, 1)，此時仍為 y = -2(x+1)² + 1。③以 X 軸為對稱軸上下翻轉（整個 y 變號！）→ y = +2(x+1)² - 1 → 最終頂點 <b>(−1, −1)</b>、開口係數 <b>a = +2</b>！</span></div></div>
+            </section>
+            
+            <section class="unit-block" id="u6">
+              <div class="u-head" style="background:#f3e8ff">
+                <span class="u-num">6</span>
+                <div>
+                  <div class="u-kicker">數學 A～A++・數論、數列規律與進階不等式建模</div>
+                  <h3>數論平方數、等差等比規律建模與不等式整數解</h3>
+                </div>
+                <span class="badge">A+～A++ 必考代數</span>
+              </div>
+              <div class="u-focus"><b>◎ 破題關鍵：</b>考數論結構（完全平方數所有質因數指數必為偶數）、等差數列前 n 項和 Sₙ 符號轉折點（何時和最大？），以及不等式開區間／閉區間端點是否含等號。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ A++ 頂標武器</b><ul><li>完全平方數鐵律：把數做標準分解式後，<b>每一個質因數的次方都必須是「偶數」</b>！（例：360 = 2³ × 3² × 5^1，想乘上最小正整數變平方數 → 補齊奇數次方的 2 × 5 = 10！）</li><li>等差數列「前 n 項和 Sₙ 最大／最小」秒殺法：若首項正、公差負（數列一路遞減），<b>把所有「正數項」全部加起來的那一刻，總和 Sₙ 最大！</b>（直接解 aₙ ≥ 0 找最後一個非負項即可，免背二次公式！）</li><li>不等式「恰有 k 個整數解」端點檢核法：先在數線上圈出這 k 個整數，再把「臨界值」實際代進去測一次，確定該端點到底是 `<` 還是 `≤`！（100% 不掉等號坑！）</li></ul></div>
+                <div class="col-box trap"><b>▲ 高階翻船雷區</b><ul><li>算等差數列 Sₙ 最大值時，若遇到某項剛好 aₖ = 0，忘了「S_k-1 和 Sₖ 一樣大（有兩個 n 同時達成最大值！）」</li><li>不等式求參數範圍時，忘記檢驗端點「等號成立時」整數個數會不會多一個或少一個！</li><li>數列規律題只看前 2 項就亂猜（務必同時驗算第 1、2、3 項，區分等差 vs 二階等差 n(n+1)/2 vs 等比 2^n！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] A++ 數列與數論「三大核心公式」</div><div class='mn-body'><b>等差通式＆和</b>：aₙ = a₁ + (n−1)d｜Sₙ = n(a₁+aₙ)/2（奇數項等差和 ＝ 中間項 × 項數！）<br/><b>等比通式</b>：aₙ = a₁ · rⁿ⁻¹（折紙厚度、細菌分裂、複利成長）<br/><b>二階三角形數</b>：1, 3, 6, 10, 15... ＝ n(n+1)/2（握手問題、比賽循環賽場數皆同此式！）<br/><b>完全平方數判別</b>：標準分解式所有質因數指數皆偶數（進階：正因數總個數必為「奇數」！）</div><div class='mn-sticky'>▸ 「拉燈泡開關／正因數個數為奇數」＝完全平方數！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 不等式「恰有 k 個整數解」端點檢核SOP</div><div class='mn-body'><b>先在數線上圈出指定的整數們</b>：例：x > 2 且 x ≤ a 恰有 3 個整數解 → 必為 3, 4, 5<br/><b>夾出參數落在哪兩個相鄰整數之間</b>：a 必落在 5 與 6 之間<br/><b>把 a = 5 與 a = 6 分別代回檢驗！</b>：代 a=5 → x≤5（含 3,4,5 共 3 個✔）；代 a=6 → x≤6（多出 6 變 4 個✘）→ 故 5 ≤ a < 6！</div><div class='mn-sticky'>▸ 參數端點永遠「實際代進去數一次整數個數」，3 秒保證 100% 正確！</div></div></div>
+              <div class="a2-wrap"><div class='a2-q'><b>★ A++ 壓軸題 1：</b>【A++ 數列建模壓軸】用相同長度的火柴棒排成蜂巢狀正六邊形列：第 1 個圖（1 個六邊形）用 6 根；第 2 個圖（並排 2 個共用一邊）用 11 根；第 3 個圖用 16 根……現有 1,000 根火柴棒，最多可以排成「第幾個圖」？排完後還剩下幾根火柴棒？<br/><span class='a2-ans'>✓ 正解：(A) 第 199 個圖；剩 4 根</span>｜<span>等差數列 aₙ = 6 + 5(n-1) = 5n + 1！令 5n + 1 ≤ 1000 ⇒ 5n ≤ 999 ⇒ n ≤ 199.8 → 最多排第 <b>199 個圖</b>，共用 5 × 199 + 1 = 996 根，剩下 1000 - 996 = 4 根！</span></div><div class='a2-q'><b>★ A++ 壓軸題 2：</b>【A++ 進階倍數＆餘數】有一堆紀念幣總數介於 300 到 400 枚之間。每 6 枚一數剩 4 枚，每 8 枚一數剩 6 枚，每 9 枚一數剩 7 枚。請問這堆紀念幣總共有幾枚？<br/><span class='a2-ans'>✓ 正解：(A) 358 枚</span>｜<span>超級經典「不足同餘」轉化！除 6 餘 4 ＝「不足 2」；除 8 餘 6 ＝「不足 2」；除 9 餘 7 ＝「不足 2」！故 (總數 + 2) 必為 [6, 8, 9] = 72 的倍數！介於 300～400 的 72 倍數是 72 × 5 = 360 → 總數 = 360 - 2 = 358 枚！驗算：358 = 6× 59+4 = 8× 44+6 = 9× 39+7，完美！</span></div></div>
+            </section>
+            
+            <section class="unit-block" id="u7">
+              <div class="u-head" style="background:#f3e8ff">
+                <span class="u-num">7</span>
+                <div>
+                  <div class="u-kicker">數學 A～A++・雙班盒狀圖陷阱與條件機率壓軸</div>
+                  <h3>統計與機率壓軸：雙班盒狀圖推論、加權平均與不放回機率</h3>
+                </div>
+                <span class="badge">A++ 高頻陷阱區</span>
+              </div>
+              <div class="u-focus"><b>◎ 破題關鍵：</b>考盒狀圖能確定與「絕對不能確定」的統計量邊界、合併兩班後的新中位數區間推論，以及「取後不放回」與「雙骰子點數和」機率。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ A++ 頂標武器</b><ul><li>盒狀圖「四大絕對不能推論的陷阱」：①<b>箱子畫得越長 ≠ 人數越多</b>（每一段永遠都是 <b>25%</b>，箱子長只代表「分數分散、不集中」！）②<b>看不到平均數（Mean）與眾數（Mode）</b>！③<b>看不到每個分數精準有幾個人</b>（除非剛好落在四分位數界線，且須注意重複分數！）④<b>不知道全班總人數時，無法比較兩班『實際人數』！</b></li><li>兩班合併計算「加權平均」：絕不可直接把兩班平均數相加除以 2（除非兩班人數相等）！必用 <b>rac{n₁ x平均_1 + n₂ x平均_2}{n₁ + n₂}</b>！</li><li>古典機率防錯：「同時抽 2 顆球」＝「取後不放回連抽 2 次」，分母是 <b>n(n-1)</b> 而非 n²；兩顆骰子請一律畫 <b>6 × 6 = 36 格方陣</b>，把相同點數當作「不同骰子（甲骰、乙骰）」才不會少算對稱情形！</li></ul></div>
+                <div class="col-box trap"><b>▲ 高階翻船雷區</b><ul><li>看到甲班盒狀圖 Q₁ \sim Q₂ 的寬度是 20 分、乙班只有 5 分，誤選「甲班這區間人數比乙班多」（大錯！若兩班人數相同，兩班這段都占 25%，人數其實一樣多！）</li><li>算「抽兩張牌點數和為 7」時，忘記『抽第一張 2、第二張 5』與『抽第一張 5、第二張 2』要對稱統一用有序或無序計算！</li><li>看到「全距較小」就誤以為「四分位距 IQR 一定較小」（錯！全距只看 Max − Min，中間 50% 分布完全可能相反！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 雙班盒狀圖「一定對 ✔ vs 未必對 ✘」黃金審核表</div><div class='mn-body'><b>✓ 盒狀圖「可以確定」的事</b>：全距（Max − Min）與四分位距（Q₃ − Q₁）大小比較；某班「至少一半（≥50%）」的人達到中位數 Q₂ 以上；兩班若人數相同，且甲班 Q₁ ＞ 乙班 Q₃ → 甲班≥75%的人贏過乙班 75% 的人！<br/><b>❌ 盒狀圖「絕對無法確定」的陷阱</b>：兩班的「平均數（Mean）」誰高誰低；兩班的「眾數（Mode）」是多少；「箱子比較寬」＝人數比較多（錯！寬＝分數分散！）</div><div class='mn-sticky'>▸ 盒狀圖比較人數前，第一秒先看「兩班總人數有沒有一樣」！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 會考機率「不重不漏」三大列舉工具</div><div class='mn-body'><b>6×6 二維表格</b>：兩顆骰子、兩個轉盤、抽兩張不同袋牌（36 格全部等機率，絕不會漏算 (4,6) vs (6,4)！）<br/><b>樹狀圖（不放回）</b>：同一袋連續抽 2 球、排隊順序（第二層分母自動減 1（n → n−1））<br/><b>反面扣減法（1 − P）</b>：題目看到「至少一個……」（至少 1 正面 ＝ 1 − (全部反面)！）</div><div class='mn-sticky'>▸ 看到「至少一個（at least one）」立刻用『1 − 全部都沒有』！</div></div></div>
+              <div class="a2-wrap"><div class='a2-q'><b>★ A++ 壓軸題 1：</b>【A++ 雙骰＋數論複合機率】同時擲甲、乙兩顆公正六面骰子，令甲骰點數為 a、乙骰點數為 b。請問使一元二次方程式 x² + ax + b = 0「有兩個相異實數解」（即判別式 a² - 4b > 0）的機率為何？<br/><span class='a2-ans'>✓ 正解：(A) 17/36</span>｜<span>嚴格逐一列舉 a² > 4b（a, b ∈ {1..6}）：
+• a=1: 1 > 4b → 0 個
+• a=2: 4 > 4b → 0 個（b=1 為重根不算相異！）
+• a=3: 9 > 4b ⇒ b ∈ {1, 2} → 2 個
+• a=4: 16 > 4b ⇒ b ∈ {1, 2, 3} → 3 個
+• a=5: 25 > 4b ⇒ b ∈ {1, 2, 3, 4, 5, 6} → 6 個
+• a=6: 36 > 4b ⇒ b ∈ {1, 2, 3, 4, 5, 6} → 6 個
+合計 = 0 + 0 + 2 + 3 + 6 + 6 = 17 種 → 機率 = 17/36！超正統 A++ 跨章節壓軸題！</span></div><div class='a2-q'><b>★ A++ 壓軸題 2：</b>【A++ 中位數區間反推】某班 40 位同學的段考分數由低到高排列，已知第 10 位是 62 分、第 11 位是 64 分、第 20 位是 74 分、第 21 位是 78 分。若後來老師發現全班「原本最低的 5 個人」各漏加了 10 分（但加完後這 5 人的分數仍都低於 60 分），請問修正成績後，全班的「中位數」與「平均數」各如何變化？<br/><span class='a2-ans'>✓ 正解：(A) 中位數不變（仍為 76 分）；平均數增加 1.25 分</span>｜<span>①最低 5 人加完 10 分仍低於 60 分，完全不影響第 20、21 位的排名與分數 → 中位數仍為 (74+78)/2 = 76 分（不變！）②全班總分增加 5 × 10 = 50 分，均攤給 40 人 → 平均數增加 50 ÷ 40 = 1.25 分！</span></div></div>
+            </section>
+            
+            <section class="unit-block" id="u8">
+              <div class="u-head" style="background:#f3e8ff">
+                <span class="u-num">8</span>
+                <div>
+                  <div class="u-kicker">數學 A～A++・非選擇題 2 題「滿分 6 分」實戰</div>
+                  <h3>非選題 2 題滿分攻略：策略決策建模與幾何證明書寫標準</h3>
+                </div>
+                <span class="badge">衝 A++ 必拿 6 分</span>
+              </div>
+              <div class="u-focus"><b>◎ 破題關鍵：</b>拆解台師大心測中心 0/1/2/3 分評分規準：第 1 題常考「生活情境代數／不等式／方案比較決策」，第 2 題常考「幾何性質證明（全等／相似／圓）＋延伸計算」。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ A++ 頂標武器</b><ul><li>心測中心 3 分滿分鐵律：①「策略正確」②「每一步計算／幾何理由完整無斷層」（幾何證明每推一步必寫出『理由』：如 `SAS 全等`、`同弧圓周角相等`、`兩直線平行內錯角相等`！）③「最後一句必須『正面回答題目問號』並寫上單位」！</li><li>非選第 1 題（方案比較／可行性判斷）：絕不可只寫「方案 B 比較划算」或只算其中一個方案！必須把「方案 A 費用」與「方案 B 費用」<b>兩邊都清楚列出算式並比大小</b>（若分區間，須寫出臨界點 x 的分段討論）！</li><li>就算時間不夠或最後一題卡關，也絕不交白卷！把題目隱含的「直角、平行、相似三角形寫出來並列出比例式」，往往就能穩拿 <b>1～2 分部分給分</b>！</li></ul></div>
+                <div class="col-box trap"><b>▲ 高階翻船雷區</b><ul><li>幾何證明跳步：「因為看起來全等，所以 AD = BC」（沒列出哪三個對應邊／角相等與全等性質 → 直接從 3 分降為 1 分！）</li><li>假設未知數沒寫「設……為 x」，直接劈頭寫方程式，或解出 x = 12.4 卻忘記說明「人數／張數須取整數 13」</li><li>只寫出正確答案數字「42」卻完全沒有推導過程（依會考非選規準，無合理過程只有答案通常僅給 <b>0～1 分</b>！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 台師大心測中心「非選題 0～3 分評分規準」揭密</div><div class='mn-body'><b>滿分：策略正確 ＋ 過程完整無誤 ＋ 結論清晰</b>：每個幾何推論都有依據、代數定義清楚、準確回答問題<br/><b>微瑕：策略正確但計算微誤／或理由略有疏漏</b>：例：證明少寫一組角相等理由、或忘記取整數<br/><b>起步：方向正確僅完成一半（如只證明完第(1)小題）</b>：有部分正確算式或找到關鍵幾何關係<br/><b>空白、策略完全錯誤、或只有答案完全無過程</b>：切忌只寫一個數字！</div><div class='mn-sticky'>▸ 非選題 3 分密碼：「設清楚 → 寫理由 → 列算式 → 答問句」！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 非選兩大題型「滿分標準答題模板」</div><div class='mn-body'><b>非選第 1 題：生活決策／代數建模</b>：① 設未知數：設……為 x（註明正整數）；② 分項列式：方案甲＝……、方案乙＝……；③ 列式比較：由題意列不等式或方程式求解<br/><b>非選第 2 題：幾何證明＋計算</b>：① 標明目標：在 △___ 與 △___ 中：；② 條列 3 條件（括號註明：已知／對頂角／平行內錯角）；③ 寫結論：故 △___ ≅/∼ △___（註明 SAS / AA）</div><div class='mn-sticky'>▸ 條列式編號 (1)(2)(3) 分行寫，版面清爽＝零誤判滿分！</div></div></div>
+              <div class="a2-wrap"><div class='a2-q'><b>★ A++ 壓軸題 1：</b>【A++ 非選第 2 題：幾何證明＋計算】正方形 ABCD 邊長為 12，E 為 CD 邊上一點且 CE ＝ 4（DE ＝ 8）。在 BC 邊上取一點 F 使 AE ⊥ EF，延長 EF 交 AB 的延長線於 G 點。若要完整證明 △ADE ~ △ECF 並求出「線段 CF 與 BG 的長度」，下列推論與數值何者「完全正確」？<br/><span class='a2-ans'>✓ 正解：(A) 由 ∠DAE + ∠AED = 90° = ∠CEF + ∠AED 得 ∠DAE = ∠CEF，加 ∠D = ∠C = 90°（AA 相似）→ CF ＝ 8/3；再由 △ECF ~ △GBF 得 BG ＝ 14</span>｜<span>滿分 3 分證明鏈：①在 △ADE 與 △ECF 中：∠D = ∠C = 90°；因 AE ⊥ EF，∠AED + ∠CEF = 90°，又 ∠AED + ∠DAE = 90° → ∠DAE = ∠CEF → <b>△ADE ~ △ECF（AA）</b>！②列比例：AD/EC = DE/CF ⇒ 12/4 = 8/CF ⇒ CF = 8/3！③BF = 12 - 8/3 = 28/3，由 △ECF ~ △GBF（AA：90°＋對頂角）得 BG/4 = 28/3/8/3 = 7/2 ⇒ BG = 14！</span></div><div class='a2-q'><b>★ A++ 壓軸題 2：</b>【A++ 非選壓軸：受限定義域的極值討論】園丁想用總長 40 公尺的圍籬，利用現成的一道直牆作為其中一邊（靠牆那邊不需圍籬，僅圍另外三邊），圍出一個長方形花圃。請問當「牆長為 20 公尺」與「牆長縮短為 14 公尺」時，花圃能圍出的最大面積分別為多少平方公尺？<br/><span class='a2-ans'>✓ 正解：(A) 牆長 20m 時最大 200 m²；牆長 14m 時最大 182 m²</span>｜<span>A++ 必考「定義域受限的二次函數極值」！設靠牆長為 x，則兩側寬各為 (40 - x)/(2)，面積 A(x) = x · (40 - x)/(2) = -1/2(x - 20)² + 200！
+①牆長 20m（0 < x ≤ 20）：頂點 x = 20 剛好落在範圍內（寬為 10），最大面積 <b>200 m²</b>！
+②牆長僅 14m（0 < x ≤ 14）：頂點 x = 20 超出牆長限制！因 x ≤ 14 位於對稱軸左側持續遞增，最大面積改取右端點 x = 14（寬 = 13），最大面積 = 14 × 13 = 182 m²！</span></div></div>
+            </section>
+            
+
+<script>
+(function() {
+  const input = document.getElementById("readerSearch");
+  const cntEl = document.getElementById("readerCount");
+  const blocks = Array.from(document.querySelectorAll("section.unit-block, section.sec-card"));
+  if (input && blocks.length) {
+    input.addEventListener("input", () => {
+      const kw = input.value.trim().toLowerCase();
+      let shown = 0;
+      blocks.forEach((el) => {
+        const hit = !kw || el.textContent.toLowerCase().includes(kw);
+        el.classList.toggle("hidden-by-filter", !hit);
+        if (hit) shown++;
+      });
+      if (cntEl) cntEl.textContent = kw ? `找到 ${shown} 節` : "";
+    });
+  }
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("../sw.js").catch(() => {});
+  }
+})();
+</script>
+
+</body>
+</html>

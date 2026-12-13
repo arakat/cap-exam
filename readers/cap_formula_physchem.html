@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>國中理化必背公式＆化學反應速查總整理</title>
+<style>
+@page { size: A4; margin: 12mm 11mm; }
+* { box-sizing: border-box; }
+body {
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  color: #0f172a;
+  font-size: 10.6px;
+  line-height: 1.52;
+  margin: 0;
+}
+.cover {
+  color: #fff;
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 2.5px solid #0f172a;
+  margin-bottom: 12px;
+}
+.cover h1 { margin: 0 0 5px; font-size: 22px; }
+.cover p { margin: 0; font-size: 11.8px; opacity: 0.96; }
+.sec-card {
+  border: 1.8px solid #0f172a;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  background: #fffef9;
+  break-inside: avoid;
+}
+.sec-head {
+  padding: 7px 12px;
+  font-size: 13.5px;
+  font-weight: 900;
+  border-bottom: 1.5px solid #0f172a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sec-tag {
+  font-size: 9.5px;
+  font-weight: 800;
+  background: #ffffff;
+  border: 1px solid #0f172a;
+  border-radius: 99px;
+  padding: 1px 8px;
+}
+.sec-body { padding: 9px 12px; }
+.f-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.f-box {
+  background-color: #fffdf4;
+  border: 1.3px solid #94a3b8;
+  border-radius: 8px;
+  padding: 7px 9px;
+}
+.f-title { font-weight: 900; font-size: 11px; color: #0f172a; margin-bottom: 3px; }
+.f-eq {
+  font-family: "SF Mono", "Menlo", "PingFang TC", monospace;
+  font-size: 11.2px;
+  font-weight: 900;
+  color: #1d4ed8;
+  background: #eff6ff;
+  border-left: 3.5px solid #2563eb;
+  padding: 3px 7px;
+  border-radius: 4px;
+  margin: 3px 0 4px;
+  display: block;
+}
+.f-eq.red { color: #b91c1c; background: #fef2f2; border-left-color: #dc2626; }
+.f-eq.green { color: #15803d; background: #f0fdf4; border-left-color: #16a34a; }
+.f-eq.purple { color: #6d28d9; background: #f5f3ff; border-left-color: #7c3aed; }
+.f-note { font-size: 9.8px; color: #334155; }
+.trap-strip {
+  margin-top: 7px;
+  background: #fff1f2;
+  border: 1.2px solid #fda4af;
+  border-left: 4px solid #e11d48;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 10px;
+  color: #881337;
+  font-weight: 700;
+}
+table.ref-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.8px;
+  margin-top: 4px;
+}
+table.ref-tbl th, table.ref-tbl td {
+  border: 1px solid #94a3b8;
+  padding: 4px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+table.ref-tbl th {
+  background: #f1f5f9;
+  font-weight: 900;
+  color: #0f172a;
+}
+.verb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px 8px;
+  font-size: 9.4px;
+}
+.verb-row {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  padding: 3px 6px;
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+.verb-en { font-weight: 900; color: #0f172a; }
+.verb-zh { color: #475569; font-weight: 700; flex-shrink: 0; }
+
+/* === 極速手機／iPad 閱讀最佳化 === */
+html { scroll-behavior: smooth; }
+body {
+  max-width: 960px;
+  margin: 0 auto !important;
+  padding: 66px 14px 48px !important;
+  background: #edf4fb;
+  font-size: 14.5px !important;
+  line-height: 1.68 !important;
+  -webkit-text-size-adjust: 100%;
+}
+.reader-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 999;
+  background: rgba(15, 23, 42, 0.96);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  padding: max(8px, env(safe-area-inset-top)) 12px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-bottom: 2px solid #0284c7;
+}
+.reader-bar a, .reader-bar button {
+  flex-shrink: 0;
+  white-space: nowrap;
+  border: 1.5px solid #334155;
+  background: #1e293b;
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.reader-bar .r-home { background: #fde68a; color: #0f172a; border-color: #0f172a; }
+.reader-bar .r-pdf { background: #0284c7; color: #fff; border-color: #38bdf8; }
+.reader-search {
+  flex: 1 1 130px;
+  min-width: 110px;
+  max-width: 240px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #64748b;
+  background: #fff;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 700;
+  outline: none;
+}
+.toc-item-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 4px;
+  border-bottom: 1px dashed #cbd5e1;
+  border-radius: 6px;
+}
+.toc-item-link:active, .toc-item-link:hover { background: #fef9c3; }
+.u-head h3 { font-size: 17px !important; }
+.u-meta, .u-kicker { font-size: 12.5px !important; }
+.u-focus, .col-box, .mn-title, .mn-body, .a2-q, .f-title, .f-note, table.ref-tbl { font-size: 13.5px !important; }
+.f-eq { font-size: 13.5px !important; padding: 5px 9px !important; word-break: break-word; }
+.mn-sticky, .badge, .sec-tag { font-size: 12px !important; }
+.sec-head { font-size: 15.5px !important; }
+.toc-item, .toc-item-link { font-size: 13px !important; }
+.verb-grid { font-size: 12.5px !important; }
+.unit-block, .sec-card { scroll-margin-top: 72px; }
+.hidden-by-filter { display: none !important; }
+
+@media (max-width: 720px) {
+  .toc-grid, .two-col, .notes-grid, .f-grid { grid-template-columns: 1fr !important; }
+  .verb-grid { grid-template-columns: 1fr 1fr !important; }
+  .cover h1 { font-size: 19px !important; }
+  .cover p { font-size: 13px !important; }
+}
+@media (max-width: 440px) {
+  .verb-grid { grid-template-columns: 1fr !important; }
+}
+@media print {
+  .reader-bar { display: none !important; }
+  body { max-width: none !important; padding: 0 !important; background: #fff !important; font-size: 10.6px !important; line-height: 1.5 !important; }
+  .toc-grid, .two-col, .notes-grid, .f-grid { grid-template-columns: 1fr 1fr !important; }
+}
+
+</style>
+</head>
+<body>
+<div class="reader-bar">
+  <a class="r-home" href="../index.html">⬅️ 雙館首頁</a>
+  <input id="readerSearch" class="reader-search" type="search" placeholder="🔍 頁內快搜公式／單元..." />
+  <span id="readerCount" style="font-size:12px;color:#fde68a;font-weight:800;flex-shrink:0"></span>
+  <button type="button" onclick="window.print()">🖨️ 列印</button>
+  <a class="r-pdf" href="../handbooks/cap_formula_physchem.pdf" target="_blank">📥 下載 PDF</a>
+</div>
+
+  <div class="cover" style="background:#0f766e">
+    <h1>[理化] 國中理化必背公式＆化學反應速查總整理（國二～國三）</h1>
+    <p>完整涵蓋物理 7 大章節公式（密度、波光、熱學、力學浮力、牛頓運動、功與能、電學與電功率）＋ 化學 4 大核心速查表（原子量價數、莫耳濃度、金屬活性、必背反應式與酸鹼指示劑）！</p>
+  </div>
+
+  <section class="sec-card">
+    <div class="sec-head" style="background:#dcfce7"><span>【物理篇】一、密度・濃度・波動光學・熱學</span><span class="sec-tag">國二上必背</span></div>
+    <div class="sec-body">
+      <div class="f-grid">
+        <div class="f-box">
+          <div class="f-title">1. 密度與溶液濃度</div>
+          <span class="f-eq green">密度 D = M / V（常用單位：g/cm³；水 D = 1 g/cm³）</span>
+          <span class="f-eq green">重量百分濃度 P% = [ 溶質重 / (溶質重 + 溶劑重) ] × 100%</span>
+          <div class="f-note">稀釋守恆：稀釋前後「溶質質量不變」M₁P₁% = M₂P₂%。1 ppm = 1 mg / 1 kg 溶液。</div>
+        </div>
+        <div class="f-box">
+          <div class="f-title">2. 波動、聲速與回聲測距</div>
+          <span class="f-eq green">波速 v = f × λ = λ / T ｜ 頻率 f = 1 / T（單位 Hz）</span>
+          <span class="f-eq green">空氣聲速 v ≈ 331 + 0.6T(°C) m/s ｜ 回聲距離 d = (v × t) / 2</span>
+          <div class="f-note">同一介質中波速相同；響度看振幅(dB)、音調看頻率(Hz)、音色看波形。光速 c = 3×10⁸ m/s。</div>
+        </div>
+        <div class="f-box">
+          <div class="f-title">3. 凸透鏡成像速記表（焦距 f，物距 p）</div>
+          <div class="f-note">
+            • p＞2f：倒立縮小實像（相機）｜ p＝2f：倒立等大實像<br/>
+            • f＜p＜2f：倒立放大實像（投影機）｜ p＝f：不成像<br/>
+            • p＜f：<b>正立放大虛像</b>（放大鏡）。▲ <b>凹透鏡永遠「正立縮小虛像」</b>！
+          </div>
+        </div>
+        <div class="f-box">
+          <div class="f-title">4. 熱量與熱平衡（水比熱 s = 1 cal/g·°C）</div>
+          <span class="f-eq red">H = m × s × ΔT ｜ 熱平衡：H吸 = H放（無熱散失）</span>
+          <div class="f-note">熱量單位：1 cal = 4.2 J；1 kcal = 1000 cal。冰融化(0°C)或水沸騰(100°C)時「吸熱但溫度不變」，此時不可代 H=msΔT！</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-card">
+    <div class="sec-head" style="background:#e0f2fe"><span>【物理篇】二、力學・壓力・浮力・運動學・功與能</span><span class="sec-tag">國二下～國三上</span></div>
+    <div class="sec-body">
+      <div class="f-grid">
+        <div class="f-box">
+          <div class="f-title">1. 壓力、液壓與大氣壓力</div>
+          <span class="f-eq">固體壓力 P = F / A ｜ 液體壓力 P = h × D液（單位 gw/cm²）</span>
+          <span class="f-eq">帕斯卡原理：F₁ / A₁ = F₂ / A₂ ｜ 1 atm = 76 cmHg = 1033.6 gw/cm²</span>
+          <div class="f-note">虎克定律（彈性限度內）：F = k × Δx（伸長量與外力成正比）。</div>
+        </div>
+        <div class="f-box">
+          <div class="f-title">2. 浮力三大黃金公式（會考最愛考！）</div>
+          <span class="f-eq red">① 阿基米德：B = V排 × D液（萬用第一首選！）</span>
+          <span class="f-eq">② 減重法：B = W空氣 − W液體 ｜ ③ 浮體專用：B = W物</span>
+          <div class="f-note">口訣：浮體看「物重」（物重沒變浮力就不變！）；沉體看「排開液體體積 × 液體密度」。</div>
+        </div>
+        <div class="f-box">
+          <div class="f-title">3. 等加速度運動與牛頓三大定律</div>
+          <span class="f-eq">a = (v − v₀) / t ｜ v = v₀ + at ｜ S = v₀t + (1/2)at² ｜ v² = v₀² + 2aS</span>
+          <span class="f-eq red">牛頓第二定律：F淨 = m × a（1 N = 1 kg·m/s²；W = mg，g≈9.8）</span>
+          <div class="f-note"><b>v-t 圖神技</b>：圖線「斜率＝加速度 a」、「與時間軸圍出面積＝位移 S」（折返題必畫面積正負抵銷！）。</div>
+        </div>
+        <div class="f-box">
+          <div class="f-title">4. 功、功率、力學能與力矩</div>
+          <span class="f-eq">功 W = F × S（單位 J；力⊥位移則作功為 0！）｜ 功率 P = W / t（W）</span>
+          <span class="f-eq">動能 Ek = (1/2)mv² ｜ 重力位能 U = mgh ｜ 力矩 τ = F × d⊥</span>
+          <div class="f-note">無阻力時「力學能守恆」Ek + U = 定值。槓桿平衡：順時針總力矩 = 逆時針總力矩。動滑輪省力一半、費時(距)兩倍。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-card">
+    <div class="sec-head" style="background:#fef3c7"><span>【物理篇】三、電學・歐姆定律・電功率與電磁（壓軸核心！）</span><span class="sec-tag">國三必考 3～4 題</span></div>
+    <div class="sec-body">
+      <div class="f-grid">
+        <div class="f-box">
+          <div class="f-title">1. 電量、電流、歐姆定律與串並聯</div>
+          <span class="f-eq red">Q = I × t（庫侖 C）｜ 歐姆定律：V = I × R（伏特 = 安培 × 歐姆）</span>
+          <span class="f-eq">串聯：I同、V總=V₁+V₂、R總=R₁+R₂ ｜ 並聯：V同、I總=I₁+I₂、1/R總=1/R₁+1/R₂</span>
+          <div class="f-note">1 個電子電量 e = 1.6×10⁻¹⁹ C；1 莫耳電子 = 96500 C。安培計「串聯」、伏特計「並聯」！</div>
+        </div>
+        <div class="f-box">
+          <div class="f-title">2. 電能、電功率與電費「度數」換算</div>
+          <span class="f-eq red">電功率 P = I × V = I² R = V² / R（單位 瓦特 W = J/s）</span>
+          <span class="f-eq red">電能 E = P × t = Q × V = I V t ｜ 1 度電 = 1 kWh = 3.6 × 10⁶ J</span>
+          <div class="f-note">燈泡亮度看「實際電功率 P」：<b>串聯看 I²R（R 大越亮）</b>；<b>並聯看 V²/R（R 小越亮）</b>！右手開掌定則：大拇指 I、四指 B、掌心受力 F。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-card">
+    <div class="sec-head" style="background:#fce7f3"><span>【化學篇】原子量・莫耳計算・金屬活性・必背反應式與酸鹼表</span><span class="sec-tag">會考化學全範圍</span></div>
+    <div class="sec-body">
+      <div class="f-grid">
+        <div class="f-box">
+          <div class="f-title">1. 莫耳數與莫耳濃度（亞佛加厥數 6×10²³）</div>
+          <span class="f-eq purple">莫耳數 n = 質量(g) / 分子量 = 粒子數 / (6×10²³)</span>
+          <span class="f-eq purple">體積莫耳濃度 M = 溶質莫耳數 n / 溶液體積 V(公升 L)</span>
+          <div class="f-note">常用原子量：H=1, C=12, N=14, O=16, Na=23, Mg=24, S=32, Cl=35.5, Ca=40, Fe=56, Cu=64。質量守恆：反應前總重 = 反應後總重。</div>
+        </div>
+        <div class="f-box">
+          <div class="f-title">2. 常見離子價數＆金屬活性順序（必背口訣）</div>
+          <div class="f-note">
+            • <b>+1</b>：H⁺, Na⁺, K⁺, Ag⁺, NH₄⁺ ｜ <b>+2</b>：Mg²⁺, Ca²⁺, Ba²⁺, Zn²⁺, Cu²⁺, Fe²⁺<br/>
+            • <b>−1</b>：Cl⁻, OH⁻, NO₃⁻, HCO₃⁻ ｜ <b>−2</b>：O²⁻, S²⁻, SO₄²⁻, CO₃²⁻<br/>
+            • <b>活性大小</b>：<b>鉀＞鈉＞鈣＞鎂＞鋁＞碳＞鋅＞鐵＞錫＞鉛＞(氫)＞銅＞汞＞銀＞鉑＞金</b>（活性大搶氧＝還原劑；活性小金屬的氧化物較易被還原！）
+          </div>
+        </div>
+        <div class="f-box">
+          <div class="f-title">3. 會考 7 大必背化學反應式</div>
+          <div class="f-note">
+            ① 雙氧水製氧：2H₂O₂ —(MnO₂)→ 2H₂O + O₂↑<br/>
+            ② 碳酸鈣＋酸：CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑<br/>
+            ③ 石灰水驗 CO₂：Ca(OH)₂ + CO₂ → CaCO₃↓(白濁) + H₂O<br/>
+            ④ 酸鹼中和（放熱）：H⁺ + OH⁻ → H₂O（酸＋鹼 → 鹽＋水）<br/>
+            ⑤ 鎂帶燃燒：2Mg + O₂ → 2MgO（溶水呈鹼性）<br/>
+            ⑥ 酯化反應：有機酸 + 醇 —(濃H₂SO₄/加熱)→ 酯(香味) + 水<br/>
+            ⑦ 皂化反應：油脂 + NaOH → 肥皂(脂肪酸鈉) + 甘油（食鹽水鹽析）
+          </div>
+        </div>
+        <div class="f-box">
+          <div class="f-title">4. 酸鹼 pH 值與指示劑變色速查</div>
+          <table class="ref-tbl">
+            <tr><th>指示劑</th><th>酸性 (pH＜7)</th><th>中性 (pH＝7)</th><th>鹼性 (pH＞7)</th></tr>
+            <tr><td><b>石蕊試紙</b></td><td>紅色</td><td>不變色</td><td>藍色</td></tr>
+            <tr><td><b>酚酞指示劑</b></td><td>無色</td><td>無色</td><td><b>粉紅色</b></td></tr>
+            <tr><td><b>廣用試紙</b></td><td>紅・橙・黃</td><td><b>綠色</b></td><td>藍・靛・紫</td></tr>
+          </table>
+          <div class="f-note" style="margin-top:4px">25°C 時 [H⁺][OH⁻]=10⁻¹⁴；pH 每差 1，[H⁺] 濃度差 10 倍！加水稀釋酸液 pH 上升但永遠 ＜ 7。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<script>
+(function() {
+  const input = document.getElementById("readerSearch");
+  const cntEl = document.getElementById("readerCount");
+  const blocks = Array.from(document.querySelectorAll("section.unit-block, section.sec-card"));
+  if (input && blocks.length) {
+    input.addEventListener("input", () => {
+      const kw = input.value.trim().toLowerCase();
+      let shown = 0;
+      blocks.forEach((el) => {
+        const hit = !kw || el.textContent.toLowerCase().includes(kw);
+        el.classList.toggle("hidden-by-filter", !hit);
+        if (hit) shown++;
+      });
+      if (cntEl) cntEl.textContent = kw ? `找到 ${shown} 節` : "";
+    });
+  }
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("../sw.js").catch(() => {});
+  }
+})();
+</script>
+
+</body>
+</html>

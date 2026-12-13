@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>國中會考全範圍重點筆記｜自然科（38 單元）</title>
+<style>
+@page { size: A4; margin: 13mm 11mm; }
+body {
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  color: #1e293b; font-size: 11px; line-height: 1.5; margin: 0;
+}
+.cover {
+  background: #15803d; color: #fff;
+  padding: 20px 22px; border-radius: 14px; border: 2.5px solid #1e293b; margin-bottom: 12px;
+}
+.cover h1 { margin: 0 0 6px; font-size: 22px; }
+.cover p { margin: 0; font-size: 11.8px; opacity: 0.96; }
+.toc-box {
+  border: 2px solid #1e293b; border-radius: 12px; padding: 12px 14px;
+  background: #fffdf6; margin-bottom: 14px; break-inside: avoid;
+}
+.toc-box h2 { margin: 0 0 8px; font-size: 14px; color: #15803d; }
+.toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; }
+.toc-item { display: flex; align-items: center; gap: 6px; font-size: 10.2px; padding: 2px 0; border-bottom: 1px dashed #e2e8f0; }
+.toc-num {
+  background: #dcfce7; color: #15803d; font-weight: 900; padding: 1px 5px;
+  border-radius: 5px; border: 1px solid #15803d; flex-shrink: 0; font-size: 9.5px;
+}
+.toc-title { font-weight: 800; color: #0f172a; }
+.toc-grp { margin-left: auto; font-size: 9px; color: #64748b; flex-shrink: 0; }
+.group-banner {
+  font-size: 15.5px; font-weight: 900; padding: 7px 13px;
+  border: 2px solid #1e293b; border-radius: 10px; margin: 12px 0 9px; page-break-after: avoid;
+}
+.unit-block {
+  border: 1.8px solid #1e293b; border-radius: 12px; padding: 10px 12px;
+  margin-bottom: 10px; background: #fffef9; break-inside: avoid;
+}
+.u-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.u-num {
+  width: 27px; height: 27px; border-radius: 8px; border: 1.8px solid #1e293b; background: #fde68a;
+  display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; flex-shrink: 0;
+}
+.u-head h3 { margin: 0; font-size: 14px; font-weight: 900; }
+.u-meta { font-size: 10px; color: #475569; }
+.badge { padding: 1px 6px; border-radius: 99px; border: 1px solid #1e293b; font-weight: 800; }
+.badge.hot { background: #fde68a; }
+.u-focus { font-size: 10.8px; margin-bottom: 6px; background: #eff6ff; padding: 5px 8px; border-radius: 6px; }
+.two-col { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; margin-bottom: 6px; }
+.col-box { border-radius: 8px; padding: 6px 8px; border: 1.2px solid #cbd5e1; }
+.col-box.ok { background: #f0fdf4; border-color: #86efac; }
+.col-box.trap { background: #fff1f2; border-color: #fda4af; color: #881337; }
+.col-box ul { margin: 3px 0 0; padding-left: 14px; }
+.col-box li { margin-bottom: 2px; }
+.notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mini-note {
+  background-color: #fffdf4;
+  border: 1.3px solid #94a3b8; border-left: 3.5px solid #15803d; border-radius: 8px; padding: 6px 8px;
+}
+.mn-title { font-weight: 900; font-size: 10.8px; margin-bottom: 3px; color: #15803d; }
+.mn-body { font-size: 9.8px; color: #334155; }
+.mn-sticky { margin-top: 4px; font-size: 9.5px; font-weight: 800; background: #fef08a; padding: 2px 6px; border-radius: 4px; display: inline-block; }
+
+/* === 極速手機／iPad 閱讀最佳化 === */
+html { scroll-behavior: smooth; }
+body {
+  max-width: 960px;
+  margin: 0 auto !important;
+  padding: 66px 14px 48px !important;
+  background: #edf4fb;
+  font-size: 14.5px !important;
+  line-height: 1.68 !important;
+  -webkit-text-size-adjust: 100%;
+}
+.reader-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 999;
+  background: rgba(15, 23, 42, 0.96);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  padding: max(8px, env(safe-area-inset-top)) 12px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-bottom: 2px solid #0284c7;
+}
+.reader-bar a, .reader-bar button {
+  flex-shrink: 0;
+  white-space: nowrap;
+  border: 1.5px solid #334155;
+  background: #1e293b;
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.reader-bar .r-home { background: #fde68a; color: #0f172a; border-color: #0f172a; }
+.reader-bar .r-pdf { background: #0284c7; color: #fff; border-color: #38bdf8; }
+.reader-search {
+  flex: 1 1 130px;
+  min-width: 110px;
+  max-width: 240px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #64748b;
+  background: #fff;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 700;
+  outline: none;
+}
+.toc-item-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 4px;
+  border-bottom: 1px dashed #cbd5e1;
+  border-radius: 6px;
+}
+.toc-item-link:active, .toc-item-link:hover { background: #fef9c3; }
+.u-head h3 { font-size: 17px !important; }
+.u-meta, .u-kicker { font-size: 12.5px !important; }
+.u-focus, .col-box, .mn-title, .mn-body, .a2-q, .f-title, .f-note, table.ref-tbl { font-size: 13.5px !important; }
+.f-eq { font-size: 13.5px !important; padding: 5px 9px !important; word-break: break-word; }
+.mn-sticky, .badge, .sec-tag { font-size: 12px !important; }
+.sec-head { font-size: 15.5px !important; }
+.toc-item, .toc-item-link { font-size: 13px !important; }
+.verb-grid { font-size: 12.5px !important; }
+.unit-block, .sec-card { scroll-margin-top: 72px; }
+.hidden-by-filter { display: none !important; }
+
+@media (max-width: 720px) {
+  .toc-grid, .two-col, .notes-grid, .f-grid { grid-template-columns: 1fr !important; }
+  .verb-grid { grid-template-columns: 1fr 1fr !important; }
+  .cover h1 { font-size: 19px !important; }
+  .cover p { font-size: 13px !important; }
+}
+@media (max-width: 440px) {
+  .verb-grid { grid-template-columns: 1fr !important; }
+}
+@media print {
+  .reader-bar { display: none !important; }
+  body { max-width: none !important; padding: 0 !important; background: #fff !important; font-size: 10.6px !important; line-height: 1.5 !important; }
+  .toc-grid, .two-col, .notes-grid, .f-grid { grid-template-columns: 1fr 1fr !important; }
+}
+
+</style>
+</head>
+<body>
+<div class="reader-bar">
+  <a class="r-home" href="../index.html">⬅️ 雙館首頁</a>
+  <input id="readerSearch" class="reader-search" type="search" placeholder="🔍 頁內快搜公式／單元..." />
+  <span id="readerCount" style="font-size:12px;color:#fde68a;font-weight:800;flex-shrink:0"></span>
+  <button type="button" onclick="window.print()">🖨️ 列印</button>
+  <a class="r-pdf" href="../handbooks/cap_std_science.pdf" target="_blank">📥 下載 PDF</a>
+</div>
+
+  <div class="cover">
+    <h1>[自] 國中教育會考全範圍重點筆記｜自然科（全 38 單元）</h1>
+    <p>108 課綱分科極速輕量 A4 手冊・包含必考核心觀念、最常選錯想法排雷與重點圖解筆記｜互動刷題＆語音請開啟「國中會考總複習互動網」</p>
+  </div>
+  <div class="toc-box">
+    <h2>■ 自然科 38 單元速查總目錄</h2>
+    <div class="toc-grid"><a class="toc-item-link" href="#u1"><span class='toc-num'>01</span><span class='toc-title'>★ 細胞與顯微鏡</span><span class='toc-grp'>國一 生物</span></a><a class="toc-item-link" href="#u2"><span class='toc-num'>02</span><span class='toc-title'>擴散與滲透</span><span class='toc-grp'>國一 生物</span></a><a class="toc-item-link" href="#u3"><span class='toc-num'>03</span><span class='toc-title'>★ 養分與酵素</span><span class='toc-grp'>國一 生物</span></a><a class="toc-item-link" href="#u4"><span class='toc-num'>04</span><span class='toc-title'>★ 光合作用</span><span class='toc-grp'>國一 生物</span></a><a class="toc-item-link" href="#u5"><span class='toc-num'>05</span><span class='toc-title'>消化系統</span><span class='toc-grp'>國一 生物</span></a><a class="toc-item-link" href="#u6"><span class='toc-num'>06</span><span class='toc-title'>★ 運輸（植物＋血液循環）</span><span class='toc-grp'>國一 生物</span></a><a class="toc-item-link" href="#u7"><span class='toc-num'>07</span><span class='toc-title'>★ 神經與內分泌</span><span class='toc-grp'>國一 生物</span></a><a class="toc-item-link" href="#u8"><span class='toc-num'>08</span><span class='toc-title'>★ 恆定（體溫、呼吸、血糖、泌尿）</span><span class='toc-grp'>國一 生物</span></a><a class="toc-item-link" href="#u9"><span class='toc-num'>09</span><span class='toc-title'>★ 細胞分裂與生殖</span><span class='toc-grp'>國一 生物</span></a><a class="toc-item-link" href="#u10"><span class='toc-num'>10</span><span class='toc-title'>★ 遺傳</span><span class='toc-grp'>國一 生物</span></a><a class="toc-item-link" href="#u11"><span class='toc-num'>11</span><span class='toc-title'>★ 演化與分類</span><span class='toc-grp'>國一 生物</span></a><a class="toc-item-link" href="#u12"><span class='toc-num'>12</span><span class='toc-title'>★ 生態與生物多樣性</span><span class='toc-grp'>國一 生物</span></a><a class="toc-item-link" href="#u13"><span class='toc-num'>13</span><span class='toc-title'>★ 測量、密度與物質狀態</span><span class='toc-grp'>國二 理化</span></a><a class="toc-item-link" href="#u14"><span class='toc-num'>14</span><span class='toc-title'>★ 水溶液與濃度</span><span class='toc-grp'>國二 理化</span></a><a class="toc-item-link" href="#u15"><span class='toc-num'>15</span><span class='toc-title'>★ 波動與聲音</span><span class='toc-grp'>國二 理化</span></a><a class="toc-item-link" href="#u16"><span class='toc-num'>16</span><span class='toc-title'>★ 光學（反射、折射與透鏡）</span><span class='toc-grp'>國二 理化</span></a><a class="toc-item-link" href="#u17"><span class='toc-num'>17</span><span class='toc-title'>★ 溫度與熱量</span><span class='toc-grp'>國二 理化</span></a><a class="toc-item-link" href="#u18"><span class='toc-num'>18</span><span class='toc-title'>★ 元素、化合物與原子結構</span><span class='toc-grp'>國二 理化</span></a><a class="toc-item-link" href="#u19"><span class='toc-num'>19</span><span class='toc-title'>★ 化學反應與質量守恆</span><span class='toc-grp'>國二 理化</span></a><a class="toc-item-link" href="#u20"><span class='toc-num'>20</span><span class='toc-title'>★ 氧化還原與活性</span><span class='toc-grp'>國二 理化</span></a><a class="toc-item-link" href="#u21"><span class='toc-num'>21</span><span class='toc-title'>★ 電解質與酸鹼鹽</span><span class='toc-grp'>國二 理化</span></a><a class="toc-item-link" href="#u22"><span class='toc-num'>22</span><span class='toc-title'>★ 反應速率與化學平衡</span><span class='toc-grp'>國二 理化</span></a><a class="toc-item-link" href="#u23"><span class='toc-num'>23</span><span class='toc-title'>★ 有機化合物</span><span class='toc-grp'>國二 理化</span></a><a class="toc-item-link" href="#u24"><span class='toc-num'>24</span><span class='toc-title'>★ 力與平衡、摩擦力</span><span class='toc-grp'>國二 理化</span></a><a class="toc-item-link" href="#u25"><span class='toc-num'>25</span><span class='toc-title'>★ 壓力與大氣壓力</span><span class='toc-grp'>國二 理化</span></a><a class="toc-item-link" href="#u26"><span class='toc-num'>26</span><span class='toc-title'>★ 浮力與阿基米德原理</span><span class='toc-grp'>國二 理化</span></a><a class="toc-item-link" href="#u27"><span class='toc-num'>27</span><span class='toc-title'>★ 直線運動與速度圖形</span><span class='toc-grp'>國三 理化與地科</span></a><a class="toc-item-link" href="#u28"><span class='toc-num'>28</span><span class='toc-title'>★ 牛頓三大運動定律</span><span class='toc-grp'>國三 理化與地科</span></a><a class="toc-item-link" href="#u29"><span class='toc-num'>29</span><span class='toc-title'>★ 功與能、簡單機械</span><span class='toc-grp'>國三 理化與地科</span></a><a class="toc-item-link" href="#u30"><span class='toc-num'>30</span><span class='toc-title'>★ 基本電路、歐姆定律與電功率</span><span class='toc-grp'>國三 理化與地科</span></a><a class="toc-item-link" href="#u31"><span class='toc-num'>31</span><span class='toc-title'>★ 電流磁效應與電磁感應</span><span class='toc-grp'>國三 理化與地科</span></a><a class="toc-item-link" href="#u32"><span class='toc-num'>32</span><span class='toc-title'>★ 水循環、地下水與海岸地形</span><span class='toc-grp'>國三 理化與地科</span></a><a class="toc-item-link" href="#u33"><span class='toc-num'>33</span><span class='toc-title'>★ 岩石、礦物與地質事件</span><span class='toc-grp'>國三 理化與地科</span></a><a class="toc-item-link" href="#u34"><span class='toc-num'>34</span><span class='toc-title'>★ 板塊構造、地震與火山</span><span class='toc-grp'>國三 理化與地科</span></a><a class="toc-item-link" href="#u35"><span class='toc-num'>35</span><span class='toc-title'>★ 太陽系、晝夜與四季</span><span class='toc-grp'>國三 理化與地科</span></a><a class="toc-item-link" href="#u36"><span class='toc-num'>36</span><span class='toc-title'>★ 月相、日食、月食與潮汐</span><span class='toc-grp'>國三 理化與地科</span></a><a class="toc-item-link" href="#u37"><span class='toc-num'>37</span><span class='toc-title'>★ 大氣組成、天氣系統與鋒面</span><span class='toc-grp'>國三 理化與地科</span></a><a class="toc-item-link" href="#u38"><span class='toc-num'>38</span><span class='toc-title'>★ 颱風、季風與氣候變遷</span><span class='toc-grp'>國三 理化與地科</span></a></div>
+  </div>
+  <div class="group-banner" style="background:#dcfce7;border-left:6px solid #15803d">[自] 國一 生物</div>
+            <section class="unit-block" id="u1">
+              <div class="u-head">
+                <span class="u-num">1</span>
+                <div>
+                  <h3>細胞與顯微鏡</h3>
+                  <div class="u-meta">1上 1-1・1-2・1-4・跨科 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>幾乎都考「科學方法」：看實驗表格判斷操縱／控制／應變變因，其次是複式與解剖顯微鏡成像差異與細胞構造功能。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>對照實驗一次只能改一個條件（操縱變因），其他條件都要完全相同（控制變因）</li><li>看懂實驗表格：哪一欄是「刻意改變的（操縱）」、哪一欄是「最後測量的結果（應變）」</li><li>複式顯微鏡的像是上下顛倒、左右相反（轉 180°）；解剖顯微鏡則是正立立體像</li><li>粒線體進行呼吸作用產生能量；葉綠體行光合作用；細胞壁僅植物細胞具保護支撐功能</li><li>尺度比大小：原子 ＜ 分子 ＜ 細胞（約 10 μm） ＜ 器官 ＜ 地球 ＜ 太陽</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>選了同時改變兩個條件的實驗組（無法確定結果是哪個因素造成的）</li><li>把複式顯微鏡與解剖顯微鏡的成像方向、倍率調整時視野亮度變化搞混</li><li>誤以為「會移動」就是生物（植物大多不會移動，機器人會動也不是生物）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 生物的五個生命現象</div><div class='mn-body'><b>代謝</b>：身體裡的化學反應（例：呼吸、消化）<br/><b>生長</b>：個體慢慢變大、發育（例：種子長成大樹）<br/><b>感應</b>：對環境的變化有反應（例：碰到熱水縮手）<br/><b>繁殖</b>：產生下一代延續生命（例：母雞孵出小雞）<br/><b>恆定</b>：讓身體內部保持穩定（例：體溫、水分維持）</div><div class='mn-sticky'>▸ 生物生存四要素：陽光、空氣、水、養分</div></div><div class='mini-note'><div class='mn-title'>[筆記] 實驗的三種變因與顯微鏡成像</div><div class='mn-body'><b>複式顯微鏡（看透光薄片）</b>：倍率高（40x～400x），看細胞內部構造；成像：上下顛倒、左右相反（b → q）；移動口訣：像偏哪邊，玻片往哪邊移<br/><b>解剖顯微鏡（看立體不透光）</b>：倍率較低（20x～40x），看昆蟲、花藥立體外觀；成像：正立立體實像（b → b），方向不顛倒；移動口訣：像偏右上，標本往左下移回中央</div><div class='mn-sticky'>▸ 總放大倍率 ＝ 目鏡倍率 × 物鏡倍率</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u2">
+              <div class="u-head">
+                <span class="u-num">2</span>
+                <div>
+                  <h3>擴散與滲透</h3>
+                  <div class="u-meta">1上 1-3 ｜ <span class="badge ">會考偶爾考</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考物質進出細胞膜的方式（直接通過 vs 需特殊蛋白質協助），以及動植物細胞在不同濃度溶液中的萎縮／膨脹差異。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>擴散作用：物質由高濃度往低濃度移動，不需消耗能量</li><li>滲透作用：專指「水分子」通過細胞膜（半透膜）的擴散</li><li>小分子氣體（O₂、CO₂）與水可直接通過；葡萄糖、胺基酸、礦物質需經「特殊蛋白質通道」進出</li><li>大分子（澱粉、蛋白質、脂質）無法通過細胞膜，必須先消化分解成小分子</li><li>紅血球放清水會脹破；植物細胞因有細胞壁保護，放清水只會膨脹不會破！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為植物細胞放清水也會脹破（錯！植物有堅韌細胞壁撐住）</li><li>把葡萄糖當成可以直接穿過細胞膜脂質層的小分子（其實需要特殊蛋白質協助）</li><li>在濃食鹽水中誤以為鹽分子把細胞壓扁（其實是細胞內水分往外滲透流失）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 物質進出細胞膜的三道關卡</div><div class='mn-body'><b>直接穿越</b>：O₂、CO₂、H₂O（極小分子直接擴散）<br/><b>特殊蛋白質通道</b>：葡萄糖、胺基酸、礦物質（水也可走水通道）<br/><b>禁止通行</b>：澱粉、蛋白質、脂質（太大，需先消化分解）</div><div class='mn-sticky'>▸ 記住：水往溶質濃度高的地方流！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 動植物細胞泡清水 vs 濃食鹽水</div><div class='mn-body'><b>放入清水（外部濃度低）</b>：水分大量滲透進入細胞內；動物細胞（紅血球）：脹大 → 破裂；植物細胞：液胞膨大緊貼細胞壁 → 不會破裂<br/><b>放入濃食鹽水（外部濃度高）</b>：細胞內水分滲透流出到外面；動物細胞（紅血球）：明顯皺縮；植物細胞：細胞膜向內縮離細胞壁（外框不變）</div><div class='mn-sticky'>▸ 生理食鹽水（等張溶液）：水分進出速率相等，細胞形狀不變</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u3">
+              <div class="u-head">
+                <span class="u-num">3</span>
+                <div>
+                  <h3>養分與酵素</h3>
+                  <div class="u-meta">1上 2-1・2-2 ｜ <span class="badge hot">會考每年約 1 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考酵素的「專一性、重複使用性、高溫不可逆破壞 vs 低溫暫時抑制」，以及碘液測澱粉、本氏液加熱測葡萄糖。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>產生能量的三大養分：醣類（4 kcal/g）、蛋白質（4 kcal/g）、脂質（9 kcal/g）；水、礦物質、維生素不產能量</li><li>碘液（黃褐色）遇澱粉變藍黑色；本氏液（淺藍色）加葡萄糖「隔水加熱」變綠→黃→橘→紅（越紅糖越多）</li><li>酵素主要成分是蛋白質，具有專一性（一把鑰匙開一把鎖），反應前後不消耗可重複使用</li><li>低溫只會降低酵素活性（回溫可恢復）；高溫（如煮沸）會永久破壞結構，降溫也救不回來！</li><li>不同酵素有不同最適 pH：胃蛋白酶愛酸性、唾液澱粉酶愛中性、胰液酵素愛弱鹼性</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為把煮沸過的酵素放回 37°C 就會恢復活性（錯！高溫變性不可逆）</li><li>忘記本氏液必須「隔水加熱」才會變色（碘液不用加熱）</li><li>以為酵素在反應中會被消耗掉（酵素是催化劑，不會被用光）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 澱粉與葡萄糖的檢驗口訣</div><div class='mn-body'><b>碘液（測澱粉）</b>：原色：黃褐色；需不需要加熱？不需要！；有澱粉 → 變成「藍黑色」<br/><b>本氏液（測葡萄糖）</b>：原色：淺藍色；需不需要加熱？必須隔水加熱！；糖濃度低→高：綠 → 黃 → 橘 → 紅</div><div class='mn-sticky'>▸ 澱粉經唾液分解 → 產生麥芽糖／葡萄糖 → 本氏液加熱變色</div></div><div class='mini-note'><div class='mn-title'>[筆記] 酵素的四大特性與溫度效應</div><div class='mn-body'><b>專一性</b>：一種酵素只分解特定受質（澱粉酶不能分解蛋白質）<br/><b>重複使用</b>：催化反應但不被消耗（反應後總量維持不變）<br/><b>低溫抑制</b>：0°C 僅暫時變慢（回溫至 37°C 可恢復活性）<br/><b>高溫破壞</b>：煮沸使結構永久變性（降回 37°C 也救不回來）</div><div class='mn-sticky'>▸ 人體酵素最適溫度約 37°C</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u4">
+              <div class="u-head">
+                <span class="u-num">4</span>
+                <div>
+                  <h3>光合作用</h3>
+                  <div class="u-meta">1上 2-3 ｜ <span class="badge hot">會考每年約 1 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考光反應與碳反應的原料／產物／發生順序，以及葉片澱粉檢測實驗中「沸水軟化、酒精隔水加熱脫色、碘液染色」各自目的。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>光合作用總式：水 ＋ 二氧化碳 —(光能、葉綠體)→ 葡萄糖 ＋ 氧氣 ＋ 水</li><li>第一階段（光反應）：葉綠素吸光，將水分解產生「氧氣」與能量（需光）</li><li>第二階段（碳反應）：利用能量將「二氧化碳」合成「葡萄糖」（不需直接照光，但仰賴光反應能量）</li><li>葉片檢測澱粉步驟：①沸水煮軟角質層 ②酒精「隔水加熱」溶出葉綠素（防起火！）③熱水漂洗 ④滴碘液</li><li>葉片製造的葡萄糖會先暫存為「澱粉」，再轉為蔗糖由韌皮部運送到全株</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為氧氣來自二氧化碳（錯！氧氣是光反應分解「水」產生的！）</li><li>以為酒精可以直接用酒精燈直火加熱（極危險易燃！必須「隔水加熱」）</li><li>以為植物白天只行光合作用、晚上才行呼吸作用（錯！植物「日夜 24 小時」都行呼吸作用！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 光合作用兩大階段總圖</div><div class='mn-body'><b>吸收原料</b>：根部吸水（木質部運上）、氣孔吸 CO₂<br/><b>光反應（需光）</b>：葉綠素吸光 → 分解水 → 釋放 O₂ ＋ 產生能量<br/><b>碳反應（用能量）</b>：利用能量 → 把 CO₂ 合成 葡萄糖（暫存成澱粉）</div><div class='mn-sticky'>▸ 植物 24 小時都在呼吸，只是白天光合作用更強！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 葉片澱粉檢測四步驟</div><div class='mn-body'><b>沸水煮葉片</b>：軟化角質層、破壞細胞，停止反應<br/><b>酒精隔水加熱</b>：溶出葉綠素褪色（酒精易燃禁直火）<br/><b>熱水漂洗</b>：洗去酒精並讓變脆的葉片恢復柔軟<br/><b>滴加碘液</b>：照光有葉綠素處變藍黑、遮光處維持黃褐</div><div class='mn-sticky'>▸ 實驗前先將盆栽置於暗室 2 天：耗盡葉片原有澱粉</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u5">
+              <div class="u-head">
+                <span class="u-num">5</span>
+                <div>
+                  <h3>消化系統</h3>
+                  <div class="u-meta">1上 2-4 ｜ <span class="badge ">會考偶爾考</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考消化管順序、各消化液分泌處與作用處（肝臟分泌膽汁→膽囊儲存→小腸作用）、以及澱粉／蛋白質／脂質各自開始被消化的器官。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>消化管（食物會經過）：口 → 咽 → 食道 → 胃 → 小腸 → 大腸 → 肛門</li><li>消化腺（食物不進入，分泌消化液）：唾腺、胃腺、肝臟、胰臟、腸腺</li><li>三大養分最初消化地點：澱粉（口腔）→ 蛋白質（胃）→ 脂質（小腸）</li><li>肝臟分泌「膽汁」（不含任何消化酵素！），僅將大脂肪球乳化成小油滴以增加接觸面積</li><li>小腸是「最終消化」與「最主要吸收」場所，內壁有大量「絨毛」可大幅增加吸收表面積</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為膽汁是由「膽囊」分泌的（錯！是「肝臟」分泌、膽囊只是儲存倉庫）</li><li>以為膽汁含有分解脂肪的酵素（錯！膽汁完全不含酵素，只做物理性乳化，真正分解脂質的是胰液！）</li><li>以為食物會流進肝臟和胰臟（錯！食物只走消化管，不進入肝臟和胰臟）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 三大養分的消化路線圖</div><div class='mn-body'><b>澱粉（醣類）</b>：口腔開始 → 小腸完成（終產物：葡萄糖）<br/><b>蛋白質</b>：胃部開始 → 小腸完成（終產物：胺基酸）<br/><b>脂質</b>：小腸開始（膽汁乳化＋胰液）（終產物：脂肪酸＋甘油）<br/><b>水分與殘渣</b>：小腸吸收大部分，大腸吸餘水（食物不進入肝、膽、胰）</div><div class='mn-sticky'>▸ 絨毛＝增加吸收表面積（像毛巾一樣吸水快）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 物理消化 vs 化學消化</div><div class='mn-body'><b>物理消化（變小塊，分子不變）</b>：牙齒咀嚼、胃與腸的蠕動攪拌；膽汁將大脂肪球乳化成細小油滴；目的：增加與消化酵素的接觸面積<br/><b>化學消化（酵素剪斷，變小分子）</b>：唾液澱粉酶分解澱粉；胃液蛋白酶分解蛋白質；胰液與腸液在小腸完成最終分解</div><div class='mn-sticky'>▸ 人體內最重要吸收器官＝小腸</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u6">
+              <div class="u-head">
+                <span class="u-num">6</span>
+                <div>
+                  <h3>運輸（植物＋血液循環）</h3>
+                  <div class="u-meta">1上 3-1～3-4 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考植物維管束（木質部／韌皮部位置、環狀剝皮、年輪）與人體心臟四腔室、體循環／肺循環充氧血路線、動靜脈與瓣膜方向。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>植物維管束：莖內「內木外韌」（葉脈則是「上木下韌」）；木質部運水（由下往上），韌皮部運養分（上下雙向）</li><li>環狀剝皮剝掉「樹皮（含韌皮部）」，根部得不到葉子做的養分先餓死，整棵樹才枯死</li><li>心臟四腔室口訣：「上房下室、房連靜脈、室連動脈」；心房→心室→動脈，有瓣膜防逆流</li><li>體循環：左心室 → 主動脈 → 全身微血管（變缺氧血）→ 上下大靜脈 → 右心房</li><li>肺循環：右心室 → 肺動脈（缺氧血！）→ 肺泡微血管（變充氧血）→ 肺靜脈（充氧血！）→ 左心房</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>誤以為「動脈一定流充氧血、靜脈一定流缺氧血」（錯！肺動脈流缺氧血、肺靜脈流充氧血！動靜脈是依『血流方向』定義：離心動脈、回心靜脈）</li><li>搞混心臟左右邊（看課本圖要想像自己躺在紙上：圖的左邊是右心房／右心室，圖的右邊是左心房／左心室！）</li><li>以為環狀剝皮是切斷木質部導致葉子立刻缺水（剝樹皮切斷的是韌皮部，木質部在裡面！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 植物維管束與環狀剝皮</div><div class='mn-body'><b>木質部（在內側／葉脈上方）</b>：運送：水分與礦物質；方向：只由下往上（蒸散作用為主要拉力）；累積在莖內部形成「木材」與「年輪」<br/><b>韌皮部（在外側／葉脈下方）</b>：運送：光合作用製造的養分（蔗糖）；方向：可往上也可往下（雙向運送）；位於樹皮內側 → 環狀剝皮切斷此處，根先餓死</div><div class='mn-sticky'>▸ 蒸散作用＝水由氣孔散失，拉動水分上升的頭號動力</div></div><div class='mini-note'><div class='mn-title'>[筆記] 人體雙循環路線圖（左充氧・右缺氧）</div><div class='mn-body'><b>左心室 → 主動脈 → 全身微血管</b>：送出充氧血給全身細胞，換成缺氧血<br/><b>上下大靜脈 → 右心房 → 右心室</b>：缺氧血回到右心，準備送往肺部換氣<br/><b>右心室 → 肺動脈 → 肺泡微血管</b>：排出 CO₂、吸收 O₂，變回鮮紅充氧血<br/><b>肺靜脈 → 左心房 → 左心室</b>：充氧血回左心，再次打向全身！</div><div class='mn-sticky'>▸ 手背青筋是靜脈；量脈搏摸的是動脈！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u7">
+              <div class="u-head">
+                <span class="u-num">7</span>
+                <div>
+                  <h3>神經與內分泌</h3>
+                  <div class="u-meta">1上 4-1～4-3 ｜ <span class="badge hot">會考每年約 1 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考大腦／小腦／腦幹／脊髓各自掌管功能、手碰熱鍋縮手 vs 看到球接球的神經傳導路徑差異，以及胰島素／升糖素／腎上腺素作用。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>中樞神經分工：大腦（意識思考語言記憶）、小腦（平衡協調）、腦幹（生命中樞：呼吸心跳吞嚥眨眼）、脊髓（軀幹四肢反射與傳導）</li><li>意識反應必經大腦（例：看到尺掉下來用手接住）；反射不經大腦（例：手碰燙鍋立刻縮回＝脊髓；瞳孔遇強光縮小＝腦幹）</li><li>手碰熱鍋「先縮手（脊髓反射）才感覺到痛（訊號同時傳到大腦）」</li><li>神經系統：作用快、時間短、範圍局部；內分泌系統（靠血液運激素）：作用慢、時間長、範圍廣</li><li>重要激素：胰島素（降血糖）、升糖素（升血糖）、腎上腺素（緊急狀況心跳加速、血壓升、血糖升）、甲狀腺素（促代謝）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>把「眼睛接尺」誤當成脊髓反射（錯！看到尺掉下→決定接住，經過視覺與大腦，是意識反應！）</li><li>把「瞳孔縮放／打噴嚏／咳嗽」當成脊髓反射（錯！頭頸部反射中樞在『腦幹』！）</li><li>以為先覺得燙才縮手（錯！反射路徑短，先縮手才覺得燙）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 中樞神經分工一頁通</div><div class='mn-body'><b>大腦</b>：思考、語言、記憶、感覺（所有意識動作必經）<br/><b>小腦</b>：協調肌肉、維持平衡（走平衡木、騎單車）<br/><b>腦幹</b>：生命中樞＋頭頸反射（呼吸心跳、眨眼瞳孔）<br/><b>脊髓</b>：傳導通道＋四肢反射（膝跳反射、碰燙縮手）</div><div class='mn-sticky'>▸ 神經＝快・短・局部；激素＝慢・久・廣泛（靠血液運送）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 內分泌腺與激素速查表</div><div class='mn-body'><b>腦垂腺</b>：內分泌總指揮＋生長激素（影響巨人症／侏儒症）<br/><b>甲狀腺</b>：促進細胞代謝與發育（過多心悸消瘦）<br/><b>腎上腺</b>：應付緊急危難（心跳快、血壓升、血糖升）<br/><b>胰島</b>：胰島素降糖、升糖素升糖（失調易得糖尿病）</div><div class='mn-sticky'>▸ 內分泌腺「沒有導管」，直接把激素送進血液！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u8">
+              <div class="u-head">
+                <span class="u-num">8</span>
+                <div>
+                  <h3>恆定（體溫、呼吸、血糖、泌尿）</h3>
+                  <div class="u-meta">1上 5-1～5-4 ｜ <span class="badge hot">會考每年約 1 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考內溫／外溫動物體溫調節曲線、呼吸運動力學（橫膈收縮下降→胸腔變大→吸氣）、以及腎臟過濾尿素與水分恆定。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>呼吸運動：吸氣＝肋骨上升、橫膈收縮下降 → 胸腔體積變大、壓力變小 → 空氣進入（肺本身無肌肉！）</li><li>呼氣＝肋骨下降、橫膈舒張上升 → 胸腔體積變小、壓力變大 → 空氣排出</li><li>內溫動物（鳥類、哺乳類）：天氣冷時血管收縮、發抖產熱、食慾增；天氣熱時血管擴張、排汗散熱</li><li>蛋白質代謝產生有毒「氨」→ 肝臟轉成「尿素」→ 腎臟過濾形成「尿液」排出（不是腎臟製造尿素！）</li><li>含氮廢物毒性：氨（魚類，直接擴散水中）＞ 尿素（兩生、哺乳類）＞ 尿酸（鳥類、昆蟲、爬蟲，最省水）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為「尿素」是腎臟製造的（錯！尿素是「肝臟」將氨轉換而成的，腎臟只負責過濾排泄！）</li><li>把「排便（糞便）」當成排泄作用（錯！排便是不被消化的食物殘渣，稱為排遺；排尿、排汗、呼出 CO₂ 才是排泄）</li><li>以為吸氣是因為肺部自己用力張大（肺沒有肌肉，是靠橫膈與肋間肌改變胸腔體積！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 吸氣與呼氣的物理原理</div><div class='mn-body'><b>吸氣（胸腔變大）</b>：肋骨上舉、橫膈收縮「下降」；胸腔體積變大 → 肺內壓力變小；外界大氣壓 ＞ 肺內壓 → 空氣灌入<br/><b>呼氣（胸腔變小）</b>：肋骨下降、橫膈舒張「上升」；胸腔體積變小 → 肺內壓力變大；肺內壓 ＞ 外界大氣壓 → 空氣壓出</div><div class='mn-sticky'>▸ 檢測呼出氣體：澄清石灰水變混濁（CO₂）、氯化亞鈷試紙藍變粉紅（水氣）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 含氮廢物的演化與人體排泄</div><div class='mn-body'><b>細胞代謝蛋白質 → 氨</b>：毒性最強，魚類直接排入水中<br/><b>肝臟解毒 → 尿素</b>：毒性較低，隨血液送往腎臟<br/><b>腎臟過濾 → 尿液</b>：經輸尿管→膀胱→尿道排出體外<br/><b>鳥類與昆蟲 → 尿酸</b>：毒性最低，不溶於水最省水（白色膏狀）</div><div class='mn-sticky'>▸ 腎靜脈血液比腎動脈：尿素「大幅減少」、氧氣也減少</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u9">
+              <div class="u-head">
+                <span class="u-num">9</span>
+                <div>
+                  <h3>細胞分裂與生殖</h3>
+                  <div class="u-meta">1下 1-1～1-3 ｜ <span class="badge hot">會考每年約 1 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考染色體複製次數與分裂次數（細胞分裂 1 複 1 分→2 子細胞 2n；減數分裂 1 複 2 分→4 配子 1n），以及植物營養器官繁殖、受精與胚胎發育。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>體細胞（2n）成對存在稱「同源染色體」；配子（精子、卵，1n）不成對、數目減半</li><li>細胞分裂：染色體複製 1 次、分裂 1 次 → 產生 2 個子細胞（2n，與母細胞完全相同）</li><li>減數分裂：染色體複製 1 次、連續分裂 2 次 → 產生 4 個配子（1n，數目減半，僅發生在生殖器官）</li><li>無性生殖（分裂、出芽、斷裂、孢子、營養器官繁殖）：不經配子結合，子代性狀與親代完全相同，利於保留優良品種但不利環境劇變適應</li><li>被子植物雙重重點：花藥產花粉（含精細胞）、胚珠含卵細胞；受精後「子房→果實、胚珠→種子」</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為減數分裂是染色體複製 2 次、分裂 2 次（錯！兩種分裂都只複製『1 次』！）</li><li>以為「種子繁殖」是無性生殖（錯！種子由精細胞與卵受精形成，是『有性生殖』！用根莖葉繁殖才是無性）</li><li>搞混果實與種子發育來源：子房膨大變果實（一個子房＝一顆果實）、胚珠變種子（幾顆胚珠受精就長幾顆種子）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 細胞分裂 vs 減數分裂超級比一比</div><div class='mn-body'><b>細胞分裂（生長・修復・無性生殖）</b>：發生處：全身各處體細胞；複製 1 次、分裂 1 次；子細胞數：2 個（染色體 2n 不變）<br/><b>減數分裂（產生精子・卵細胞）</b>：發生處：僅在生殖器官（睪丸、卵巢、花藥、胚珠）；複製 1 次、連續分裂 2 次；子細胞數：4 個（染色體減半為 1n）</div><div class='mn-sticky'>▸ 人類體細胞 46 條（23 對）；精子／卵 23 條（不成對）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 有性生殖 vs 無性生殖</div><div class='mn-body'><b>無性生殖（複製貼上）</b>：不需配子結合，單一親代即可繁殖；實例：草履蟲分裂、酵母菌出芽、落地生根葉繁殖；優點：快速、保留親代優良性狀（如甜果樹嫁接）<br/><b>有性生殖（基因洗牌）</b>：經減數分裂產配子 ＋ 受精作用；實例：開花植物結種子、人類與多數動物；優點：子代變異大，較能適應環境變遷</div><div class='mn-sticky'>▸ 桃子（1籽）＝1子房1胚珠；番石榴（多籽）＝1子房多胚珠</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u10">
+              <div class="u-head">
+                <span class="u-num">10</span>
+                <div>
+                  <h3>遺傳</h3>
+                  <div class="u-meta">1下 2-1～2-4 ｜ <span class="badge hot">會考每年約 1 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考孟德爾顯隱性單性雜交（特別是 Aa×Aa 產生 3:1、隱性子代 aa 反推父母皆有 a）、ABO 血型配對、生男生女機率恆為 1/2 與突變觀念。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>控制同一性狀的一對等位基因位於「同源染色體」相對位置上（AA／Aa 表現顯性、aa 表現隱性）</li><li>反推神器：只要父母皆顯性卻生出「隱性子代 aa」，父母基因型必定都是 Aa！</li><li>ABO 血型：A 型（IᴬIᴬ 或 Iᴬi）、B 型（IᴮIᴮ 或 Iᴮi）、AB 型（IᴬIᴮ）、O 型（ii）</li><li>人類性染色體：女生 XX、男生 XY；生男生女由「爸爸的精子（帶 X 或 Y）」決定，每一胎男女機率永遠各 1/2！</li><li>突變大多數對個體有害，但必須發生在「生殖細胞（配子）」才會遺傳給下一代</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為前兩胎都是女生，第三胎生男生的機率就會提高（錯！每胎都是獨立事件，生男生女永遠各 50%！）</li><li>以為皮膚曬傷造成體細胞突變會遺傳給小孩（錯！體細胞突變不會遺傳，生殖細胞突變才會）</li><li>以為 A 型和 B 型夫妻不可能生出 O 型小孩（若為 Iᴬi × Iᴮi，四種血型 A、B、AB、O 都有可能生出來！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 孟德爾遺傳與血型速解卡</div><div class='mn-body'><b>顯性 vs 隱性</b>：AA、Aa 表顯性；僅 aa 表隱性（白化症、捲舌常考）<br/><b>反推必勝技</b>：雙顯父母生出 aa 孩子（父母必為 Aa × Aa）<br/><b>ABO 血型基因</b>：Iᴬ、Iᴮ 為顯性；i 為隱性（Iᴬi × Iᴮi 可生四種血型）<br/><b>性別染色體</b>：卵永遠給 X；精子給 X 或 Y（每胎生男機率永遠 1/2）</div><div class='mn-sticky'>▸ 染色體 ＞ DNA ＞ 基因（基因是 DNA 上控制性狀的片段）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 人類染色體組成速記</div><div class='mn-body'><b>體細胞（46 條 ＝ 23 對）</b>：體染色體：44 條（22 對）；性染色體：2 條（1 對，XX 或 XY）；女生＝44 + XX；男生＝44 + XY<br/><b>生殖細胞（23 條，不成對）</b>：卵細胞：永遠是 22 + X；精子：22 + X 或 22 + Y（各占一半）；受精後恢復成 46 條（23 對）</div><div class='mn-sticky'>▸ 複製羊桃莉＝無性生殖（細胞核來自哪隻母羊，就長得像哪隻）</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u11">
+              <div class="u-head">
+                <span class="u-num">11</span>
+                <div>
+                  <h3>演化與分類</h3>
+                  <div class="u-meta">1下 3-1～3-6 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考達爾文天擇四步驟（個體差異→過度繁殖→生存競爭→適者生存）、學名規則（屬名相同親緣近）、五界與動植物分類檢索表。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>天擇關鍵觀念：變異（如抗藥性）是「原本就隨機存在」的，抗生素只是「篩選」出原本就抗藥的個體，不是抗生素『讓』細菌變抗藥！</li><li>分類階層由大到小：界、門、綱、目、科、屬、種（同種定義：自然狀況下能交配並產生具生殖力後代）</li><li>林奈二名法學名（拉丁文）：『屬名（首字大寫）＋ 種小名（全小寫）』；兩物種「屬名相同」代表親緣關係較近！</li><li>五界重點：原核（無核膜，細菌藍綠菌）、原生（藻類原生動物）、菌物（真菌，無葉綠體行分解）、植物、動物</li><li>植物四大類：蘚苔（無維管束）→ 蕨類（有維管束、孢子）→ 裸子（毬果種子裸露）→ 被子（開花結果）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>選成「長頸鹿為了吃高處樹葉而拼命拉長脖子」（這是錯的用進廢退說！正確是原本脖子就有長短差異，環境篩選出長脖個體存活）</li><li>看到兩個學名的「種小名」一樣就以為是近親（錯！要看前面第一個字『屬名』相不相同！）</li><li>以為病毒屬於原核生物界（錯！病毒無細胞構造，不屬於五界中的任何一界！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 達爾文「天擇說」四步驟</div><div class='mn-body'><b>遺傳變異（原本就有）</b>：族群中天生存在長脖與短脖／抗藥與不抗藥個體<br/><b>過度繁殖</b>：生物生出遠超過環境負荷數量的後代<br/><b>生存競爭</b>：食物、空間有限，個體間互相競爭<br/><b>適者生存（環境篩選）</b>：有利性狀者存活並繁衍，數代後族群比例改變</div><div class='mn-sticky'>▸ 化石是演化最直接的證據（越深地層化石越古老、構造越簡單）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 植物與五界分類快速檢索</div><div class='mn-body'><b>原核生物界</b>：無細胞核（無核膜）（大腸桿菌、藍綠菌）<br/><b>原生生物界</b>：最古老真核生物（草履蟲、昆布、矽藻）<br/><b>菌物界（真菌）</b>：有細胞壁、無葉綠體（酵母菌、黴菌、香菇）<br/><b>植物四大家族</b>：蘚苔→蕨→裸子→被子（依序出現維管束、種子、花果）</div><div class='mn-sticky'>▸ 同「種」＝自然交配能生出「有生殖能力」的後代（馬×驢＝騾不孕→不同種）</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u12">
+              <div class="u-head">
+                <span class="u-num">12</span>
+                <div>
+                  <h3>生態與生物多樣性</h3>
+                  <div class="u-meta">1下 4-1～5-2 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考族群大小估算（捉放法）、食物鏈能量遞減與毒素「生物放大」、互利共生／寄生／競爭／捕食分辨，以及外來種危害。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>生態組織階層：個體 → 族群（同種）→ 群集（多種生物）→ 生態系（生物＋非生物環境）→ 生物圈</li><li>捉放法公式：估計總數 N ＝ (初次標記數 × 再次捕獲數) ÷ 再捕中帶標記數</li><li>食物鏈箭頭方向永遠指向「吃人的人（能量流動方向）」：生產者 → 初級消費者 → 次級消費者</li><li>能量「單向流動、逐層遞減」（每層僅傳遞約 10%，不可循環）；物質（碳、氮）可藉分解者不斷循環！</li><li>生物累積（生物放大）：不易分解的毒素（重金屬、DDT）在食物鏈「越高階層濃度越高」</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>食物鏈箭頭畫反（記住：草 → 兔 → 蛇，箭頭是能量流向，不是誰吃誰的手指！）</li><li>以為能量也能像碳和氮一樣循環再利用（錯！能量大多以熱能散失，無法循環，必須靠太陽持續輸入！）</li><li>以為把外來種放生可以增加生物多樣性（錯！強勢外來種無天敵會排擠本土種，反而『降低』生物多樣性！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 能量流向 vs 毒素累積（反方向！）</div><div class='mn-body'><b>能量金字塔（越往上越少）</b>：太陽能 → 生產者（最多）→ 初級 → 次級 → 高級消費者（最少）；每往上一層只傳遞約 10%，其餘以熱能散失；能量單向流動「不能循環」，必須靠太陽源源不絕輸入<br/><b>生物放大（越往上越毒）</b>：重金屬（汞、鉛）、塑膠微粒、農藥不易排出；高級消費者吃下大量低階生物 → 毒素不斷累積濃縮；頂端掠食者（如老鷹、鮪魚、人類）體內濃度最高！</div><div class='mn-sticky'>▸ 族群密度改變四因子：出生＋遷入（增）；死亡＋遷出（減）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 生物間的五大交互關係</div><div class='mn-body'><b>互利共生（＋＋）</b>：雙方互惠互助（小丑魚與海葵、根瘤菌與豆科）<br/><b>片利共生（＋0）</b>：一方得利、一方無損益（附生蘭花與大樹、鮣魚與鯊魚）<br/><b>寄生（＋－）</b>：寄生物吸取寄主養分（跳蚤與狗、菟絲子與植物）<br/><b>競爭（－－）</b>：爭奪相同資源兩敗俱傷（稻田裡的水稻與稗草）</div><div class='mn-sticky'>▸ 食物網越複雜，生態系抵抗干擾越穩定！</div></div></div>
+            </section>
+            <div class="group-banner" style="background:#dcfce7;border-left:6px solid #15803d">[自] 國二 理化</div>
+            <section class="unit-block" id="u13">
+              <div class="u-head">
+                <span class="u-num">13</span>
+                <div>
+                  <h3>測量、密度與物質狀態</h3>
+                  <div class="u-meta">2上 Ch1 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考密度公式 D = M/V、M-V 圖斜率越大密度越大、液體與量筒總質量圖的 Y 軸截距＝空量筒質量，以及物理變化 vs 化學變化。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>測量結果 ＝ 準確值 ＋ 一位估計值（最小刻度的下一位）</li><li>密度 D = M / V（常見單位 g/cm³）；純物質密度為定值，切一半密度不變！</li><li>M-V 座標圖：越靠近質量軸（斜率越陡）密度越大；水線（D=1）上方會沉、下方會浮</li><li>量筒裝液體測總質量 M總 = M空筒 + D液 × V（圖形不過原點，V=0 時的截距即為空量筒質量！）</li><li>物理變化（三態變化、溶解、折斷）無新物質；化學變化（燃燒、生鏽、光合、消化）產生新物質</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>計算量筒中液體密度時，忘記先扣掉「空量筒的質量」，直接拿總質量除以體積！</li><li>誤以為鐵塊切一半後密度會減半（錯！質量和體積一起減半，比值密度不變）</li><li>把「水蒸氣凝結成白煙」當成化學變化（錯！仍是水分子，屬於物理變化）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 密度 D = M / V 與 M-V 圖秒解</div><div class='mn-body'><b>密度公式</b>：D ＝ M ÷ V（純物質切半，D 不變）<br/><b>液體測密度</b>：D ＝ (M₂ − M₁) ÷ (V₂ − V₁)（直接消掉空量筒重量！）<br/><b>水 4°C 特性</b>：4°C 時密度最大（1 g/cm³）（結冰體積膨脹，冰浮水面）</div><div class='mn-sticky'>▸ 1 cm³ ＝ 1 mL；1 L ＝ 1000 mL</div></div><div class='mini-note'><div class='mn-title'>[筆記] 物理變化 vs 化學變化辨識</div><div class='mn-body'><b>物理變化（本質不變）</b>：冰融化、水蒸發、乾冰昇華、霧氣凝結；糖溶於水、切蘋果、玻璃打破、磁鐵磁化；分子種類完全沒有改變<br/><b>化學變化（生成新物質）</b>：燃燒、鐵生鏽、食物腐敗、光合作用；小蘇打加醋冒泡泡、澄清石灰水變混濁；原子重新排列組成新分子</div><div class='mn-sticky'>▸ 白煙（小水滴）看得到；水蒸氣是無色透明看不到的！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u14">
+              <div class="u-head">
+                <span class="u-num">14</span>
+                <div>
+                  <h3>水溶液與濃度</h3>
+                  <div class="u-meta">2上 Ch2 ｜ <span class="badge hot">會考每年約 1 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考重量百分濃度公式（溶質÷溶液，不是÷溶劑！）、飽和溶液加再多溶質濃度也不變、稀釋前後溶質質量守恆，以及混合物分離方法。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>重量百分濃度 P% ＝ [溶質重 ÷ (溶質重 ＋ 溶劑重)] × 100%</li><li>稀釋前後「溶質質量不變」：M₁ × P₁% ＝ M₂ × P₂%</li><li>定溫下「飽和溶液」達溶解極限：再加溶質會沉澱、濃度不變；倒掉一半溶液濃度也不變！</li><li>多數固體溫度越高溶解度越大；氣體（如汽水 CO₂）則是溫度越低、壓力越大溶解度越大！</li><li>粗鹽精製分離法：溶解 → 過濾（依顆粒大小去泥沙）→ 蒸發結晶（依沸點差異得食鹽）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>算濃度分母只放「水重（溶劑）」忘了加溶質（例：20g 糖溶於 80g 水，濃度是 20/100=20%，不是 20/80=25%！）</li><li>看到杯底有未溶食鹽，誤把沉澱也算進「已溶解溶質」去算濃度（沉澱不算溶質！）</li><li>以為氣體跟糖一樣加熱會溶更多（錯！溫汽水容易沒氣，氣體是『越冰、壓力越大』越易溶）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 濃度計算與稀釋三大公式</div><div class='mn-body'><b>重量百分濃度</b>：P% ＝ 溶質 ÷ (溶質＋溶劑) × 100%（分母一定是總溶液重！）<br/><b>加水稀釋守恆</b>：稀釋前溶質 ＝ 稀釋後溶質（M₁×P₁% ＝ (M₁+水)×P₂%）<br/><b>百萬分點 ppm</b>：1 ppm ＝ 1 mg / 1 kg（或 1 L 水）（常用於水質／空氣微量濃度）</div><div class='mn-sticky'>▸ 固體多半升溫易溶；氣體則是「低溫＋高壓」易溶</div></div><div class='mini-note'><div class='mn-title'>[筆記] 溶解度曲線判讀密技</div><div class='mn-body'><b>未飽和 → 變飽和</b>：方法 1：繼續加入溶質（糖／鹽）；方法 2：蒸發減少溶劑（水）；方法 3：降低溫度（多數固體溶解度下降）<br/><b>飽和有沉澱 → 讓沉澱溶解</b>：方法 1：加水（溶劑變多，可溶總量變大）；方法 2：升高溫度（多數固體溶解度上升）；注意：若杯底沉澱沒全溶完，加水後濃度仍不變！</div><div class='mn-sticky'>▸ 空氣組成：氮氣 78%、氧氣 21%、氬氣約 0.9%</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u15">
+              <div class="u-head">
+                <span class="u-num">15</span>
+                <div>
+                  <h3>波動與聲音</h3>
+                  <div class="u-meta">2上 Ch3 ｜ <span class="badge hot">會考每年約 1 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考橫波波形判讀（波長、振幅、質點運動方向）、聲速受介質與溫度影響（固＞液＞氣）、回聲測距與聲音三要素。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>波傳遞「能量」不傳遞「介質」（介質只在原地上下或前後振動）</li><li>波速公式：v ＝ f × λ ＝ λ / T；波速只由「介質種類與狀態（溫度）」決定，跟頻率、振幅無關！</li><li>聲速大小：固體 ＞ 液體 ＞ 氣體（真空中無法傳聲！）；空氣中 v ＝ 331 ＋ 0.6 × T（m/s）</li><li>回聲測距必除 2：距離 d ＝ (v × t) ÷ 2（聲波來回走了 2 倍距離！）</li><li>聲音三要素：響度（大小聲）看「振幅（分貝 dB）」；音調（高低音）看「頻率（赫茲 Hz）」；音色看「波形」</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>算回聲／聲納測水深時忘記「除以 2」（結果直接大一倍！）</li><li>以為敲大力一點（振幅變大）聲音會傳得比較快（錯！大聲只改變響度，不改變聲速！）</li><li>把「高音（音調高）」跟「大聲（響度大）」搞混：女生尖叫音調高＝頻率高；男低音吼叫響度大＝振幅大</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 聲音三要素與波形對照</div><div class='mn-body'><b>響度（音量）</b>：決定於「振幅」大小（單位：分貝（dB））<br/><b>音調（高低）</b>：決定於「頻率」高低（單位：赫茲（Hz））<br/><b>音色（音品）</b>：決定於「波形」形狀（分辨鋼琴 vs 小提琴）<br/><b>傳播速度</b>：決定於「介質與溫度」（固 ＞ 液 ＞ 氣；真空＝0）</div><div class='mn-sticky'>▸ v ＝ f × λ；回聲距離 d ＝ (v × t) ÷ 2</div></div><div class='mini-note'><div class='mn-title'>[筆記] 敲水瓶 vs 吹水瓶（會考超愛考）</div><div class='mn-body'><b>用棒子「敲瓶身」</b>：振動主體：瓶身＋裡面的水；水越多 → 總質量越重 → 振動越慢；結論：水越多，音調越「低」<br/><b>用嘴巴「吹瓶口」</b>：振動主體：瓶內上方的「空氣柱」；水越多 → 上方空氣柱越短 → 振動越快；結論：水越多，音調越「高」</div><div class='mn-sticky'>▸ 樂器弦：短、細、緊 → 高音；長、粗、鬆 → 低音</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u16">
+              <div class="u-head">
+                <span class="u-num">16</span>
+                <div>
+                  <h3>光學（反射、折射與透鏡）</h3>
+                  <div class="u-meta">2上 Ch4 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考凸透鏡物距變化與成像性質（實像倒立、虛像正立）、光線由快介質入慢介質偏向法線、凹透鏡永遠成縮小正立虛像，以及三原色光混色。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>反射定律：入射角 ＝ 反射角（角度都是跟『法線』的夾角，不是跟鏡面！）</li><li>折射口訣：光速「真空＞空氣＞水＞玻璃」；快→慢「偏向法線」，慢→快「偏離法線」</li><li>凸透鏡（會聚）成像口訣：「物遠像近縮小，物近像遠放大；焦點內變正立放大虛像（放大鏡）」</li><li>凹透鏡（發散）：無論物體放哪裡，永遠成「正立縮小虛像」；近視戴凹透鏡、遠視／老花戴凸透鏡</li><li>紅綠藍（RGB）為光三原色；不透明物體反射什麼色光就顯什麼色（白紙全反射、黑紙全吸收）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>把光線與「鏡面」的夾角當成入射角（入射角是光線與垂直鏡面的『法線』之夾角，兩者互餘！）</li><li>以為遮住凸透鏡上半部會讓成像少一半（錯！成像形狀完全完整，只是亮度變暗一半！）</li><li>在紅光照射下看綠葉，以為會變黃色（錯！綠葉只反射綠光、吸收紅光，在純紅光下呈『黑色』！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 凸透鏡成像位置速記圖</div><div class='mn-body'><b>物距 ＞ 2F</b>：像在 F～2F 間（倒立縮小實像（照相機））<br/><b>物距 ＝ 2F</b>：像在 2F 上（倒立等大實像）<br/><b>F ＜ 物距 ＜ 2F</b>：像在 2F 外（倒立放大實像（投影機））<br/><b>物距 ＜ F</b>：像在物同側（正立放大虛像（放大鏡））</div><div class='mn-sticky'>▸ 遮住半邊透鏡 → 像依然完整，但亮度變暗</div></div><div class='mini-note'><div class='mn-title'>[筆記] 光折射與平面鏡／視力速查</div><div class='mn-body'><b>折射現象實例</b>：空氣 → 水（快變慢）：折射線「偏向」法線；水 → 空氣（慢變快）：折射線「偏離」法線；站在岸上看水中魚：魚看起來比實際「淺」<br/><b>視力與色光重點</b>：近視：像在視網膜前 → 戴凹透鏡（發散）；遠視：像在視網膜後 → 戴凸透鏡（會聚）；不透明物體只反射自己的顏色，其餘色光吸收</div><div class='mn-sticky'>▸ 入射角＝反射角，必以「法線」起算！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u17">
+              <div class="u-head">
+                <span class="u-num">17</span>
+                <div>
+                  <h3>溫度與熱量</h3>
+                  <div class="u-meta">2上 Ch5 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考比熱概念（比熱大＝難升溫也難降溫，像海陸風）、穩定熱源下加熱時間∝吸熱量、冰水加熱曲線水平段吸熱但溫度不變，以及傳導／對流／輻射。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>熱量公式：H ＝ m × s × ΔT（卡 ＝ 公克 × 比熱 × 溫度變化）；水比熱 s ＝ 1 cal/(g·°C)</li><li>穩定熱源加熱相同時間，兩杯水吸收的「熱量相等」！（溫差大是因為質量小或比熱小）</li><li>比熱越大越「難熱難冷」（水比熱大→沿海溫差小、白天吹海風、夜晚吹陸風）</li><li>純物質熔化（冰→水）或沸騰（水→蒸氣）時：持續吸熱但「溫度維持不變」（圖形呈水平線）！</li><li>熱傳播：傳導（固體最佳，金屬快）、對流（流體熱升冷降，冷氣裝上方、暖氣裝下方）、輻射（不需介質，黑粗面易吸放熱、亮白面易反射）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>看到兩杯不同質量的水用相同酒精燈加熱 5 分鐘，誤以為溫度升比較高的那杯吸熱比較多（錯！相同熱源加熱同時間，『吸熱量一樣多』！）</li><li>以為冰水共存熔化時沒有吸熱（錯！持續吸熱用來破壞狀態，只是溫度固定在 0°C）</li><li>算熱平衡混合水溫時忘記「高溫放熱 ＝ 低溫吸熱」</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 熱量與比熱必考重點</div><div class='mn-body'><b>吸放熱公式</b>：H ＝ m × s × ΔT（水 s＝1；單位：卡 (cal)）<br/><b>熱平衡公式</b>：m₁s₁(T₁−T) ＝ m₂s₂(T−T₂)（高溫放熱 ＝ 低溫吸熱）<br/><b>比熱特性</b>：s 大 → 難熱難冷（海陸風）（沿海溫差小、沙漠溫差大）</div><div class='mn-sticky'>▸ 熱傳播由「溫度高→溫度低」，不是由熱量多→熱量少！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 熱傳播三兄弟（傳導・對流・輻射）</div><div class='mn-body'><b>傳導</b>：靠物體接觸傳熱（固體最快）（金屬鍋柄燙手、木柄隔熱）<br/><b>對流</b>：流體熱上升、冷下降循環（冷氣裝高處、海陸風、燒開水）<br/><b>輻射</b>：不需介質（真空也能傳）（太陽照地球、深色衣服易吸熱）</div><div class='mn-sticky'>▸ 冰熔化（0°C）、水沸騰（100°C）：吸熱但溫度固定不變</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u18">
+              <div class="u-head">
+                <span class="u-num">18</span>
+                <div>
+                  <h3>元素、化合物與原子結構</h3>
+                  <div class="u-meta">2上 Ch6 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考粒子示意圖分辨純物質與混合物、金屬與非金屬性質特例（汞液態、石墨導電）、週期表同族性質（鹼金屬、鹼土、鹵素、鈍氣），以及質子／中子／電子關係。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>純物質＝單一種類粒子（分元素：同種原子；化合物：多種原子依固定比例化合）；混合物＝多種粒子混合</li><li>金屬特例：常溫唯一液態金屬＝汞（Hg）；非金屬特例：唯一液態非金屬＝溴（Br₂）；非金屬能導電＝石墨（碳）</li><li>原子結構：原子核（質子＋、中子不帶電）極小但占絕大部分質量；電子（－）在核外運動</li><li>電中性原子：原子序 ＝ 質子數 ＝ 電子數；質量數 ＝ 質子數 ＋ 中子數</li><li>週期表「直行叫族（化學性質相似）」：1族鹼金屬（遇水產氫、鹼性）、17族鹵素、18族鈍氣（極安定）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>看到 O₂（兩個氧原子連在一起）就誤以為是化合物（錯！都是同一種氧原子，它是『元素』！）</li><li>把空氣、食鹽水當成化合物（錯！它們無固定比例，是『混合物』！）</li><li>以為變成正離子（如 Na⁺）是「得到質子」（錯！化學反應只得失『電子』，Na⁺ 是失去 1 個負電子！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 原子結構與離子速算</div><div class='mn-body'><b>原子序</b>：＝ 質子數（身分證字號）（電中性原子：質子數 ＝ 電子數）<br/><b>質量數</b>：＝ 質子數 ＋ 中子數（電子質量極小可忽略）<br/><b>離子帶電</b>：失電子→正離子；得電子→負離子（Cl⁻ ＝ 質子 17、電子 18）</div><div class='mn-sticky'>▸ 道耳頓原子說修正：原子可再分割，且存在質量不同的同位素</div></div><div class='mini-note'><div class='mn-title'>[筆記] 元素・化合物・混合物分辨</div><div class='mn-body'><b>元素（純物質）</b>：只含單一種原子（Fe、He、O₂、O₃、鑽石）<br/><b>化合物（純物質）</b>：兩種以上原子固定比例化合（H₂O、CO₂、NaCl、葡萄糖）<br/><b>混合物</b>：兩種以上純物質混合（空氣、海水、糖水、不鏽鋼）</div><div class='mn-sticky'>▸ 週期表：直行叫「族」（性質相似），橫列叫「週期」</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u19">
+              <div class="u-head">
+                <span class="u-num">19</span>
+                <div>
+                  <h3>化學反應與質量守恆</h3>
+                  <div class="u-meta">2下 Ch1 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考化學反應原子種類與數目不變（分子數不一定不變！）、燃燒或產氣在開放空間看似變輕／變重仍遵守質量守恆，以及莫耳數＝質量÷分子量。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>質量守恆定律：化學反應前後「總質量永遠相等」（前提：若在開放系統有氣體進出，需把氣體一起算入！）</li><li>微觀本質：原子種類不變、原子總數不變、總質量不變；但「分子種類一定變，分子總數可能變」</li><li>1 莫耳 ＝ 6 × 10²³ 個粒子；莫耳數 n ＝ 質量(g) ÷ 原子量（或分子量）</li><li>平衡方程式係數比 ＝ 分子數比 ＝ 莫耳數比（不等於質量比！算質量要先乘分子量！）</li><li>常見原子量：H=1、C=12、N=14、O=16、Na=23、S=32、Ca=40；CO₂=44、H₂O=18、CaCO₃=100</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>看到木炭燒完變輕或鋼絲絨燒完變重，就誤選「違反質量守恆」（錯！所有普通化學反應都遵守，只是氣體跑掉或吸了空氣中的氧！）</li><li>直接把方程式係數比當成「質量比」（錯！係數比是『莫耳數比』，質量比要乘上各自分子量！）</li><li>以為反應前後「分子總數」也一定守恆（錯！例如 2H₂ + O₂ → 2H₂O，3 個分子變 2 個分子！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 化學反應「變與不變」檢查表</div><div class='mn-body'><b>反應前後「一定不變」</b>：總質量（含所有氣體）；原子的種類（元素不變）；原子的總數目<br/><b>反應前後「改變／可能變」</b>：分子的種類（一定改變，產生新物質）；分子的總數目（可能變，如 2H₂+O₂→2H₂O）；總體積、顏色、狀態（可能改變）</div><div class='mn-sticky'>▸ 莫耳數 ＝ 質量(g) ÷ 分子量 ＝ 個數 ÷ (6×10²³)</div></div><div class='mini-note'><div class='mn-title'>[筆記] 方程式計量四步驟</div><div class='mn-body'><b>先平衡方程式</b>：確定左右各原子數相等（如 2Mg + O₂ → 2MgO）<br/><b>質量換算莫耳</b>：把已知質量 ÷ 分子量 ＝ 莫耳數<br/><b>對照係數比例</b>：依平衡係數算出生成物莫耳數<br/><b>莫耳換回質量</b>：生成物莫耳數 × 生成物分子量 ＝ 答案！</div><div class='mn-sticky'>▸ H=1, C=12, N=14, O=16, Ca=40, CO₂=44, H₂O=18</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u20">
+              <div class="u-head">
+                <span class="u-num">20</span>
+                <div>
+                  <h3>氧化還原與活性</h3>
+                  <div class="u-meta">2下 Ch2 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考活性大的元素搶走活性小元素的氧（例：2Mg + CO₂ → 2MgO + C）、金屬氧化物溶水呈鹼性／非金屬氧化物溶水呈酸性，以及防鏽原理。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>對氧活性順序（必背口訣）：鉀鈉鈣鎂鋁、碳鋅鐵鉛、氫銅汞銀鉑金（K>Na>Ca>Mg>Al>C>Zn>Fe>Pb>H>Cu>Hg>Ag>Pt>Au）</li><li>氧化＝得氧（本身當『還原劑』）；還原＝失氧（本身當『氧化劑』）——氧化與還原必同時發生！</li><li>活性大的元素＋活性小氧化物 → 搶氧成功發生反應！（例：鎂活性＞碳，所以鎂帶可以在乾冰 CO₂ 裡繼續燃燒產生黑碳！）</li><li>鋁、鋅表面會形成緻密氧化膜保護內部不易繼續鏽蝕；鐵鏽疏鬆多孔會一直鏽到底</li><li>高爐煉鐵：用焦煤（碳 C，還原劑）把氧化鐵（Fe₂O₃）還原成鐵；灰石（CaCO₃）產生熔渣浮在鐵水上方防氧化</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>把「氧化劑」跟「被氧化的物質」搞反（記住：得氧被氧化的是『還原劑』，給別人氧的才是『氧化劑』！）</li><li>以為二氧化碳一定能滅火（鎂、鈉等活性大於碳的金屬著火不能用 CO₂ 滅火，反而燒更旺！）</li><li>看到活性小的金屬（如銅）和氧化鎂共熱，以為會反應（弱搶不贏強，完全不反應！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 氧化還原口訣一秒判別</div><div class='mn-body'><b>氧化反應（得氧）</b>：物質得到氧（例如 C → CO₂、Mg → MgO）；扮演角色：「還原劑」（幫對方把氧奪走）；特色：對氧活性「大」的元素易氧化<br/><b>還原反應（失氧）</b>：物質失去氧（例如 Fe₂O₃ → Fe、CuO → Cu）；扮演角色：「氧化劑」（把氧提供給對方）；特色：對氧活性「小」的氧化物易被還原</div><div class='mn-sticky'>▸ 活性序：K Na Ca Mg Al ＞ C ＞ Zn Fe Pb ＞ H ＞ Cu Ag Au</div></div><div class='mini-note'><div class='mn-title'>[筆記] 高爐煉鐵與鋁鐵防鏽比較</div><div class='mn-body'><b>原料：鐵礦＋焦煤</b>：焦煤（碳）當還原劑搶走氧（2Fe₂O₃ + 3C → 4Fe + 3CO₂）<br/><b>配角：灰石 CaCO₃</b>：與雜質形成熔渣浮在鐵水上（隔絕空氣防止鐵水再度氧化）<br/><b>鋁／鋅不易鏽爛</b>：表面氧化物「緻密」（保護內部金屬不繼續生鏽）<br/><b>鐵易鏽蝕到底</b>：鐵鏽「疏鬆多孔」（須塗油漆、電鍍或鍍鋅防鏽）</div><div class='mn-sticky'>▸ 燃燒劇烈度：鈉 ＞ 鎂 ＞ 鋅 ＞ 鐵 ＞ 銅（黃金幾乎不氧化）</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u21">
+              <div class="u-head">
+                <span class="u-num">21</span>
+                <div>
+                  <h3>電解質與酸鹼鹽</h3>
+                  <div class="u-meta">2下 Ch3 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考電解質定義（溶於水能解離導電，且正負電總量相等）、常見酸鹼特性（濃硫酸脫水、氨水鹼性）、指示劑變色，以及中和反應產生鹽＋水＋放熱。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>電解質＝溶於水能解離出陰陽離子而導電的化合物（酸、鹼、鹽）；糖、酒精、純水是「非電解質」（金屬是導體不是電解質！）</li><li>電中性原則：任何電解質水溶液中，陽離子「總正電量」＝ 陰離子「總負電量」（注意：個數不一定相等！如 CaCl₂ → Ca²⁺ + 2Cl⁻）</li><li>pH 值（25°C）：pH ＜ 7 酸性、pH ＝ 7 中性、pH ＞ 7 鹼性；pH 每差 1，[H⁺] 濃度差 10 倍！</li><li>酸加大量純水稀釋，pH 會慢慢上升趨近於 7，但「永遠不會超過 7」變成鹼性！</li><li>酸鹼中和：酸 ＋ 鹼 → 鹽 ＋ 水 ＋ 熱量（放熱反應！）；離子淨反應式永遠是 H⁺ ＋ OH⁻ → H₂O</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為銅線是電解質（錯！銅是金屬元素導體，靠自由電子導電，不是電解質化合物！）</li><li>以為 CaCl₂ 水溶液中正離子與負離子「個數」相等（錯！是『總電量』相等，Cl⁻ 個數是 Ca²⁺ 的 2 倍！）</li><li>以為酸溶液一直加水稀釋就會變鹼性（pH > 7）（錯！只會無限接近 7！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] pH 值色帶與稀釋鐵律</div><div class='mn-body'><b>pH 0～3 強酸</b>：胃酸、鹽酸、硫酸（廣用呈紅色、石蕊變紅）<br/><b>pH 4～6 弱酸</b>：醋酸、檸檬汁、酸雨（廣用呈橙黃色）<br/><b>pH ＝ 7 中性</b>：純水、食鹽水、糖水（廣用呈綠色）<br/><b>pH 8～14 鹼性</b>：小蘇打、肥皂水、NaOH（廣用藍紫、酚酞變粉紅）</div><div class='mn-sticky'>▸ 酸 ＋ 活性金屬 → H₂；酸 ＋ 碳酸鹽 → CO₂</div></div><div class='mini-note'><div class='mn-title'>[筆記] 電解質解離與中和滴定</div><div class='mn-body'><b>解離與電中性</b>：NaCl → Na⁺ + Cl⁻（離子個數 1:1）；CaCl₂ → Ca²⁺ + 2Cl⁻（個數 1:2，總電量 2:2 相等！）；通電時：陽離子移向負極、陰離子移向正極<br/><b>酸鹼中和（必放熱！）</b>：HCl + NaOH → NaCl + H₂O ＋ 熱量；真正反應的離子：H⁺ + OH⁻ → H₂O；反應過程溶液溫度上升，完全中和時達最高溫</div><div class='mn-sticky'>▸ 稀釋濃硫酸：永遠「酸緩緩倒入水中」並攪拌！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u22">
+              <div class="u-head">
+                <span class="u-num">22</span>
+                <div>
+                  <h3>反應速率與化學平衡</h3>
+                  <div class="u-meta">2下 Ch4 ｜ <span class="badge hot">會考每年約 1 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考影響反應速率五大因素（本性、濃度、表面積、溫度、催化劑）、碰撞學說，以及可逆反應動態平衡（正反應速率＝逆反應速率）與平衡移動方向。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>影響速率五因素：本性、濃度↑、表面積↑（磨粉）、溫度↑、催化劑（雙氧水＋二氧化錳）</li><li>催化劑只改變「反應速率」，本身反應前後質量不變，且「不會增加」生成物的總產量！</li><li>硫代硫酸鈉（Na₂S₂O₃）＋ 鹽酸 → 產生黃色「硫沉澱」遮住十字；遮住時間越短，速率越快（速率 ∝ 1/t）</li><li>化學平衡條件：密閉系統、可逆反應、正反應速率 ＝ 逆反應速率（動態平衡，反應沒停止！各物質濃度維持定值但不一定相等）</li><li>必考平衡：2CrO₄²⁻(黃) ＋ 2H⁺ ⇌ Cr₂O₇²⁻(橘紅) ＋ H₂O → 加酸變橘紅、加鹼（消耗 H⁺）變黃！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為加越多二氧化錳催化劑，雙氧水就能產生越多氧氣（錯！只會變快，總氧氣量由雙氧水的量決定！）</li><li>以為達成化學平衡時反應就『停止』了，或反應物與生成物濃度『一定相等』（錯！是正逆速率相等、濃度固定不變！）</li><li>搞混硫代硫酸鈉實驗中「時間 t」與「速率 R」的關係（時間越短代表速率越快！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 加快反應速率的五大關鍵</div><div class='mn-body'><b>提高濃度</b>：單位體積粒子變多（純氧助燃比空氣劇烈）<br/><b>增大表面積</b>：固體磨成粉末／切碎（粉塵爆炸、嚼碎食物）<br/><b>升高溫度</b>：粒子動能↑、碰撞劇烈（熱水泡茶快、冰箱抑腐）<br/><b>加入催化劑</b>：改變路徑加快反應（MnO₂ 助雙氧水、體內酵素）</div><div class='mn-sticky'>▸ 遮十字實驗：時間 t 越短 → 反應速率越快</div></div><div class='mini-note'><div class='mn-title'>[筆記] 可逆反應與動態平衡</div><div class='mn-body'><b>平衡時的真實狀態</b>：正反應速率 ＝ 逆反應速率（≠ 0，動態平衡）；反應物與生成物的量「維持定值」（不一定相等）；必須在「密閉系統」下才能達平衡<br/><b>平衡移動（補缺消多）</b>：2CrO₄²⁻(黃) + 2H⁺ ⇌ Cr₂O₇²⁻(橘) + H₂O；加酸（H⁺↑）→ 向右變橘紅；加鹼（H⁺↓）→ 向左變黃色</div><div class='mn-sticky'>▸ 記住：黃加酸變橘，橘加鹼變黃！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u23">
+              <div class="u-head">
+                <span class="u-num">23</span>
+                <div>
+                  <h3>有機化合物</h3>
+                  <div class="u-meta">2下 Ch5 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考有機化合物定義與竹筷乾餾、烴／醇／有機酸／酯性質與酯化反應、肥皂親油端與親水端去油原理，以及鏈狀（熱塑性）與網狀（熱固性）聚合物差異。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>有機化合物必含「碳（C）」，但四大例外是無機物：CO、CO₂、碳酸鹽（如 CaCO₃、NaHCO₃）、氰化物</li><li>乾餾（隔絕空氣加熱，防燃燒！）：竹筷乾餾得可燃氣體、醋酸（液）、焦油與木炭（固）</li><li>酯化反應：有機酸 ＋ 醇 —(濃硫酸催化＋加熱)→ 酯（果香味、浮水上）＋ 水</li><li>皂化反應：油脂 ＋ 鹼（NaOH）→ 肥皂（脂肪酸鈉）＋ 甘油；加飽和食鹽水「鹽析」使肥皂浮出分離</li><li>聚合物：鏈狀（熱塑性，遇熱軟化可回收，如寶特瓶 PE/PP/PVC）；網狀（熱固性，遇熱不熔，如電木、輪胎）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>看到碳酸鈣 CaCO₃、小蘇打 NaHCO₃、二氧化碳 CO₂ 含碳就以為是有機物（它們全是無機物！）</li><li>以為酯化反應中的「濃硫酸」只是加熱用（濃硫酸兼具『催化劑』與『脫水劑』雙重作用！）</li><li>搞反肥皂的親油端與親水端：親油端（長碳鏈）插進油汙裡，親水端（帶電頭）朝外溶於水，把油包成微胞帶走！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 四大有機家族與酯化／皂化</div><div class='mn-body'><b>烴類（只含 C、H）</b>：天然氣 CH₄、液化石油氣 C₃H₈（難溶於水、可燃）<br/><b>醇類（-OH）</b>：甲醇（假酒有毒）、乙醇（酒精）（中性非電解質、易溶水）<br/><b>有機酸（-COOH）</b>：甲酸（蟻酸）、乙酸（醋酸）（弱酸性電解質）<br/><b>酯類（-COO-）</b>：有機酸＋醇 → 酯＋水（果香味、難溶水浮水面）</div><div class='mn-sticky'>▸ 皂化：油脂＋NaOH → 肥皂＋甘油（再加飽和食鹽水『鹽析』）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 鏈狀 vs 網狀聚合物比較</div><div class='mn-body'><b>鏈狀聚合物（熱塑性）</b>：分子像一條條長麵條，沒有橫向交聯；遇熱會軟化熔融，冷卻變硬，可重複回收再製；實例：塑膠袋(PE)、保鮮膜、寶特瓶(PET)、保麗龍<br/><b>網狀聚合物（熱固性）</b>：分子間有緊密交聯，像立體漁網；遇熱不軟化（高溫只會焦黑），不可重塑回收；實例：電木（插座開關）、汽車輪胎、尿素樹脂</div><div class='mn-sticky'>▸ 肥皂去汙：親油端咬住油滴、親水端溶於水帶走</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u24">
+              <div class="u-head">
+                <span class="u-num">24</span>
+                <div>
+                  <h3>力與平衡、摩擦力</h3>
+                  <div class="u-meta">2下 Ch6-1～6-2 ｜ <span class="badge hot">會考每年約 1 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考兩力平衡條件（等大、反向、共線、作用同一物體）、虎克定律計算、以及推箱子時靜摩擦力隨外力變大、推動後動摩擦力變為定值。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>虎克定律（彈性限度內）：外力 F ∝ 「伸長量 ΔL」（千萬別拿彈簧總長度 L 去算比例！）</li><li>兩力平衡四條件：大小相等、方向相反、作用在同一直線、作用在「同一個物體」上（合力＝0）</li><li>物體靜止未動時：靜摩擦力 f靜 永遠「等於」外推力 F（推 5kgw 未動→f靜＝5；推 8kgw 未動→f靜＝8）</li><li>物體剛要開始動瞬間：遇到「最大靜摩擦力 fs(max)」（與接觸面粗糙度、正向力成正比，與接觸面積無關！）</li><li>物體開始滑動後：改受「動摩擦力 fk」（略小於最大靜摩擦力，且為定值，與拉動快慢無關！）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>算彈簧題時直接拿「全長」成正比，忘了扣掉原長（要先算 ΔL ＝ 全長 − 原長！）</li><li>以為木箱靜止時靜摩擦力總是等於最大靜摩擦力（錯！靜止時推多少，靜摩擦力就給多少！）</li><li>以為把磚塊「平放」比「立放」接觸面積大，所以最大靜摩擦力更大（錯！摩擦力與接觸面積大小無關，只看材質與正向力！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 摩擦力三階段圖解攻略</div><div class='mn-body'><b>靜止未動（F ＜ fs）</b>：靜摩擦力 ＝ 外力 F（成 45° 斜直線上升）<br/><b>臨界啟動（F ＝ fs）</b>：達最高點「最大靜摩擦力 fs」（∝ 正向力×粗糙度）<br/><b>滑動中（F ＞ fk）</b>：改受固定「動摩擦力 fk」（水平線，略小於 fs）</div><div class='mn-sticky'>▸ 手壓書貼牆靜止：手用力越大，最大靜摩擦越大，但當下靜摩擦永遠＝書重！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 虎克定律與兩力平衡</div><div class='mn-body'><b>虎克定律</b>：F₁ : F₂ ＝ ΔL₁ : ΔL₂（ΔL ＝ 全長 − 原長）<br/><b>合力為零</b>：等大、反向、共線、同物體（靜止或等速度直線皆合力＝0）<br/><b>超限變形</b>：超過彈性限度不呈正比（卸下重物無法回復原長）</div><div class='mn-sticky'>▸ 重力＝質量×g，質量各地不變、重量隨重力場改變（月球為地球 1/6）</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u25">
+              <div class="u-head">
+                <span class="u-num">25</span>
+                <div>
+                  <h3>壓力與大氣壓力</h3>
+                  <div class="u-meta">2下 Ch6-3 ｜ <span class="badge hot">會考每年約 1 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考相同重量不同接觸面積造成壓力差異、液壓與容器形狀無關僅取決於鉛直深度與液體密度、帕斯卡油壓千斤頂，以及 1 atm = 76 cmHg = 1033.6 gw/cm²。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>固體壓力：P ＝ F / A（正向力 ÷ 接觸面積）；受力相同時，面積越小壓力越大（例：針尖、高跟鞋）</li><li>液體壓力：P ＝ h × D（鉛直深度 × 液體密度）；只看「液面下的鉛直深度」，跟容器胖瘦形狀、液體總量完全無關！</li><li>連通管原理：同種靜止液體連通時，各處液面必等高（水塔、U型管、茶壺嘴）</li><li>帕斯卡原理（液壓千斤頂）：密閉液體任一處施壓會均勻傳遞，F₁ / A₁ ＝ F₂ / A₂（小面積施小力，大面積頂重車）</li><li>1 大氣壓（1 atm）＝ 76 cmHg ＝ 1033.6 gw/cm² ≈ 1013 百帕（hPa）；海拔越高、空氣越稀薄、大氣壓力越小！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>看到三個不同形狀的杯子（寬口、直筒、窄口）裝一樣高的水，誤以為裝水多的寬口杯底部「水壓」最大（錯！深度 h 相同，底部水壓完全相同！）</li><li>托里切利水銀柱實驗把玻璃管「傾斜」，以為水銀柱『鉛直高度』會變高（錯！斜管水銀柱『長度』變長，但『鉛直高度』永遠維持 76 cm！）</li><li>以為在高山煮不熟飯是因為高山溫度太冷（主因是高山氣壓低，水的沸點降到低於 100°C！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 固體壓力 vs 液體壓力 vs 大氣壓力</div><div class='mn-body'><b>固體壓力</b>：P ＝ F ÷ A（底面積越小 → 壓力越大）<br/><b>液體壓力</b>：P ＝ h × D（只看深度 h 與液體密度 D）<br/><b>大氣壓力</b>：1 atm ＝ 76 cmHg ＝ 1013 hPa（海拔越高，氣壓越低）</div><div class='mn-sticky'>▸ 托里切利：管粗細、傾斜都不改鉛直高度 76 cm！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 大氣壓力生活考題四天王</div><div class='mn-body'><b>吸管喝珍奶</b>：吸氣使管內氣壓變小（外界大氣壓把飲料壓上去）<br/><b>吸盤貼玻璃</b>：擠出內部空氣呈近真空（外界大氣壓緊壓吸盤）<br/><b>高山洋芋片</b>：海拔高 → 外界氣壓變小（袋內氣壓較大向外鼓脹）<br/><b>壓力鍋煮飯</b>：密閉增壓提高水沸點(>100°C)（反之高山氣壓低沸點降）</div><div class='mn-sticky'>▸ 帕斯卡原理：F₁ / A₁ ＝ F₂ / A₂（面積越大頂力越大）</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u26">
+              <div class="u-head">
+                <span class="u-num">26</span>
+                <div>
+                  <h3>浮力與阿基米德原理</h3>
+                  <div class="u-meta">2下 Ch6-4 ｜ <span class="badge hot">會考每年約 1 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考阿基米德三公式活用：B = 空氣重 − 液中重 = 排開液體重（V下 × D液）；浮體看物重、沉體看體積！</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>萬用公式：浮力 B ＝ 物體減輕的重量（W空 − W液）＝ 排開液體的重量（V液面下 × D液）</li><li>浮體（D物 ＜ D液，浮在水面）：合力＝0 → 浮力 B ＝ 物體總重 W！（超愛考！）</li><li>沉體（D物 ＞ D液，沉入水底）：完全沒入 → 浮力 B ＝ V物 × D液（小於物重，且越往下沉浮力『不變』！）</li><li>經典必殺：船從淡水河（D=1）開入鹹海水（D=1.03），船始終浮著 → 浮力「不變」（永遠＝船重），但浸入體積變小（吃水線變淺、船身浮高）！</li><li>潛水艇體積固定，靠排／灌海水改變「自身總重」來上浮或下潛</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為輪船從淡水開到海水時浮力變大了（錯！船是浮體，浮力永遠等於船重『不變』！只是海水密度大，排開較少體積就夠撐起船，所以浮得更高！）</li><li>以為沉體越沉到深海，受到的「浮力」會越大（錯！越深是『水壓』越大，只要體積沒壓扁，排開水體積不變，浮力『完全不變』！）</li><li>看到同體積木球（浮）與鐵球（沉）丟水裡，誤以為木球浮在上面所以浮力較大（錯！鐵球完全沒入排開水多，浮力 B = V下×D液 是鐵球較大！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 浮體 vs 沉體秒殺對照表</div><div class='mn-body'><b>浮體（D物 ＜ D液）</b>：必殺公式：浮力 B ＝ 物重 W；浸入液面下體積比例：V下 / V物 ＝ D物 / D液；淡水 → 海水：浮力「不變」，浮起來一點<br/><b>沉體（D物 ＞ D液）</b>：必殺公式：浮力 B ＝ V物 × D液（＜ 物重）；彈簧秤讀數 W液 ＝ W空 − B；越往深處沉：水壓↑，但「浮力不變」！</div><div class='mn-sticky'>▸ 萬用驗算：B ＝ W空 − W液 ＝ V液面下 × D液</div></div><div class='mini-note'><div class='mn-title'>[筆記] 死海・潛水艇・熱氣球浮力原理</div><div class='mn-body'><b>死海輕鬆浮起</b>：死海鹽分極高、液體密度大（排開較少體積就等於人體重）<br/><b>潛水艇沉浮</b>：船體體積固定（滿潛浮力定值）（靠進水增重下潛、排水減重上浮）<br/><b>熱氣球升空</b>：加熱內部空氣膨脹變稀薄（總重量小於排開冷空氣浮力）</div><div class='mn-sticky'>▸ 懸浮在液中（D物 ＝ D液）：B ＝ W物 ＝ V物 × D液</div></div></div>
+            </section>
+            <div class="group-banner" style="background:#dcfce7;border-left:6px solid #15803d">[自] 國三 理化與地科</div>
+            <section class="unit-block" id="u27">
+              <div class="u-head">
+                <span class="u-num">27</span>
+                <div>
+                  <h3>直線運動與速度圖形</h3>
+                  <div class="u-meta">3上 Ch1 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考 x-t 圖與 v-t 圖的圖形轉換與判讀（特別是折返點、靜止與等速的差別）、平均速度 vs 平均速率，以及自由落體等加速度運動。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>位移 Δx ＝ 終點 − 起點（有方向，繞操場一圈回起點位移＝0）；路徑長＝實際走過的總長度（永遠 ≥ |位移|）</li><li>x-t 圖：水平線＝靜止；斜直線＝等速度運動（斜率＝速度）；交點＝兩物體相遇</li><li>v-t 圖：水平線＝等速度運動；斜直線＝等加速度運動（斜率＝加速度 a）；圖線與時間軸所圍「面積 ＝ 位移」！</li><li>加速度 a ＝ (v₂ − v₁) / Δt；速度與加速度「同方向」→越跑越快；「反方向」→越跑越慢（減速）！</li><li>自由落體（不計空氣阻力）：無論輕重，加速度皆為向下 g ≈ 9.8 m/s²（同時落地！v = gt、h = ½gt²）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>把 v-t 圖的「水平線」誤看成靜止（錯！x-t 圖水平線才是靜止；v-t 圖水平線代表『等速度運動』！）</li><li>以為加速度為負（a < 0）就一定代表減速（錯！若原本向負方向運動，負加速度反而『向負方向越來越快』！同號加速、異號減速！）</li><li>以為較重的鐵球自由落下比輕木球快落地（真空／忽略空氣阻力時，重球輕球同時落地！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] x-t 圖與 v-t 圖對照表</div><div class='mn-body'><b>位置-時間圖（x-t 圖）</b>：水平線 → 靜止不動（v = 0）；斜直線 → 等速度運動（斜率＝v）；向上彎曲線 → 加速；尖點轉彎 → 折返<br/><b>速度-時間圖（v-t 圖）</b>：水平線 → 等速度運動（a = 0）；斜直線 → 等加速度運動（斜率＝a）；圖線下面積 ＝ 位移（軸上正、軸下負）</div><div class='mn-sticky'>▸ 速度與加速度：同號＝加速、異號＝減速</div></div><div class='mini-note'><div class='mn-title'>[筆記] 等加速度三大公式與自由落體</div><div class='mn-body'><b>末速公式</b>：v ＝ v₀ ＋ a × t（自由落體 v₀=0 → v = gt）<br/><b>位移（面積）</b>：Δx ＝ (v₀ ＋ v) × t ÷ 2（就是 v-t 圖的梯形面積！）<br/><b>自由落體</b>：g ≈ 9.8 m/s²（向下）（無空氣阻力時輕重同時落地）</div><div class='mn-sticky'>▸ 平均速率 ＝ 總路徑長 ÷ 總時間</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u28">
+              <div class="u-head">
+                <span class="u-num">28</span>
+                <div>
+                  <h3>牛頓三大運動定律</h3>
+                  <div class="u-meta">3上 Ch2 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考慣性（急煞往前傾、拍棉被去灰塵）、牛頓第二定律（合力方向＝加速度方向）、圓周運動向心力，以及萬有引力。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>牛頓第一定律（慣性）：合力＝0 時，靜者恆靜、動者恆作「等速度直線運動」（質量越大、慣性越大！）</li><li>牛頓第二定律：F合 ＝ m × a（1 牛頓 N ＝ 1 kg·m/s²；1 kgw ＝ 9.8 N）；加速度方向永遠與「淨合力」同方向！</li><li>牛頓第三定律（作用力與反作用力）：大小相等、方向相反、同時產生消失、作用在「兩個不同物體」上（絕不能互相抵消！）</li><li>等速率圓周運動：速度「方向」不斷改變 → 必有指向圓心的「向心力」（繩子斷裂瞬間物體沿『切線方向』飛出！）</li><li>萬有引力 F ∝ (M×m) / r²：兩物互相吸引的力大小完全相等（地球吸你多重，你就吸地球多重！）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為大卡車撞小轎車時，卡車給轎車的撞擊力大於轎車給卡車的力（錯！依牛頓第三定律，兩者互撞力『大小完全相等』，只是轎車質量小所以加速度大、損毀慘！）</li><li>把「桌給書的支持力」當成「地球拉書的重力」的反作用力（錯！這兩力都作用在書上，叫『兩力平衡』！重力的反作用力是『書向上拉地球的引力』！）</li><li>以為甩動圓周繩子突然斷掉時，石頭會沿半徑向外飛（錯！會依慣性沿『切線方向』飛出！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 牛頓三大定律一頁速通</div><div class='mn-body'><b>第一定律（慣性）</b>：F合=0 → 靜止或等速直線（急煞前傾、拍棉被、安全帶）<br/><b>第二定律（F=ma）</b>：F合≠0 → 產生加速度 a（a 方向永遠＝F合 方向）<br/><b>第三定律（反作用）</b>：等大、反向、作用不同物體（火箭噴氣、划船、拔河互拉）<br/><b>圓周＆萬有引力</b>：向心力指向圓心；斷繩切線飛（F ∝ Mm / r²）</div><div class='mn-sticky'>▸ 記住：互撞、拔河、地球拉蘋果 → 雙方受力大小「永遠相等」！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 兩力平衡 vs 作用與反作用力</div><div class='mn-body'><b>兩力平衡（可互相抵消！）</b>：作用在「同一個物體」上；例：地球向下拉書 ＋ 桌面向上撐書；受力物體為同一本書 → 合力為 0 抵消！<br/><b>作用力＆反作用力（不可抵消！）</b>：作用在「兩個不同物體」上（主詞受詞互換！）；例：書向下壓桌面 ↔ 桌面向上撐書；各自受力不同對象 → 絕對不能互相抵消！</div><div class='mn-sticky'>▸ 質量 m 越大，慣性越大，越難啟動也越難煞車！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u29">
+              <div class="u-head">
+                <span class="u-num">29</span>
+                <div>
+                  <h3>功與能、簡單機械</h3>
+                  <div class="u-meta">3上 Ch3 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考 W = F × S（力與位移垂直作功＝0）、功率 P = W/t、動能 Ek = ½mv² 與重力位能 U = mgh 互換，以及定滑輪／動滑輪／斜面省力判斷。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>作功 W ＝ F × S（單位：焦耳 J ＝ N·m）；三種作功為 0：①沒動(S=0) ②無力(F=0) ③力與位移垂直(90°，如提水桶平走、圓周向心力)！</li><li>功率 P ＝ W / t（單位：瓦特 W ＝ J/s），衡量作功快慢</li><li>動能 Ek ＝ ½mv²；重力位能 U ＝ mgh；無摩擦阻力時「力學能守恆」：Ek₁ ＋ U₁ ＝ Ek₂ ＋ U₂（單擺最高點位能最大、最低點動能最大！）</li><li>力矩 τ ＝ F × d（垂直力臂）；槓桿平衡：順時針總力矩 ＝ 逆時針總力矩（施力臂＞抗力臂→省力費時）</li><li>簡單機械鐵律：斜面、動滑輪、輪軸都「只省力（或改變施力方向），絕對不能省功！」（無摩擦時：施力×拉長 ＝ 物重×舉高）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為手提重書包在水平操場走 100 公尺很累，所以手對書包作了很多功（錯！手力向上、位移水平，兩者垂直 90°，物理上作功＝0！）</li><li>以為用長斜面推重物上卡車比較輕鬆，所以「作功比較少」（錯！斜面只是省力、但推的距離變長，不計摩擦時作功完全相等，有摩擦反而作更多功！）</li><li>算滑輪組時搞錯定滑輪（不省力，只改方向）與動滑輪（省一半力，但繩子要多拉 2 倍長）！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 作功、功率與力學能公式網</div><div class='mn-body'><b>作功與功率</b>：W ＝ F × S（平行方向）；P ＝ W ÷ t（垂直 90° 作功＝0！）<br/><b>動能與位能</b>：Ek ＝ ½mv²；U ＝ mgh（速度變 2 倍，動能變 4 倍！）<br/><b>力學能守恆</b>：無阻力：Ek ＋ U ＝ 定值（雲霄飛車高低起伏必考）</div><div class='mn-sticky'>▸ 力矩平衡：順時針 F₁×d₁ ＝ 逆時針 F₂×d₂</div></div><div class='mini-note'><div class='mn-title'>[筆記] 四大簡單機械速查（都不省功！）</div><div class='mn-body'><b>省力槓桿</b>：施力臂 ＞ 抗力臂（開瓶器、裁紙刀、螺絲起子）<br/><b>費力槓桿</b>：施力臂 ＜ 抗力臂（省時方便）（筷子、麵包夾、掃把、釣竿）<br/><b>定滑輪／動滑輪</b>：定：改方向不省力；動：省半力拉兩倍長（升旗桿（定）、吊車（滑輪組））<br/><b>斜面與螺旋</b>：坡度越緩越省力（距離越長）（無障礙坡道、盤山公路、螺絲）</div><div class='mn-sticky'>▸ 簡單機械永遠「不能省功」！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u30">
+              <div class="u-head">
+                <span class="u-num">30</span>
+                <div>
+                  <h3>基本電路、歐姆定律與電功率</h3>
+                  <div class="u-meta">3上 Ch4 + 3下 Ch1 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考安培計串聯／伏特計並聯接法、串並聯電流與電壓分配、電阻與截面積／長度關係、燈泡亮度（看實際電功率 P！），以及家庭用電並聯與保險絲串聯安全觀念。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>電流 I ＝ Q / t（安培 A ＝ 庫侖/秒）；電子流由「負極→正極」，傳統電流由「正極→負極」（方向相反！）</li><li>歐姆定律：V ＝ I × R；電阻 R ∝ 長度 L ÷ 截面積 A（電線越長越細，電阻越大！）</li><li>串聯口訣：「電流處處等（I總=I₁=I₂）、電壓相加（V總=V₁+V₂）、電阻相加（R總=R₁+R₂）」</li><li>並聯口訣：「電壓處處等（V總=V₁=V₂）、電流相加（I總=I₁+I₂）、總電阻變小（1/R總=1/R₁+1/R₂）」</li><li>電功率 P ＝ I × V ＝ I²R ＝ V² / R（燈泡越亮＝實際 P 越大！）；電能 E ＝ P × t；1 度電 ＝ 1 kWh ＝ 3.6×10⁶ J</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為標示 100W 的燈泡跟 60W 燈泡「串聯」時還是 100W 比較亮（錯！串聯電流相同看 P=I²R，電阻較大的 60W 反而比較亮！並聯同電壓看 P=V²/R 才是 100W 較亮！）</li><li>把安培計拿去「並聯」在電池兩端（會造成短路燒毀安培計！安培計要串聯、伏特計要並聯！）</li><li>算電費「度數」忘記把瓦特（W）除以 1000 換成「千瓦（kW）」再乘「小時（h）」！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 串聯 vs 並聯電路與歐姆定律</div><div class='mn-body'><b>串聯電路（一條路走到底）</b>：電流處處相等：I總 ＝ I₁ ＝ I₂；電壓分配相加：V總 ＝ V₁ ＋ V₂（R 大分壓大）；總電阻變大：R總 ＝ R₁ ＋ R₂<br/><b>並聯電路（分岔各走各的）</b>：電壓處處相等：V總 ＝ V₁ ＝ V₂（家電都是並聯）；總電流相加：I總 ＝ I₁ ＋ I₂（R 小電流大）；總電阻變小：1/R總 ＝ 1/R₁ ＋ 1/R₂</div><div class='mn-sticky'>▸ V ＝ I × R；P ＝ I × V ＝ I²R ＝ V² / R</div></div><div class='mini-note'><div class='mn-title'>[筆記] 電能・電功率・電費計算</div><div class='mn-body'><b>電功率 P（瓦特 W）</b>：P ＝ E ÷ t ＝ I × V（每秒消耗幾焦耳電能）<br/><b>電能 E（焦耳 J）</b>：E ＝ P × t ＝ I × V × t（t 必須用「秒」）<br/><b>電費度數（kWh）</b>：度數 ＝ (瓦特 ÷ 1000) × 小時（1 度 ＝ 1 kWh ＝ 3.6×10⁶ J）</div><div class='mn-sticky'>▸ 電阻 R ∝ 長度 / 截面積（越長越細，電阻越大）</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u31">
+              <div class="u-head">
+                <span class="u-num">31</span>
+                <div>
+                  <h3>電流磁效應與電磁感應</h3>
+                  <div class="u-meta">3下 Ch2 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考直導線與螺線管電磁鐵磁極判斷、電流在磁場中受力方向（馬達＝電能轉動能），以及磁場變化產生感應電流（發電機＝動能轉電能）。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>磁力線：磁鐵外部由「N 極 → S 極」（內部 S → N 封閉曲線），永不相交，越密磁場越強</li><li>安培右手定則（電生磁）：直導線＝大拇指指「電流」、四指彎曲＝「磁場」；螺線管＝四指順「電流」、大拇指指「N 極」！</li><li>右手開掌定則（載流導線在磁場受力）：大拇指＝電流 I、四指＝磁場 B（N→S）、掌心＝受力 F（馬達原理！）</li><li>電磁感應（磁生電）：線圈內「磁場發生變化」（如磁鐵進出、線圈轉動）才產生感應電流；磁鐵靜止在線圈內電流＝0！</li><li>馬達（電動機）：通電轉動（電能→動能，用直流電配集電環）；發電機：轉動發電（動能→電能，電磁感應）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>在安培右手定則中忘記用的是「傳統電流方向（正→負）」，誤用電子流方向比出完全相反的答案！</li><li>以為磁鐵放進線圈裡面「不動」就能一直發電（錯！必須讓磁場『持續變化』，靜止就沒有感應電流！）</li><li>把「電動機（馬達）」跟「發電機」搞混：馬達要插電才會轉（電流磁效應受力）；發電機要靠外力轉動才會生電（電磁感應）！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 電與磁三大右手口訣</div><div class='mn-body'><b>直導線（右手握）</b>：拇指＝電流；四指＝磁場繞向（必看磁針在導線上還是下！）<br/><b>螺線管（右手握）</b>：四指＝電流繞向；拇指＝N 極（加軟鐵棒變強電磁鐵）<br/><b>受力（右手開掌）</b>：拇指電流、四指磁場、掌心受力（馬達原理；平行則 F＝0）<br/><b>感應（來拒去留）</b>：磁場「變化」才生感應電流（發電機、變壓器（限交流電））</div><div class='mn-sticky'>▸ 電動機（馬達）＝電→動；發電機＝動→電</div></div><div class='mini-note'><div class='mn-title'>[筆記] 電動機（馬達）vs 發電機比較</div><div class='mn-body'><b>電動機（馬達）</b>：電路中接有「電池／電源」；原理：電流在磁場中受力（右手開掌）；能量轉換：電能 → 動能<br/><b>發電機</b>：電路中沒有電池，只接「燈泡或檢流計」；原理：電磁感應（磁生電）；能量轉換：動能 → 電能</div><div class='mn-sticky'>▸ 磁鐵靜止在線圈裡不動 → 檢流計指針＝0！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u32">
+              <div class="u-head">
+                <span class="u-num">32</span>
+                <div>
+                  <h3>水循環、地下水與海岸地形</h3>
+                  <div class="u-meta">3上 地科 Ch5 ｜ <span class="badge hot">會考每年約 1 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考水圈比例、河流上游侵蝕 V 型谷與下游堆積、突堤／攔砂壩造成海岸後退、以及超抽地下水造成地層下陷與海水倒灌。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>地球水資源：海水占 97%、淡水僅 3%；淡水中「冰川（約 69%）＞ 地下水（約 30%）＞ 河湖淡水（不到 1%）」！</li><li>河流基準面＝海平面（最終侵蝕極限）；河流上游坡陡流速快→下切侵蝕（V 型谷、礫石大且有稜角）；下游坡緩→堆積（圓滑細沙、三角洲）</li><li>河流轉彎處（曲流）：「凹岸」流速快→侵蝕（水深、崖壁）；「凸岸」流速慢→堆積（沙洲、淺灘）</li><li>興建水庫攔砂壩或河川過度採砂 → 下游入海泥沙銳減 → 海岸侵蝕大於堆積 → 沙灘後退消失！</li><li>超抽地下水 → 地下水位下降、孔隙壓縮 → 「地層下陷（不可逆！）」且沿海發生「海水倒灌／土壤鹽化」</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為人類最容易取得的「河湖淡水」在淡水裡比例最高（錯！冰川最多，其次是地下水，河湖不到淡水 1%！）</li><li>把曲流的凹岸與凸岸搞反（口訣：『凹』字像被咬掉一塊＝侵蝕！『凸』字像堆出一塊＝堆積！）</li><li>以為停止抽地下水後，下陷的地層就會自動彈回來（錯！地層下陷幾乎是不可逆的！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 河流侵蝕堆積與海岸平衡</div><div class='mn-body'><b>上游 / 曲流凹岸 / 攔砂後海灘</b>：水流速度較快，以「侵蝕搬運」為主；上游：V 型峽谷、大顆有稜角礫石；曲流凹岸：河岸後退、河床較深<br/><b>下游 / 曲流凸岸 / 迎漂沙突堤側</b>：水流速度變慢，以「堆積」為主；下游：沖積平原、三角洲、圓滑細鵝卵石與泥沙；曲流凸岸：泥沙淤積形成淺灘沙洲</div><div class='mn-sticky'>▸ 地球淡水排序：冰川 ＞ 地下水 ＞ 河湖水</div></div><div class='mini-note'><div class='mn-title'>[筆記] 地下水層與地層下陷</div><div class='mn-body'><b>透水層（含水層）</b>：砂岩、礫岩（顆粒粗孔隙大）（雨水由此滲入儲存）<br/><b>不透水層</b>：頁岩、泥岩（顆粒細難透水）（上下夾住形成受壓地下水）<br/><b>超抽地下水後果</b>：地下水位降、地層壓密下陷（沿海海水入侵、逢雨必淹）</div><div class='mn-sticky'>▸ 冰川侵蝕＝U 型谷；河流侵蝕＝V 型谷！</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u33">
+              <div class="u-head">
+                <span class="u-num">33</span>
+                <div>
+                  <h3>岩石、礦物與地質事件</h3>
+                  <div class="u-meta">3上 地科 Ch5-3～5-4 ｜ <span class="badge hot">會考每年約 1 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考花崗岩(深成粗晶) vs 玄武岩/安山岩(噴出細晶)、沉積岩才有化石、方解石滴稀鹽酸冒泡泡，以及地層剖面圖排先後順序。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>三大岩類：火成岩（岩漿冷卻：深成慢冷結晶粗＝花崗岩；噴出快冷結晶細＝玄武岩、安山岩）、沉積岩（唯一有明顯化石與層理：頁岩、砂岩、礫岩、石灰岩）、變質岩（高溫高壓再結晶：大理岩、板岩、片麻岩）</li><li>礦物鑑別：方解石（CaCO₃）滴稀鹽酸冒 CO₂ 氣泡；石英（SiO₂）硬度 7 能刻劃玻璃（硬度 5.5）且不與鹽酸反應</li><li>地質年代定序三鐵律：①「疊置定律」下老上新 ②「截切定律」誰切斷別人，誰就比較『年輕』（被切的比較老！）③「侵蝕面」代表曾抬升露出海面受侵蝕！</li><li>斷層分辨：畫一個小人站在傾斜斷層面上，頭頂是「上盤」、腳踩是「下盤」；上盤往上推＝逆斷層（擠壓，台灣常見！）；上盤往下滑＝正斷層（張裂）</li><li>化石判斷古環境：珊瑚礁／貝類＝溫暖淺海；煤層／蕨類＝陸地溫暖潮濕沼澤；三葉蟲＝古生代、恐龍／菊石＝中生代、哺乳類＝新生代</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>地質剖面圖搞反新舊順序（牢記『後來的才能切斷先來的』！若火成岩脈穿過甲、乙兩層卻被丙層蓋住，順序就是 甲→乙→岩脈→侵蝕→丙！）</li><li>把「大理岩」當成沉積岩（錯！石灰岩才是沉積岩，石灰岩經高溫高壓變質成「大理岩」是變質岩！但兩者成分都是 CaCO₃，滴鹽酸都會冒氣泡！）</li><li>把正斷層與逆斷層搞反（口訣：受到『張力拉開』上盤往下滑＝正斷層；受到『壓力擠壓』上盤往上推＝逆斷層！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 三大岩類與台灣代表地點</div><div class='mn-body'><b>火成岩（岩漿冷卻）</b>：深成粗晶：花崗岩（金門）（噴出細晶：玄武岩（澎湖）、安山岩（陽明山））<br/><b>沉積岩（搬運堆積）</b>：唯一常含化石、有層理（礫岩、砂岩（野柳）、頁岩、石灰岩（墾丁））<br/><b>變質岩（高溫高壓）</b>：葉理明顯、礦物重結晶（大理岩（太魯閣）、板岩、片麻岩）</div><div class='mn-sticky'>▸ 古生代：三葉蟲；中生代：恐龍、菊石；新生代：哺乳類</div></div><div class='mini-note'><div class='mn-title'>[筆記] 地質事件排順序（會考送分必殺！）</div><div class='mn-body'><b>先看最底層沉積岩</b>：未倒轉時，越下面越早沉積（最老）<br/><b>找褶皺與侵蝕面</b>：波浪凹凸線＝曾抬升露出地表遭風化侵蝕<br/><b>看誰切穿誰（截切）</b>：斷層或火成岩脈切穿的岩層，一定比它們更老！<br/><b>看最上方水平覆蓋層</b>：最後下沉再次沉積蓋住所有切口（最新）</div><div class='mn-sticky'>▸ 正斷層＝張力、上盤下；逆斷層＝擠壓、上盤上</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u34">
+              <div class="u-head">
+                <span class="u-num">34</span>
+                <div>
+                  <h3>板塊構造、地震與火山</h3>
+                  <div class="u-meta">3上 地科 Ch6 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考岩石圈與軟流圈熱對流、張裂(中洋脊玄武岩) vs 聚合(海溝褶皺山脈安山岩) vs 錯動(聖安德烈斯斷層)，以及震源／震央／規模／震度比較。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>板塊 ＝ 「岩石圈」（地殼 ＋ 最上部固體地函），浮在下方可塑性「軟流圈」上，受地函熱對流驅動移動</li><li>大陸地殼（花崗岩質，厚、密度較小） vs 海洋地殼（玄武岩質，薄、密度較大 → 碰撞時海洋板塊必向下隱沒！）</li><li>三大板塊交界：①張裂性（中洋脊、東非大裂谷、冰島，湧出玄武岩、淺源地震、越離中洋脊海洋地殼越老！）②聚合性（海溝、火山島弧、喜馬拉雅山、台灣，深中淺源地震都有！）③錯動性（聖安德烈斯斷層，僅淺源地震、少火山）</li><li>台灣：位於「歐亞板塊」與「菲律賓海板塊」聚合交界；花東縱谷為板塊縫合線（海岸山脈屬菲律賓海板塊，中央山脈屬歐亞板塊！）</li><li>地震規模（芮氏規模，無單位，例如 6.5）：代表釋放總能量，一次地震全地球「只有一個值」！地震震度（0～7 級）：代表當地搖晃程度，離震央越近通常越大、「各地不同」！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為板塊就是「地殼」（錯！板塊＝岩石圈＝地殼＋上部固體地函！）</li><li>搞混「地震規模」與「震度」：看到新聞說『花蓮 6 級、台北 3 級』，那是「震度」；『規模 7.2』才是全台唯一不變的總能量！</li><li>以為中洋脊兩側的海洋地殼越靠近中洋脊越老（錯！岩漿正從中洋脊裂谷湧出形成新地殼，越靠中洋脊越『年輕』，越遠越老！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 三大板塊交界剖面總整理</div><div class='mn-body'><b>張裂性交界（← →）</b>：熱對流上升、湧出玄武岩質新地殼（中洋脊、冰島、東非大裂谷（淺源地震））<br/><b>聚合性交界（→ ←）</b>：海洋板塊隱沒或陸陸碰撞造山（海溝、日本、台灣、喜馬拉雅山（淺中深震））<br/><b>錯動性交界（⇅）</b>：板塊水平滑動錯開，少火山（美國聖安德烈斯斷層（僅淺源地震））</div><div class='mn-sticky'>▸ 台灣＝歐亞板塊 ＋ 菲律賓海板塊聚合（縫合線＝花東縱谷）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 地震規模 vs 震度（超易搞混！）</div><div class='mn-body'><b>地震規模（Magnitude）</b>：代表地震釋放的「總能量」（像燈泡瓦數）；無單位，取小數點後一位（例如 6.5）；同一次地震，全台灣測到的規模「只有 1 個值」<br/><b>地震震度（Intensity）</b>：代表當地地表「搖晃劇烈程度」（像當地亮度）；單位為「級」（0～7 級，5、6 分弱強）；同一次地震，距離震央與地質不同「各地不同」</div><div class='mn-sticky'>▸ 大陸地殼（花崗岩，厚輕）vs 海洋地殼（玄武岩，薄重）</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u35">
+              <div class="u-head">
+                <span class="u-num">35</span>
+                <div>
+                  <h3>太陽系、晝夜與四季</h3>
+                  <div class="u-meta">3上 地科 Ch7 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考光年（距離單位！）與天文單位 AU、八大行星分類、北半球四季太陽直射緯度（夏至直射北回歸線 23.5°N、日照最長、竿影最短）、以及太陽東升西落偏北／偏南軌跡。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>宇宙尺度：月球 ＜ 地球 ＜ 太陽 ＜ 太陽系 ＜ 銀河系 ＜ 宇宙；「光年」是光走一年的『距離』單位（不是時間！）</li><li>八大行星：類地（水金地火：岩質、體積小、密度大、衛星少）vs 類木（木土天海：氣態冰質、體積大、密度小、衛星多有行星環）</li><li>地球「自轉」（由西向東，24小時）→ 造成晝夜交替、日月星辰東升西落</li><li>地球「自轉軸傾斜 23.5° ＋ 繞太陽公轉」（365.25天）→ 造成四季變化與晝夜長短改變！（不是因離太陽遠近！）</li><li>台灣（約 23.5°N）四季正午太陽：夏至（6/22）直射北回歸線→正午在頭頂正上方（仰角 90°）、白天最長、竿影最短；冬至（12/22）直射南回歸線→正午太陽最偏南、仰角最小、白天最短、竿影最長！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為夏天熱是因為「地球公轉離太陽比較近」（大錯特錯！北半球夏至時地球其實在『遠日點』！四季主因是『自轉軸傾斜 23.5° 導致太陽直射角度與日照時間不同』！）</li><li>把「光年」當成時間單位（光年是距離單位，1 光年 ≈ 9.46 兆公里！）</li><li>以為太陽每天都從正東方升起、正西方落下（只有「春分、秋分」兩天是正東升正西落！夏半年偏東北升西北落，冬半年偏東南升西南落！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 北半球四季太陽直射與晝夜長短</div><div class='mn-body'><b>夏至（約 6/22）</b>：直射北回歸線（23.5°N）（北半球晝最長、正午竿影最短、北極永晝）<br/><b>秋分（約 9/23）</b>：直射赤道（0°）（全球晝夜等長（12h）、太陽正東升正西落）<br/><b>冬至（約 12/22）</b>：直射南回歸線（23.5°S）（北半球晝最短、正午竿影最長、北極永夜）<br/><b>春分（約 3/21）</b>：直射赤道（0°）（全球晝夜等長（12h）、太陽正東升正西落）</div><div class='mn-sticky'>▸ 太陽系八大行星：水金地火（類地）｜木土天海（類木）</div></div><div class='mini-note'><div class='mn-title'>[筆記] 天文距離單位與宇宙階層</div><div class='mn-body'><b>天文單位（AU）</b>：定義：地球到太陽的平均距離（約 1.5 億 km）；光走 1 AU 約需 8 分鐘（太陽光到地球要 8 分鐘！）；適用範圍：太陽系內各行星距離<br/><b>光年（ly）</b>：定義：光在真空中走 1 年的「距離」（約 9.46 兆 km）；看到 100 光年外的星星 ＝ 看到它 100 年前的樣子；適用範圍：恆星之間、銀河系（直徑約 10 萬光年）</div><div class='mn-sticky'>▸ 宇宙階層：行星 ＜ 恆星 ＜ 行星系 ＜ 星系（銀河系）＜ 宇宙</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u36">
+              <div class="u-head">
+                <span class="u-num">36</span>
+                <div>
+                  <h3>月相、日食、月食與潮汐</h3>
+                  <div class="u-meta">3上 地科 Ch7-3 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考日地月相對位置對應農曆日期與月相（上弦月西邊亮、下弦月東邊亮）、日食與月食位置順序（日-月-地 vs 日-地-月），以及潮汐時間每天延後約 50 分鐘。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>月相變化主因：月球繞地球公轉（週期約 29.5 天），地球上看到月球受光面的比例不同（月球永遠同一面朝向地球！）</li><li>關鍵農曆位置：初一（朔／新月）：日—月—地（可能發生「日食」）；十五（望／滿月）：日—地—月（可能發生「月食」）</li><li>弦月判斷：農曆初七八「上弦月」（黃昏在頭頂、半夜西落、右邊/西邊亮）；農曆廿二三「下弦月」（半夜東升、清晨在頭頂、左邊/東邊亮）</li><li>為何不是每逢初一十五都發生日食月食？因為「白道面（月公轉）與黃道面（地公轉）有約 5° 夾角」！</li><li>潮汐成因：主要是月球引力（太陽次之）；每天「2 次滿潮、2 次乾潮」，相鄰滿潮間隔約 12 小時 25 分，故每天滿潮時間比前一天「延後約 50 分鐘」！初一與十五日地月一直線→「大潮（潮差最大）」！</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>把日食跟月食的三球順序搞反（口訣：日食是『月亮擋住太陽』→月在中間：日-月-地；月食是『地球影子遮住月亮』→地在中間：日-地-月！）</li><li>以為「大潮」只發生在農曆十五滿月（錯！農曆『初一』跟『十五』日地月都排成一直線，兩天都是大潮！初七八、廿二三成直角才是小潮！）</li><li>以為月相缺一塊是被地球影子遮住（錯！平日月相圓缺是公轉視角造成，只有「月食」才是地球影子遮住月球！）</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 日地月位置、月相、食與潮汐總圖</div><div class='mn-body'><b>初一（朔・新月）</b>：排列：太陽 — 月球 — 地球（可能日食｜大潮（潮差最大））<br/><b>初七八（上弦月）</b>：日地月呈 90° 直角（西半（右）亮｜小潮（潮差最小））<br/><b>十五（望・滿月）</b>：排列：太陽 — 地球 — 月球（可能月食｜大潮（潮差最大））<br/><b>廿二三（下弦月）</b>：日地月呈 90° 直角（東半（左）亮｜小潮（潮差最小））</div><div class='mn-sticky'>▸ 滿潮間隔 12 小時 25 分；隔天滿潮延後約 50 分鐘</div></div><div class='mini-note'><div class='mn-title'>[筆記] 日食 vs 月食細節比一比</div><div class='mn-body'><b>日食（農曆初一・白天）</b>：位置：太陽 — 月球 — 地球；月球擋住太陽光，月球影子落在地球上；月球離地球較遠時，本影照不到地表 → 日環食<br/><b>月食（農曆十五・夜晚）</b>：位置：太陽 — 地球 — 月球；月球跑進地球的影子裡；地球影子遠大於月球 → 不會出現『月環食』！</div><div class='mn-sticky'>▸ 白道面與黃道面有 5° 夾角 → 不是每個月都發生日食月食</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u37">
+              <div class="u-head">
+                <span class="u-num">37</span>
+                <div>
+                  <h3>大氣組成、天氣系統與鋒面</h3>
+                  <div class="u-meta">3下 地科 Ch3 ｜ <span class="badge hot">會考每年約 2 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考對流層天氣現象、平流層臭氧吸收紫外線、北半球高壓順時針外流（晴朗）vs 低壓逆時針內流（陰雨）、以及冷鋒過境降溫下雨與梅雨滯留鋒。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>大氣垂直分層：對流層（越往上越冷，幾乎所有雲雨天氣在此）→ 平流層（有臭氧層吸紫外線，越往上越熱，民航機飛其底部）→ 中氣層 → 增溫層</li><li>成雲致雨關鍵：「空氣上升 → 體積膨脹降溫 → 達露點水氣凝結成雲」（高氣壓下沉增溫所以晴朗！低氣壓上升冷卻所以陰雨！）</li><li>北半球地面風向口訣：「高順出（高壓順時針向外流、下沉晴朗）、低逆進（低壓逆時針向內流、上升陰雨）」！</li><li>等壓線越「密集」＝ 氣壓梯度大 ＝ 風速越「強」！（風由高壓吹向低壓，受科氏力在北半球向右偏）</li><li>鋒面三兄弟：冷鋒（藍三角，冷氣團主動推暖氣團上升→陣雨降溫轉北風）、暖鋒（紅半圓，綿綿細雨升溫）、滯留鋒（三角半圓交錯→台灣 5-6 月梅雨季連日豪雨！）</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>把北半球高壓與低壓旋轉方向搞反（伸出右手比讚：高壓下沉拇指朝下→四指『順時針向外』；低壓上升拇指朝上→四指『逆時針向內』！）</li><li>以為氣溫降低水氣就會變多（錯！溫度降是讓『飽和水氣壓』下降，使相對濕度上升到 100% 凝結成雲霧！）</li><li>把鋒面符號凸出方向看反：三角形或半圓形「尖端指向哪邊」，就代表鋒面往哪邊移動！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 北半球高低氣壓與鋒面秒看圖</div><div class='mn-body'><b>高氣壓 H（好天氣）</b>：垂直氣流：中心空氣「下沉」增溫乾燥；水平風向（北半球）：順時針向外流出；天氣特徵：晴朗少雲、穩定<br/><b>低氣壓 L（壞天氣）</b>：垂直氣流：中心空氣「上升」膨脹冷卻成雲；水平風向（北半球）：逆時針向內流入；天氣特徵：多雲、陰雨、颱風即強烈低壓！</div><div class='mn-sticky'>▸ 等壓線越密集 → 風速越強！</div></div><div class='mini-note'><div class='mn-title'>[筆記] 大氣分層與溫室效應</div><div class='mn-body'><b>對流層（0～12 km）</b>：越往上越冷；含最多水氣，幾乎所有天氣現象在此<br/><b>平流層（12～50 km）</b>：越往上越熱；臭氧層（20~30 km）吸收紫外線<br/><b>中氣層（50～85 km）</b>：越往上越冷；流星多在此層摩擦燃燒<br/><b>增溫層（85 km 以上）</b>：吸收太陽短波輻射升溫；極光與電離層所在</div><div class='mn-sticky'>▸ 冷鋒藍三角、暖鋒紅半圓、滯留鋒交錯（梅雨）</div></div></div>
+            </section>
+            
+            <section class="unit-block" id="u38">
+              <div class="u-head">
+                <span class="u-num">38</span>
+                <div>
+                  <h3>颱風、季風與氣候變遷</h3>
+                  <div class="u-meta">3下 地科 Ch3～Ch4 ｜ <span class="badge hot">會考每年約 1 題</span></div>
+                </div>
+              </div>
+              <div class="u-focus"><b>◎ 會考怎麼考：</b>考颱風結構（颱風眼下沉無風無雨、眼牆風雨最強）、颱風中心在台北東邊／西邊時台灣吹什麼風、背風坡乾燥炎熱焚風，以及全球暖化衝擊。</div>
+              <div class="two-col">
+                <div class="col-box ok"><b>✓ 一定要會</b><ul><li>颱風本質＝形成於熱帶溫暖洋面（＞26.5°C）的強烈熱帶低氣壓；北半球「逆時針旋入」，中心「颱風眼」空氣微弱下沉、暫時無風無雨，周圍「眼牆」風雨最強！</li><li>颱風登陸後威力迅速減弱兩原因：①失去溫暖海面水氣熱量供應 ②受到陸地山脈地形摩擦破壞結構</li><li>台灣季風：冬季受西伯利亞冷高壓→吹「東北季風」（基隆、宜蘭迎風多雨，中南部背風乾旱）；夏季受太平洋副熱帶高壓→吹「西南季風」（中南部迎風多雨）</li><li>焚風（火燒風）：潮濕氣流翻越中央山脈，迎風坡上升凝結降雨釋放潛熱，過山頂到「背風坡」下沉乾燥快速增溫→炎熱乾燥（台東最常見！）</li><li>全球暖化後果：冰川融化與海水受熱膨脹→海平面上升、極端天氣（豪雨／乾旱）頻率增加、珊瑚白化</li></ul></div>
+                <div class="col-box trap"><b>▲ 最常選錯的想法</b><ul><li>以為「颱風眼」風雨最大（大錯！颱風眼空氣微弱下沉，反而是短暫無風無雨甚至可見藍天；緊鄰眼外的『眼牆』才是風雨最強！）</li><li>判斷颱風在台灣東側海域時，忘記北半球低壓是「逆時針」旋轉（颱風在花蓮東方海面時，逆時針轉過來打到台北與北部的是「偏北風／西北風」！）</li><li>把「天氣」（短時間、多變，例：今天下午雷陣雨）跟「氣候」（長時間 30 年以上平均統計，例：基隆冬季多雨）搞混！</li></ul></div>
+              </div>
+              <div class="notes-grid"><div class='mini-note'><div class='mn-title'>[筆記] 颱風結構與風向判讀秘訣</div><div class='mn-body'><b>颱風眼（中心）</b>：氣壓最低、微弱下沉氣流（短暫無風無雨（別誤以為颱風走了！））<br/><b>颱風眼牆</b>：上升氣流最劇烈（全颱風「風速最強、雨勢最大」）<br/><b>登陸減弱</b>：失去海面水氣熱源＋山脈摩擦（翻過中央山脈常結構被破壞）<br/><b>順看風向法</b>：北半球逆時針旋入中心（颱風在東→台灣吹偏北／西北風）</div><div class='mn-sticky'>▸ 颱風能量來源＝熱帶溫暖海面蒸發的水氣凝結釋放潛熱</div></div><div class='mini-note'><div class='mn-title'>[筆記] 台灣冬夏季風與焚風效應</div><div class='mn-body'><b>冬季・東北季風</b>：來源：蒙古／西伯利亞大陸冷高壓；基隆、宜蘭、台北（迎風坡）：濕冷多雨；台中、台南、高雄（背風坡）：晴朗乾燥少雨<br/><b>夏季・西南季風與焚風</b>：來源：太平洋高壓與熱帶暖濕氣流；中南部（迎風坡）：多雨，加上午後對流雨；氣流越山到台東（背風坡）：下沉增溫形成乾熱焚風</div><div class='mn-sticky'>▸ 節能減碳、發展太陽能／風力等再生能源 → 減緩全球暖化</div></div></div>
+            </section>
+            
+
+<script>
+(function() {
+  const input = document.getElementById("readerSearch");
+  const cntEl = document.getElementById("readerCount");
+  const blocks = Array.from(document.querySelectorAll("section.unit-block, section.sec-card"));
+  if (input && blocks.length) {
+    input.addEventListener("input", () => {
+      const kw = input.value.trim().toLowerCase();
+      let shown = 0;
+      blocks.forEach((el) => {
+        const hit = !kw || el.textContent.toLowerCase().includes(kw);
+        el.classList.toggle("hidden-by-filter", !hit);
+        if (hit) shown++;
+      });
+      if (cntEl) cntEl.textContent = kw ? `找到 ${shown} 節` : "";
+    });
+  }
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("../sw.js").catch(() => {});
+  }
+})();
+</script>
+
+</body>
+</html>
