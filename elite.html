@@ -544,6 +544,162 @@ button {
   .main-wrap { padding: 0; max-width: 100%; }
   .grid-paper-card, .nb-card { box-shadow: none; break-inside: avoid; }
 }
+
+/* Apple Pencil & Touch Scratchpad / On-Question Annotation */
+body.pad-dock-open { padding-bottom: 48vh; padding-bottom: 48dvh; }
+body.pad-dock-tall { padding-bottom: 66vh; padding-bottom: 66dvh; }
+
+.pad-fab {
+  position: fixed;
+  right: 18px;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 96;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 2.5px solid #0f172a;
+  background: #fde047;
+  color: #0f172a;
+  font-weight: 900;
+  font-size: 14.5px;
+  box-shadow: 0 4px 0 #0f172a;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(250, 204, 21, 0.4);
+}
+.pad-fab.active {
+  background: #0f172a;
+  color: #fde047;
+}
+.pad-dock {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: 44vh;
+  height: 44dvh;
+  z-index: 92;
+  background: #fffef7;
+  border-top: 3px solid #0f172a;
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.22);
+  display: none;
+  flex-direction: column;
+}
+.pad-dock.open { display: flex; }
+.pad-dock.tall { height: 62vh; height: 62dvh; }
+
+.pad-overlay-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 89;
+  display: none;
+  pointer-events: none;
+}
+.pad-overlay-wrap.open { display: block; }
+.pad-overlay-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  pointer-events: auto;
+  cursor: crosshair;
+}
+.pad-overlay-canvas.passthrough {
+  pointer-events: none;
+}
+
+.pad-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #0f172a;
+  color: #fff;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  -webkit-overflow-scrolling: touch;
+  flex-shrink: 0;
+}
+.pad-overlay-bar {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 95;
+  max-width: calc(100vw - 24px);
+  border-radius: 16px;
+  border: 2px solid #fde047;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.4);
+  display: none;
+}
+.pad-overlay-bar.open { display: flex; }
+
+.pad-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  border: 1.5px solid rgba(255,255,255,0.28);
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 11px;
+  min-height: 36px;
+  font-size: 12.5px;
+  font-weight: 800;
+  touch-action: manipulation;
+}
+.pad-btn.on {
+  background: #fde047;
+  color: #0f172a;
+  border-color: #fde047;
+}
+.pad-btn.danger {
+  background: rgba(225, 29, 72, 0.85);
+  border-color: #fda4af;
+}
+.pad-color-dot {
+  flex-shrink: 0;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255,255,255,0.45);
+  touch-action: manipulation;
+}
+.pad-color-dot.on {
+  border-color: #fde047;
+  transform: scale(1.14);
+  box-shadow: 0 0 0 2px #0f172a inset;
+}
+.pad-canvas-area {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background-color: #fffef7;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.pad-dock-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+.pad-hint-badge {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #64748b;
+  background: rgba(255, 254, 247, 0.86);
+  padding: 2px 8px;
+  border-radius: 8px;
+  pointer-events: none;
+}
+@media print {
+  .pad-fab, .pad-dock, .pad-overlay-wrap, .pad-overlay-bar { display: none !important; }
+}
+
 </style>
 </head>
 <body>
@@ -627,6 +783,47 @@ button {
     <button class="nb-pill-btn gold lightbox-close" onclick="closeLightbox()">✕ 關閉放大檢視</button>
     <div id="lightboxBody"></div>
   </div>
+</div>
+
+
+<!-- Floating Apple Pencil / Scratchpad Button & Dual-Mode Drawing Canvas -->
+<button type="button" class="pad-fab no-print" id="padFab" onclick="toggleScratchpad()">✏️ 計算紙 / 手寫筆</button>
+
+<div class="pad-dock no-print" id="padDock">
+  <div class="pad-toolbar">
+    <button type="button" class="pad-btn on" id="padModeDockBtn" onclick="setPadMode('dock')">📝 方格計算紙</button>
+    <button type="button" class="pad-btn" id="padModeOverlayBtn" onclick="setPadMode('overlay')">🎯 題上畫輔助線</button>
+    <button type="button" class="pad-color-dot on" id="padColBlack" style="background:#0f172a" title="黑筆" onclick="setPadColor('#0f172a','padColBlack')"></button>
+    <button type="button" class="pad-color-dot" id="padColRed" style="background:#dc2626" title="紅筆" onclick="setPadColor('#dc2626','padColRed')"></button>
+    <button type="button" class="pad-color-dot" id="padColBlue" style="background:#2563eb" title="藍筆" onclick="setPadColor('#2563eb','padColBlue')"></button>
+    <button type="button" class="pad-btn" id="padWidthBtn" onclick="cyclePadWidth()">🖊️ 中筆</button>
+    <button type="button" class="pad-btn" id="padEraserBtn" onclick="togglePadEraser()">🧽 橡皮擦</button>
+    <button type="button" class="pad-btn" id="padPalmBtn" onclick="togglePadPenOnly()">✋ 筆＋手</button>
+    <button type="button" class="pad-btn" onclick="padUndo()">↩️ 復原</button>
+    <button type="button" class="pad-btn danger" onclick="padClear()">🗑️ 清空</button>
+    <button type="button" class="pad-btn" id="padTallBtn" onclick="togglePadTall()">⬆️ 加高</button>
+    <button type="button" class="pad-btn" onclick="closeScratchpad()">✕ 收合</button>
+  </div>
+  <div class="pad-canvas-area">
+    <canvas id="padDockCanvas" class="pad-dock-canvas"></canvas>
+    <div class="pad-hint-badge" id="padHintBadge">支援 Apple Pencil・上方題目可直接捲動與選答案</div>
+  </div>
+</div>
+
+<div class="pad-overlay-wrap no-print" id="padOverlayWrap">
+  <canvas id="padOverlayCanvas" class="pad-overlay-canvas"></canvas>
+</div>
+<div class="pad-toolbar pad-overlay-bar no-print" id="padOverlayBar">
+  <button type="button" class="pad-btn" onclick="setPadMode('dock')">📝 切回計算紙</button>
+  <button type="button" class="pad-btn on" id="padOvDrawToggle" onclick="toggleOverlayPassthrough()">✏️ 畫輔助線中</button>
+  <button type="button" class="pad-color-dot on" id="padOvBlack" style="background:#0f172a" onclick="setPadColor('#0f172a','padOvBlack')"></button>
+  <button type="button" class="pad-color-dot" id="padOvRed" style="background:#dc2626" onclick="setPadColor('#dc2626','padOvRed')"></button>
+  <button type="button" class="pad-color-dot" id="padOvBlue" style="background:#2563eb" onclick="setPadColor('#2563eb','padOvBlue')"></button>
+  <button type="button" class="pad-btn" id="padOvEraserBtn" onclick="togglePadEraser()">🧽 擦</button>
+  <button type="button" class="pad-btn" id="padOvPalmBtn" onclick="togglePadPenOnly()">✋ 筆＋手</button>
+  <button type="button" class="pad-btn" onclick="padUndo()">↩️</button>
+  <button type="button" class="pad-btn danger" onclick="padClear()">🗑️</button>
+  <button type="button" class="pad-btn" onclick="closeScratchpad()">✕</button>
 </div>
 
 <script>
@@ -1722,6 +1919,7 @@ function answerQuestion(optIdx) {
 function nextQuestion() {
   if (!quizSession) return;
   stopAudio();
+  if (typeof padClear === "function") padClear(true);
   if (quizSession.idx + 1 < quizSession.items.length) {
     quizSession.idx++;
     quizSession.picked = null;
@@ -1778,9 +1976,13 @@ function renderQuizScreen() {
   return `
     <div style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
       ${qs.mode === 'unit'
-        ? `<button class="nb-pill-btn" onclick="openUnit('${qs.unitId}','overview')">← 離開測驗</button>`
-        : `<button class="nb-pill-btn" onclick="goView('home')">← 離開返回</button>`}
-      ${qs.secondsLeft !== null ? `<span class="timer-badge" id="mockTimerDisplay">${formatSec(qs.secondsLeft)}</span>` : ""}
+        ? `<button type="button" class="nb-pill-btn" onclick="openUnit('${qs.unitId}','overview')">← 離開測驗</button>`
+        : `<button type="button" class="nb-pill-btn" onclick="goView('home')">← 離開返回</button>`}
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <button type="button" class="nb-pill-btn gold" onclick="setPadMode('dock')">📝 打開計算紙</button>
+        <button type="button" class="nb-pill-btn blue" onclick="setPadMode('overlay')">🎯 圖上畫輔助線</button>
+        ${qs.secondsLeft !== null ? `<span class="timer-badge" id="mockTimerDisplay">${formatSec(qs.secondsLeft)}</span>` : ""}
+      </div>
     </div>
     <div class="nb-card quiz-box">
       <div class="quiz-meta">
@@ -1904,6 +2106,277 @@ function render() {
 }
 
 render();
+
+/* =====================================================================
+   Apple Pencil & Touch Dual-Mode Scratchpad (Dock Grid + On-Page Overlay)
+   ===================================================================== */
+const padState = {
+  open: false,
+  mode: "dock", // "dock" | "overlay"
+  tall: false,
+  color: "#0f172a",
+  widths: [
+    { size: 2.0, label: "🖊️ 細筆" },
+    { size: 3.4, label: "🖊️ 中筆" },
+    { size: 6.0, label: "🖍️ 粗筆" },
+  ],
+  widthIdx: 1,
+  eraser: false,
+  penOnly: false, // Apple Pencil palm rejection mode (auto-enables option!)
+  overlayPassthrough: false,
+  strokesDock: [],
+  strokesOverlay: [],
+  activeStroke: null,
+  activePointerId: null,
+};
+
+function getActivePadCanvas() {
+  return document.getElementById(padState.mode === "dock" ? "padDockCanvas" : "padOverlayCanvas");
+}
+function getActiveStrokes() {
+  return padState.mode === "dock" ? padState.strokesDock : padState.strokesOverlay;
+}
+function resizePadCanvas(canvas) {
+  if (!canvas) return;
+  const rect = canvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  const w = Math.round(rect.width * dpr);
+  const h = Math.round(rect.height * dpr);
+  if (canvas.width !== w || canvas.height !== h) {
+    canvas.width = w;
+    canvas.height = h;
+  }
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+function redrawPad(mode = padState.mode) {
+  const canvas = document.getElementById(mode === "dock" ? "padDockCanvas" : "padOverlayCanvas");
+  if (!canvas) return;
+  resizePadCanvas(canvas);
+  const ctx = canvas.getContext("2d");
+  const rect = canvas.getBoundingClientRect();
+  ctx.clearRect(0, 0, rect.width, rect.height);
+  const list = mode === "dock" ? padState.strokesDock : padState.strokesOverlay;
+  for (const st of list) drawStroke(ctx, st);
+}
+function drawStroke(ctx, st) {
+  if (!st || !st.pts.length) return;
+  ctx.save();
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  if (st.eraser) {
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.strokeStyle = "rgba(0,0,0,1)";
+    ctx.lineWidth = st.size * 5.2;
+  } else {
+    ctx.globalCompositeOperation = "source-over";
+    ctx.strokeStyle = st.color;
+    ctx.lineWidth = st.size;
+  }
+  ctx.beginPath();
+  if (st.pts.length === 1) {
+    ctx.arc(st.pts[0].x, st.pts[0].y, ctx.lineWidth / 2, 0, Math.PI * 2);
+    ctx.fillStyle = st.eraser ? "rgba(0,0,0,1)" : st.color;
+    ctx.fill();
+  } else {
+    ctx.moveTo(st.pts[0].x, st.pts[0].y);
+    for (let i = 1; i < st.pts.length - 1; i++) {
+      const mx = (st.pts[i].x + st.pts[i + 1].x) / 2;
+      const my = (st.pts[i].y + st.pts[i + 1].y) / 2;
+      ctx.quadraticCurveTo(st.pts[i].x, st.pts[i].y, mx, my);
+    }
+    const last = st.pts[st.pts.length - 1];
+    ctx.lineTo(last.x, last.y);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function bindPadCanvasEvents(canvasId, modeName) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas || canvas.dataset.padBound) return;
+  canvas.dataset.padBound = "1";
+
+  canvas.addEventListener("pointerdown", (e) => {
+    if (padState.mode !== modeName) return;
+    if (modeName === "overlay" && padState.overlayPassthrough) return;
+    // Palm rejection: when Apple Pencil is detected once or penOnly is enabled, ignore palm/finger!
+    if (padState.penOnly && e.pointerType === "touch") return;
+    if (e.pointerType === "pen" && !padState.penOnly) {
+      // Auto-hint that Apple Pencil is active (keep smooth)
+      const hint = document.getElementById("padHintBadge");
+      if (hint) hint.textContent = "✏️ 已偵測 Apple Pencil！可點「✋ 僅限筆」開啟手掌防誤觸";
+    }
+    e.preventDefault();
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    resizePadCanvas(canvas);
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const baseSize = padState.widths[padState.widthIdx].size;
+    const pressureFactor = (e.pointerType === "pen" && e.pressure > 0) ? (0.65 + e.pressure * 0.7) : 1.0;
+    const stroke = {
+      color: padState.color,
+      size: +(baseSize * pressureFactor).toFixed(2),
+      eraser: padState.eraser,
+      pts: [{ x, y }],
+    };
+    const list = modeName === "dock" ? padState.strokesDock : padState.strokesOverlay;
+    list.push(stroke);
+    padState.activeStroke = stroke;
+    padState.activePointerId = e.pointerId;
+    redrawPad(modeName);
+  }, { passive: false });
+
+  canvas.addEventListener("pointermove", (e) => {
+    if (!padState.activeStroke || e.pointerId !== padState.activePointerId) return;
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    const pts = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    for (const ev of pts) {
+      const x = ev.clientX - rect.left;
+      const y = ev.clientY - rect.top;
+      const prev = padState.activeStroke.pts[padState.activeStroke.pts.length - 1];
+      if (!prev || Math.hypot(x - prev.x, y - prev.y) >= 1.2) {
+        padState.activeStroke.pts.push({ x, y });
+      }
+    }
+    redrawPad(modeName);
+  }, { passive: false });
+
+  const endStroke = (e) => {
+    if (e.pointerId !== padState.activePointerId) return;
+    padState.activeStroke = null;
+    padState.activePointerId = null;
+  };
+  canvas.addEventListener("pointerup", endStroke);
+  canvas.addEventListener("pointercancel", endStroke);
+}
+
+function syncPadUI() {
+  const dock = document.getElementById("padDock");
+  const ovWrap = document.getElementById("padOverlayWrap");
+  const ovBar = document.getElementById("padOverlayBar");
+  const ovCanvas = document.getElementById("padOverlayCanvas");
+  const fab = document.getElementById("padFab");
+
+  document.body.classList.toggle("pad-dock-open", padState.open && padState.mode === "dock" && !padState.tall);
+  document.body.classList.toggle("pad-dock-tall", padState.open && padState.mode === "dock" && padState.tall);
+
+  if (dock) {
+    dock.classList.toggle("open", padState.open && padState.mode === "dock");
+    dock.classList.toggle("tall", padState.tall);
+  }
+  if (ovWrap) ovWrap.classList.toggle("open", padState.open && padState.mode === "overlay");
+  if (ovBar) ovBar.classList.toggle("open", padState.open && padState.mode === "overlay");
+  if (ovCanvas) ovCanvas.classList.toggle("passthrough", padState.overlayPassthrough);
+  if (fab) {
+    fab.style.display = padState.open ? "none" : "inline-flex";
+  }
+
+  const wBtn = document.getElementById("padWidthBtn");
+  if (wBtn) wBtn.textContent = padState.widths[padState.widthIdx].label;
+
+  ["padEraserBtn", "padOvEraserBtn"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle("on", padState.eraser);
+  });
+  ["padPalmBtn", "padOvPalmBtn"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.classList.toggle("on", padState.penOnly);
+      el.textContent = padState.penOnly ? "🖊️ 僅限筆(防誤觸)" : "✋ 筆＋手";
+    }
+  });
+  const tallBtn = document.getElementById("padTallBtn");
+  if (tallBtn) tallBtn.textContent = padState.tall ? "⬇️ 恢復高度" : "⬆️ 加高";
+
+  const ovToggle = document.getElementById("padOvDrawToggle");
+  if (ovToggle) {
+    ovToggle.classList.toggle("on", !padState.overlayPassthrough);
+    ovToggle.textContent = padState.overlayPassthrough ? "👆 點答案中（點此續畫）" : "✏️ 畫輔助線中（點此選答案）";
+  }
+
+  const colorMap = { "#0f172a": ["padColBlack", "padOvBlack"], "#dc2626": ["padColRed", "padOvRed"], "#2563eb": ["padColBlue", "padOvBlue"] };
+  Object.entries(colorMap).forEach(([col, ids]) => {
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle("on", !padState.eraser && padState.color === col);
+    });
+  });
+
+  if (padState.open) {
+    requestAnimationFrame(() => redrawPad(padState.mode));
+  }
+}
+
+function toggleScratchpad() {
+  padState.open = !padState.open;
+  padState.overlayPassthrough = false;
+  syncPadUI();
+}
+function closeScratchpad() {
+  padState.open = false;
+  syncPadUI();
+}
+function setPadMode(m) {
+  padState.mode = m;
+  padState.open = true;
+  padState.overlayPassthrough = false;
+  syncPadUI();
+}
+function setPadColor(col) {
+  padState.color = col;
+  padState.eraser = false;
+  padState.overlayPassthrough = false;
+  syncPadUI();
+}
+function cyclePadWidth() {
+  padState.widthIdx = (padState.widthIdx + 1) % padState.widths.length;
+  padState.eraser = false;
+  syncPadUI();
+}
+function togglePadEraser() {
+  padState.eraser = !padState.eraser;
+  padState.overlayPassthrough = false;
+  syncPadUI();
+}
+function togglePadPenOnly() {
+  padState.penOnly = !padState.penOnly;
+  syncPadUI();
+}
+function togglePadTall() {
+  padState.tall = !padState.tall;
+  syncPadUI();
+}
+function toggleOverlayPassthrough() {
+  padState.overlayPassthrough = !padState.overlayPassthrough;
+  syncPadUI();
+}
+function padUndo() {
+  const list = getActiveStrokes();
+  if (list.length) list.pop();
+  redrawPad(padState.mode);
+}
+function padClear(both = false) {
+  if (both) {
+    padState.strokesDock = [];
+    padState.strokesOverlay = [];
+    redrawPad("dock");
+    redrawPad("overlay");
+  } else {
+    if (padState.mode === "dock") padState.strokesDock = [];
+    else padState.strokesOverlay = [];
+    redrawPad(padState.mode);
+  }
+}
+
+bindPadCanvasEvents("padDockCanvas", "dock");
+bindPadCanvasEvents("padOverlayCanvas", "overlay");
+window.addEventListener("resize", () => { if (padState.open) redrawPad(padState.mode); });
+syncPadUI();
+
 </script>
 </body>
 </html>
