@@ -1,5 +1,5 @@
 /* 國中會考雙館互動網 Service Worker v3.0 — 專為 iPhone / iPad 主畫面 App 秒開加速設計 */
-const CACHE_NAME = "cap-exam-v3-2";
+const CACHE_NAME = "cap-exam-v3-3";
 const CORE_ASSETS = [
   "./",
   "./index.html",

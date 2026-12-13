@@ -241,10 +241,10 @@ body {
     <div class="sec-body">
       <div class="f-grid">
         <div class="f-box">
-          <div class="f-title">1. 指數律與科學記號（a≠0）</div>
+          <div class="f-title">1. 指數律與科學記號（涉及 0 次方、負次方或除法時底數 ≠ 0）</div>
           <span class="f-eq purple">aᵐ × aⁿ = aᵐ⁺ⁿ ｜ aᵐ ÷ aⁿ = aᵐ⁻ⁿ ｜ (aᵐ)ⁿ = aᵐⁿ</span>
           <span class="f-eq purple">a⁰ = 1 ｜ a⁻ⁿ = 1/aⁿ ｜ (a×b)ⁿ = aⁿ×bⁿ</span>
-          <div class="f-note">科學記號：a × 10ⁿ，必滿足 <b>1 ≤ a ＜ 10</b>（n 為整數）。</div>
+          <div class="f-note">科學記號：非零數可寫成 a × 10ⁿ，滿足 <b>1 ≤ |a| ＜ 10</b>（n 為整數；正數即 1 ≤ a ＜ 10）。</div>
         </div>
         <div class="f-box">
           <div class="f-title">2. 三大乘法公式（展開與因式分解雙向必背）</div>
@@ -254,18 +254,18 @@ body {
           <div class="f-note">衍生：(a+b)² − (a−b)² = 4ab；a²+b² = (a+b)² − 2ab。</div>
         </div>
         <div class="f-box">
-          <div class="f-title">3. 根式運算與有理化（a≥0, b＞0）</div>
-          <span class="f-eq purple">√(a²) = |a| ｜ √a × √b = √(ab) ｜ √a / √b = √(a/b)</span>
-          <div class="f-note">分母有理化：1/(√a − √b) 上下同乘 (√a + √b)，分母變 a − b。</div>
+          <div class="f-title">3. 根式運算與有理化（a≥0, b＞0, 有理化時 a≠b）</div>
+          <span class="f-eq purple">√(a²) = |a|（任意實數）｜ √a × √b = √(ab) ｜ √a / √b = √(a/b)</span>
+          <div class="f-note">分母有理化：1/(√a − √b) 上下同乘 (√a + √b)，分母變 a − b（a≠b）。</div>
         </div>
         <div class="f-box">
           <div class="f-title">4. 一元二次方程式 ax² + bx + c = 0 (a≠0)</div>
           <span class="f-eq red">公式解：x = [ −b ± √(b² − 4ac) ] / (2a)</span>
-          <span class="f-eq purple">判別式 D = b² − 4ac ｜ 兩根和 −b/a ｜ 兩根積 c/a</span>
-          <div class="f-note">D＞0 兩相異實根；D＝0 重根（完全平方式）；D＜0 無實數解。</div>
+          <span class="f-eq purple">判別式 D = b² − 4ac ｜ 延伸捷徑：兩根和 −b/a、兩根積 c/a</span>
+          <div class="f-note">D＞0 兩相異實根；D＝0 重根（可化為 a(x−h)²=0）；D＜0 無實數解。</div>
         </div>
       </div>
-      <div class="trap-strip">▲ 會考高頻陷阱：√(−5)² = |−5| = 5（不是 −5！）；(a+b)² 絕不等於 a²+b²（漏寫中間項 2ab 是頭號失分點）。</div>
+      <div class="trap-strip">▲ 會考高頻陷阱：√[(−5)²] = |−5| = 5（不是 −5！）；(a+b)² = a²+2ab+b²，一般情況不可漏寫中間項 2ab（僅 ab=0 時才等於 a²+b²）。</div>
     </div>
   </section>
 
@@ -277,23 +277,23 @@ body {
           <div class="f-title">1. 等差數列與等差級數（首項 a₁、公差 d）</div>
           <span class="f-eq">第 n 項：aₙ = a₁ + (n − 1)d ＝ aₘ + (n − m)d</span>
           <span class="f-eq">等差中項：2b = a + c ｜ 和 Sₙ = n(a₁ + aₙ)/2 = n[2a₁ + (n−1)d]/2</span>
-          <div class="f-note">奇數項等差級數和 ＝ 「中間項 × 項數」（秒殺題神器！）。</div>
+          <div class="f-note">總項數為奇數的等差級數和 ＝ 「中間項 × 總項數」（秒殺題神器！）。</div>
         </div>
         <div class="f-box">
-          <div class="f-title">2. 等比數列與正反比（公比 r）</div>
-          <span class="f-eq">第 n 項：aₙ = a₁ · rⁿ⁻¹ ｜ 等比中項：b² = ac（b = ±√ac）</span>
-          <div class="f-note">正比：y = kx（過原點直線）；反比：xy = k（k≠0 雙曲線）。比例式 a:b = c:d ⇔ ad = bc。</div>
+          <div class="f-title">2. 等比數列與正反比（公比 r≠0）</div>
+          <span class="f-eq">第 n 項：aₙ = a₁ · rⁿ⁻¹ ｜ 等比中項：非零同號 a,c ⇒ b = ±√(ac)</span>
+          <div class="f-note">正比：y = kx (k≠0，過原點直線)；反比：xy = k (k≠0 雙曲線)。比例式 a:b = c:d (b,d≠0) ⇔ ad = bc。</div>
         </div>
         <div class="f-box">
           <div class="f-title">3. 平面座標三大公式（A(x₁,y₁), B(x₂,y₂)）</div>
           <span class="f-eq">兩點距離：AB = √[ (x₁ − x₂)² + (y₁ − y₂)² ]</span>
           <span class="f-eq">中點座標：M = ( (x₁+x₂)/2 , (y₁+y₂)/2 )</span>
-          <div class="f-note">直線 y = ax + b：a 為斜率（a＞0 右上斜），b 為 y 軸截距 (0, b)；兩直線平行 ⇔ 斜率相等。</div>
+          <div class="f-note">直線 y = ax + b：a 為斜率（a＞0 右上斜），b 為 y 軸截距 (0, b)；兩相異非鉛直線平行 ⇔ 斜率相等（兩相異鉛直線亦平行）。</div>
         </div>
         <div class="f-box">
-          <div class="f-title">4. 二次函數 y = a(x − h)² + k（會考壓軸必考！）</div>
+          <div class="f-title">4. 二次函數 y = a(x − h)² + k（a≠0，會考壓軸必考！）</div>
           <span class="f-eq red">頂點 (h, k) ｜ 對稱軸 x = h ｜ 平移口訣「左加右減、上加下減」</span>
-          <div class="f-note">a＞0 開口向上（x=h 有最小值 k）；a＜0 開口向下（x=h 有最大值 k）；|a| 越大開口越窄！與 x 軸交點數看配方法或判別式 b²−4ac。</div>
+          <div class="f-note">a＞0 開口向上（x=h 有最小值 k）；a＜0 開口向下（x=h 有最大值 k）；|a| 越大開口越窄！一般式 y=ax²+bx+c 與 x 軸交點數看配方法或判別式 D=b²−4ac。</div>
         </div>
       </div>
     </div>
@@ -305,9 +305,9 @@ body {
       <div class="f-grid">
         <div class="f-box">
           <div class="f-title">1. 多邊形角度與三角形邊角關係</div>
-          <span class="f-eq green">n 邊形內角和 = (n − 2) × 180° ｜ 外角和永遠 = 360°</span>
+          <span class="f-eq green">n 邊形內角和 = (n − 2) × 180° ｜ 凸多邊形一組外角和 = 360°</span>
           <span class="f-eq green">對角線總數 = n(n − 3) / 2 ｜ 三角形外角 = 兩內對角之和</span>
-          <div class="f-note">三邊關係：兩邊之差 ＜ 第三邊 ＜ 兩邊之和；大邊對大角。</div>
+          <div class="f-note">三邊關係：|a − b| ＜ c ＜ a + b；同一三角形中大邊對大角。</div>
         </div>
         <div class="f-box">
           <div class="f-title">2. 畢氏定理與特種直角三角形</div>
@@ -317,9 +317,9 @@ body {
         </div>
         <div class="f-box">
           <div class="f-title">3. 全等 5 性質 vs 相似 3 性質</div>
-          <span class="f-eq green">全等：SSS、SAS、ASA、AAS、RHS（▲ SSA 與 AAA 不全等！）</span>
+          <span class="f-eq green">全等：SSS、SAS、ASA、AAS、RHS（▲ SSA 與 AAA 一般不足以判全等）</span>
           <span class="f-eq green">相似：AA（最常用！）、SAS、SSS</span>
-          <div class="f-note">若相似比 = m : n ⇒ 對應高／周長比 = <b>m : n</b>；<b>面積比 = m² : n²</b>！母子相似：h² = pq、a² = pc、b² = qc。</div>
+          <div class="f-note">相似比 m : n ⇒ 對應高／周長比 = <b>m : n</b>；<b>面積比 = m² : n²</b>！延伸母子相似（p、q 分別為股 a、b 在斜邊 c 上之投影）：h² = pq、a² = pc、b² = qc。</div>
         </div>
         <div class="f-box">
           <div class="f-title">4. 梯形與平行四邊形核心公式</div>
@@ -345,19 +345,19 @@ body {
           <span class="f-eq red">外心 O（三中垂線）：OA=OB=OC=R；直角△外心在斜邊中點（R=c/2）</span>
           <span class="f-eq red">內心 I（三角平分線）：面積 = (1/2) × r × 周長；直角△內切圓半徑 r=(a+b−c)/2</span>
           <span class="f-eq red">重心 G（三中線）：AG:GD = 2:1；切出 6 小塊面積全相等！</span>
-          <div class="f-note">內心角度公式：∠BIC = 90° + (1/2)∠A；外心角度：銳角△ ∠BOC = 2∠A，鈍角△ ∠BOC = 360° − 2∠A。</div>
+          <div class="f-note">內心角：∠BIC = 90° + (1/2)∠A；外心角（依 ∠A 判定）：∠A＜90° ⇒ ∠BOC = 2∠A；∠A＝90° ⇒ 180°；∠A＞90° ⇒ ∠BOC = 360° − 2∠A。</div>
         </div>
         <div class="f-box">
-          <div class="f-title">3. 立體柱體與錐體體積／表面積</div>
-          <span class="f-eq">柱體體積 = 底面積 × 高 ｜ 柱體表面積 = 2×底面積 + 底周長×高</span>
-          <span class="f-eq">圓錐展開扇形圓心角 θ = (底半徑 r / 母線長 L) × 360°</span>
-          <div class="f-note">圓錐側面積 = π r L；錐體體積 = (1/3) × 底面積 × 高。</div>
+          <div class="f-title">3. 立體直柱體與直圓錐體積／表面積</div>
+          <span class="f-eq">柱體體積 = 底面積 × 高 ｜ 直柱體表面積 = 2×底面積 + 底周長×高</span>
+          <span class="f-eq">直圓錐展開扇形圓心角 θ = (底半徑 r / 母線長 L) × 360°</span>
+          <div class="f-note">直圓錐側面積 = π r L；延伸公式：錐體體積 = (1/3) × 底面積 × 高。</div>
         </div>
         <div class="f-box">
           <div class="f-title">4. 統計量・盒狀圖・古典機率</div>
-          <span class="f-eq">全距 = Max − Min ｜ 四分位距 IQR = Q₃ − Q₁（中間 50%）</span>
+          <span class="f-eq">全距 = Max − Min ｜ 四分位距 IQR = Q₃ − Q₁（中間 50% 分布）</span>
           <span class="f-eq">機率 P(A) = 事件 A 發生情形數 / 所有等可能結果總數（0 ≤ P ≤ 1）</span>
-          <div class="f-note">盒狀圖口訣：Min~Q₁、Q₁~Q₂、Q₂~Q₃、Q₃~Max 四段「每段永遠佔 25% 人數」，段越窄代表資料越集中！</div>
+          <div class="f-note">盒狀圖口訣：四分位數依排序位置將資料概分為四部分（每部分約占 25%，遇大量同分時不可直接依數值區間切段算人數）；盒段越窄代表該段資料越集中！</div>
         </div>
       </div>
     </div>
