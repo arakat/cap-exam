@@ -2456,6 +2456,7 @@ bindPadCanvasEvents("padOverlayCanvas", "overlay");
 window.addEventListener("resize", () => { if (padState.open) redrawPad(padState.mode); });
 syncPadUI();
 
+if ("serviceWorker" in navigator) { navigator.serviceWorker.register("./sw.js").catch(() => {}); }
 </script>
 </body>
 </html>

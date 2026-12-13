@@ -105,28 +105,65 @@ h1 { margin: 0 0 8px; font-size: clamp(22px, 4.5vw, 32px); font-weight: 900; }
   min-height: 44px;
 }
 .tips { font-size: 13.5px; color: #334155; line-height: 1.7; font-weight: 600; margin: 0; padding-left: 18px; }
+.cache-pill {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.35);
+  color: #f8fafc;
+}
+#navLoadingOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+#navLoadingOverlay.show { display: flex; }
+.nav-loading-box {
+  background: #fff;
+  border: 2.5px solid #0f172a;
+  border-radius: 18px;
+  padding: 18px 26px;
+  box-shadow: 0 5px 0 #0f172a;
+  font-size: 15.5px;
+  font-weight: 900;
+  color: #0f172a;
+  text-align: center;
+}
 </style>
+<link rel="prefetch" href="./standard.html" />
+<link rel="prefetch" href="./elite.html" />
 </head>
 <body>
+<div id="navLoadingOverlay"><div class="nav-loading-box" id="navLoadingMsg">⏳ 正在開啟，請稍候...</div></div>
 <div class="wrap">
   <div class="hero">
-    <div class="pill">108 課綱・手機 / iPad / 電腦雲端開刷版</div>
+    <div class="pill">v3.0・108 課綱・手機 / iPad / 電腦雲端開刷版</div>
     <h1>🎓 國中教育會考五科總複習中心</h1>
-    <p>支援 4G / 5G / Wi-Fi 隨點即用・內建 <b>Apple Pencil 計算紙＆題上畫輔助線</b>・涼宮春日元氣風格英語真人語音 MP3</p>
+    <p>支援 4G / 5G / Wi-Fi 隨點即用・內建 <b>Apple Pencil 計算紙（筆畫粗細可調）</b>・<b>1,554 單涼宮春日 MP3 ＋ 21 題雙聲道英聽 ＋ 6 篇長篇克漏字</b></p>
+    <div class="cache-pill" id="swStatus">⚡ 正在為手機 / iPad 預載離線秒開快取…</div>
   </div>
 
   <div class="grid">
     <a class="card" href="./standard.html">
       <div class="tag-row">
         <span class="badge">🎯 目標：打底 ～ 穩拿 A / A+</span>
-        <span style="font-weight:900;font-size:13px;color:#0369a1">140 單元・986 題</span>
+        <span style="font-weight:900;font-size:13px;color:#0369a1">140 單元・1,037 題</span>
       </div>
       <h2>📚 五科全範圍總複習館</h2>
       <ul>
         <li>完整涵蓋：國文 18・英語 16・數學 20・自然 38・社會 48</li>
-        <li>560 張互動翻翻卡 ＋ 280 張方格手寫筆記（點圖放大）</li>
-        <li>🎀 <b>涼宮春日風格 1200 高頻單字＋例句語音庫</b>（iPad 原生播放）</li>
-        <li>智慧錯題本＋基礎／進階／會考模擬三關漸進</li>
+        <li>🎀 <b>教育部完整 1,554 單字語音庫</b>（涼宮春日聲線＋聽音測驗）</li>
+        <li>🎧 <b>會考英聽 21 題全真模擬</b>（涼宮春日 × 阿虛風格雙聲道＋三格情境圖）</li>
+        <li>📖 <b>長篇多段克漏字 6 篇 30 題</b>（200–250 字素養長文＋全文朗讀）</li>
       </ul>
       <div class="cta">進入五科全範圍總複習 →</div>
     </a>
@@ -148,11 +185,48 @@ h1 { margin: 0 0 8px; font-size: clamp(22px, 4.5vw, 32px); font-weight: 900; }
   </div>
 
   <div class="sub-box">
-    <h3>📄 精裝 A4 重點筆記 PDF 手冊（手機／iPad 直接看或列印）</h3>
+    <h3>🎀 英語實戰三大專館快速直達（涼宮春日真人聲線 MP3）</h3>
     <div class="pdf-row">
-      <a class="pdf-btn" href="./handbooks/cap_5subjects_notes.pdf" target="_blank">📘 五科全範圍 140 單元重點筆記 (PDF)</a>
-      <a class="pdf-btn" href="./handbooks/cap_elite_a2_handbook.pdf" target="_blank">📕 A～A++ 精熟壓軸破題手冊 (PDF)</a>
+      <a class="pdf-btn" style="background:#fef9c3" href="./standard.html#vocab">🎀 1,554 單完整語音庫（含搜尋＆聽音測驗）</a>
+      <a class="pdf-btn" style="background:#e0f2fe" href="./standard.html#listening">🎧 會考英聽 21 題全真模擬（附圖＋雙聲道）</a>
+      <a class="pdf-btn" style="background:#dcfce7" href="./standard.html#cloze">📖 長篇多段克漏字（6 篇完整文章・30 題）</a>
     </div>
+  </div>
+
+  <div class="sub-box">
+    <h3>⚡ 考前必背速查手冊 PDF（數理化公式大全＋英文 12 大文法總整理）</h3>
+    <div class="pdf-row">
+      <a class="pdf-btn" style="background:#f3e8ff" href="./handbooks/cap_formula_math.pdf" target="_blank">📐 國中數學必背公式總整理 (PDF)</a>
+      <a class="pdf-btn" style="background:#dcfce7" href="./handbooks/cap_formula_physchem.pdf" target="_blank">⚡ 國中理化公式＆化學反應速查 (PDF)</a>
+      <a class="pdf-btn" style="background:#e0f2fe" href="./handbooks/cap_grammar_english.pdf" target="_blank">🔤 國中英語 12 大核心文法＋三態表 (PDF)</a>
+    </div>
+  </div>
+
+  <div class="sub-box">
+    <h3>📄 精裝 A4 重點筆記 PDF 手冊（已依學科拆分成 10 冊・每冊附單元目錄！）</h3>
+    <div style="font-size:13px;font-weight:900;color:#0369a1;margin:8px 0 6px">📘 五科全範圍總複習・分科重點筆記（點一科直接看或列印）</div>
+    <div class="pdf-row" style="margin-bottom:12px">
+      <a class="pdf-btn" style="background:#fce7f3" href="./handbooks/cap_std_chinese.pdf" target="_blank">📖 國文 18 單元 (PDF)</a>
+      <a class="pdf-btn" style="background:#e0f2fe" href="./handbooks/cap_std_english.pdf" target="_blank">🔤 英語 16 單元 (PDF)</a>
+      <a class="pdf-btn" style="background:#f3e8ff" href="./handbooks/cap_std_math.pdf" target="_blank">📐 數學 20 單元 (PDF)</a>
+      <a class="pdf-btn" style="background:#dcfce7" href="./handbooks/cap_std_science.pdf" target="_blank">🌿 自然 38 單元 (PDF)</a>
+      <a class="pdf-btn" style="background:#ffedd5" href="./handbooks/cap_std_social.pdf" target="_blank">🌍 社會 48 單元 (PDF)</a>
+    </div>
+    <div style="font-size:13px;font-weight:900;color:#be123c;margin:6px 0 6px">📕 A～A++ 精熟壓軸・分科破題手冊（含壓軸題詳解）</div>
+    <div class="pdf-row" style="margin-bottom:10px">
+      <a class="pdf-btn" style="background:#fff1f2" href="./handbooks/cap_elite_chinese.pdf" target="_blank">🔥 國文 A++ 壓軸 (PDF)</a>
+      <a class="pdf-btn" style="background:#fff1f2" href="./handbooks/cap_elite_english.pdf" target="_blank">🔥 英語 A++ 壓軸 (PDF)</a>
+      <a class="pdf-btn" style="background:#fff1f2" href="./handbooks/cap_elite_math.pdf" target="_blank">🔥 數學 A++ 壓軸 (PDF)</a>
+      <a class="pdf-btn" style="background:#fff1f2" href="./handbooks/cap_elite_science.pdf" target="_blank">🔥 自然 A++ 壓軸 (PDF)</a>
+      <a class="pdf-btn" style="background:#fff1f2" href="./handbooks/cap_elite_social.pdf" target="_blank">🔥 社會 A++ 壓軸 (PDF)</a>
+    </div>
+    <details style="font-size:12.5px;color:#64748b;font-weight:700;margin-top:4px">
+      <summary style="cursor:pointer">📂 需要五科合訂完整大冊？點此展開</summary>
+      <div class="pdf-row" style="margin-top:8px">
+        <a class="pdf-btn" href="./handbooks/cap_5subjects_notes.pdf" target="_blank">📘 五科合訂全冊 140 單元 (PDF)</a>
+        <a class="pdf-btn" href="./handbooks/cap_elite_a2_handbook.pdf" target="_blank">📕 A～A++ 合訂全冊 32 專題 (PDF)</a>
+      </div>
+    </details>
   </div>
 
   <div class="sub-box">
@@ -160,9 +234,44 @@ h1 { margin: 0 0 8px; font-size: clamp(22px, 4.5vw, 32px); font-weight: 900; }
     <ol class="tips">
       <li>請用 iPad 或 iPhone 的 <b>Safari 瀏覽器</b>開啟這個網址。</li>
       <li>點擊 Safari 上方（或下方）的 <b>「分享」圖示（方框＋向上箭頭 ⬆️）</b>。</li>
-      <li>往下滑點選 <b>「加入主畫面」</b> → 按「新增」，桌面立刻出現「<b>國中會考網</b>」專屬 App 圖示，在外面連上網路一點就全螢幕開刷！</li>
+      <li>往下滑點選 <b>「加入主畫面」</b> → 按「新增」，桌面立刻出現「<b>國中會考網</b>」專屬 App 圖示！已內建 <b>Service Worker 離線快取</b>，開過一次後切換頁面 <b>0.1 秒秒開</b>！</li>
     </ol>
   </div>
 </div>
+<script>
+(function() {
+  const statusEl = document.getElementById("swStatus");
+  const overlay = document.getElementById("navLoadingOverlay");
+  const msgEl = document.getElementById("navLoadingMsg");
+
+  window.addEventListener("pageshow", () => {
+    if (overlay) overlay.classList.remove("show");
+  });
+
+  document.querySelectorAll("a.card, a.pdf-btn").forEach((a) => {
+    const href = a.getAttribute("href") || "";
+    if (href.endsWith(".pdf")) return;
+    a.addEventListener("click", () => {
+      if (msgEl) msgEl.textContent = "⏳ 正在開啟，請稍候...";
+      if (overlay) overlay.classList.add("show");
+      setTimeout(() => { if (overlay) overlay.classList.remove("show"); }, 8000);
+    });
+  });
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").then((reg) => {
+      const setReady = () => {
+        if (statusEl) statusEl.textContent = "✅ 離線秒開快取已就緒・切換頁面零等待！";
+      };
+      if (reg.active) setReady();
+      navigator.serviceWorker.ready.then(setReady);
+    }).catch(() => {
+      if (statusEl) statusEl.style.display = "none";
+    });
+  } else if (statusEl) {
+    statusEl.style.display = "none";
+  }
+})();
+</script>
 </body>
 </html>
