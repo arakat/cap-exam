@@ -1007,6 +1007,52 @@ body.pad-dock-tall { padding-bottom: 66vh; padding-bottom: 66dvh; }
   transform: scale(1.14);
   box-shadow: 0 0 0 2px #0f172a inset;
 }
+.pad-size-ctrl {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.12);
+  border: 1.5px solid rgba(255,255,255,0.28);
+  border-radius: 999px;
+  padding: 3px 10px;
+  min-height: 36px;
+}
+.pad-size-step {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(255,255,255,0.14);
+  color: #fff;
+  font-weight: 900;
+  font-size: 15px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+.pad-size-range {
+  width: 82px;
+  accent-color: #fde047;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.pad-size-preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #fde047;
+  min-width: 44px;
+}
+.pad-size-dot {
+  display: inline-block;
+  border-radius: 50%;
+  background: #fde047;
+  flex-shrink: 0;
+}
 .pad-canvas-area {
   flex: 1;
   position: relative;
@@ -1136,7 +1182,12 @@ body.pad-dock-tall { padding-bottom: 66vh; padding-bottom: 66dvh; }
     <button type="button" class="pad-color-dot on" id="padColBlack" style="background:#0f172a" title="黑筆" onclick="setPadColor('#0f172a','padColBlack')"></button>
     <button type="button" class="pad-color-dot" id="padColRed" style="background:#dc2626" title="紅筆" onclick="setPadColor('#dc2626','padColRed')"></button>
     <button type="button" class="pad-color-dot" id="padColBlue" style="background:#2563eb" title="藍筆" onclick="setPadColor('#2563eb','padColBlue')"></button>
-    <button type="button" class="pad-btn" id="padWidthBtn" onclick="cyclePadWidth()">🖊️ 中筆</button>
+    <div class="pad-size-ctrl" title="調整筆畫／橡皮擦粗細">
+      <button type="button" class="pad-size-step" onclick="nudgePadSize(-0.5)">−</button>
+      <input type="range" class="pad-size-range" id="padSizeRangeDock" min="1" max="14" step="0.5" value="2.5" oninput="setPadSize(this.value)" />
+      <button type="button" class="pad-size-step" onclick="nudgePadSize(0.5)">+</button>
+      <span class="pad-size-preview"><span class="pad-size-dot" id="padSizeDotDock"></span><span id="padSizeValDock">2.5</span></span>
+    </div>
     <button type="button" class="pad-btn" id="padEraserBtn" onclick="togglePadEraser()">🧽 橡皮擦</button>
     <button type="button" class="pad-btn" id="padPalmBtn" onclick="togglePadPenOnly()">✋ 筆＋手</button>
     <button type="button" class="pad-btn" onclick="padUndo()">↩️ 復原</button>
@@ -1159,6 +1210,12 @@ body.pad-dock-tall { padding-bottom: 66vh; padding-bottom: 66dvh; }
   <button type="button" class="pad-color-dot on" id="padOvBlack" style="background:#0f172a" onclick="setPadColor('#0f172a','padOvBlack')"></button>
   <button type="button" class="pad-color-dot" id="padOvRed" style="background:#dc2626" onclick="setPadColor('#dc2626','padOvRed')"></button>
   <button type="button" class="pad-color-dot" id="padOvBlue" style="background:#2563eb" onclick="setPadColor('#2563eb','padOvBlue')"></button>
+  <div class="pad-size-ctrl" title="調整筆畫／橡皮擦粗細">
+    <button type="button" class="pad-size-step" onclick="nudgePadSize(-0.5)">−</button>
+    <input type="range" class="pad-size-range" id="padSizeRangeOv" min="1" max="14" step="0.5" value="2.5" oninput="setPadSize(this.value)" />
+    <button type="button" class="pad-size-step" onclick="nudgePadSize(0.5)">+</button>
+    <span class="pad-size-preview"><span class="pad-size-dot" id="padSizeDotOv"></span><span id="padSizeValOv">2.5</span></span>
+  </div>
   <button type="button" class="pad-btn" id="padOvEraserBtn" onclick="togglePadEraser()">🧽 擦</button>
   <button type="button" class="pad-btn" id="padOvPalmBtn" onclick="togglePadPenOnly()">✋ 筆＋手</button>
   <button type="button" class="pad-btn" onclick="padUndo()">↩️</button>
@@ -2499,19 +2556,21 @@ render();
 /* =====================================================================
    Apple Pencil & Touch Dual-Mode Scratchpad (Dock Grid + On-Page Overlay)
    ===================================================================== */
+function loadSavedPadSize() {
+  try {
+    const v = parseFloat(localStorage.getItem("cap_pad_stroke_size_v1"));
+    if (!isNaN(v) && v >= 1 && v <= 14) return v;
+  } catch (e) {}
+  return 2.5;
+}
 const padState = {
   open: false,
   mode: "dock", // "dock" | "overlay"
   tall: false,
   color: "#0f172a",
-  widths: [
-    { size: 2.0, label: "🖊️ 細筆" },
-    { size: 3.4, label: "🖊️ 中筆" },
-    { size: 6.0, label: "🖍️ 粗筆" },
-  ],
-  widthIdx: 1,
+  strokeSize: loadSavedPadSize(),
   eraser: false,
-  penOnly: false, // Apple Pencil palm rejection mode (auto-enables option!)
+  penOnly: false, // Apple Pencil palm rejection mode
   overlayPassthrough: false,
   strokesDock: [],
   strokesOverlay: [],
@@ -2603,8 +2662,8 @@ function bindPadCanvasEvents(canvasId, modeName) {
     const rect = canvas.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-    const baseSize = padState.widths[padState.widthIdx].size;
-    const pressureFactor = (e.pointerType === "pen" && e.pressure > 0) ? (0.65 + e.pressure * 0.7) : 1.0;
+    const baseSize = padState.strokeSize;
+    const pressureFactor = (e.pointerType === "pen" && e.pressure > 0) ? (0.7 + e.pressure * 0.6) : 1.0;
     const stroke = {
       color: padState.color,
       size: +(baseSize * pressureFactor).toFixed(2),
@@ -2664,8 +2723,23 @@ function syncPadUI() {
     fab.style.display = padState.open ? "none" : "inline-flex";
   }
 
-  const wBtn = document.getElementById("padWidthBtn");
-  if (wBtn) wBtn.textContent = padState.widths[padState.widthIdx].label;
+  const sz = padState.strokeSize;
+  const dotPx = Math.max(4, Math.min(18, Math.round(sz * 1.35)));
+  [
+    ["padSizeRangeDock", "padSizeValDock", "padSizeDotDock"],
+    ["padSizeRangeOv", "padSizeValOv", "padSizeDotOv"],
+  ].forEach(([rId, vId, dId]) => {
+    const r = document.getElementById(rId);
+    const v = document.getElementById(vId);
+    const d = document.getElementById(dId);
+    if (r) r.value = String(sz);
+    if (v) v.textContent = sz.toFixed(1).replace(/\.0$/, "");
+    if (d) {
+      d.style.width = dotPx + "px";
+      d.style.height = dotPx + "px";
+      d.style.background = padState.eraser ? "#fda4af" : "#fde047";
+    }
+  });
 
   ["padEraserBtn", "padOvEraserBtn"].forEach(id => {
     const el = document.getElementById(id);
@@ -2721,10 +2795,15 @@ function setPadColor(col) {
   padState.overlayPassthrough = false;
   syncPadUI();
 }
-function cyclePadWidth() {
-  padState.widthIdx = (padState.widthIdx + 1) % padState.widths.length;
-  padState.eraser = false;
+function setPadSize(val) {
+  const v = Math.max(1, Math.min(14, Math.round(parseFloat(val) * 2) / 2));
+  if (isNaN(v)) return;
+  padState.strokeSize = v;
+  try { localStorage.setItem("cap_pad_stroke_size_v1", String(v)); } catch (e) {}
   syncPadUI();
+}
+function nudgePadSize(delta) {
+  setPadSize(padState.strokeSize + delta);
 }
 function togglePadEraser() {
   padState.eraser = !padState.eraser;
