@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="國中會考網" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+<link rel="manifest" href="./manifest.json" />
+<title>國中教育會考總複習雙館｜手機・iPad・電腦隨時開刷</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, sans-serif;
+  background: #edf4fb;
+  color: #0f172a;
+  padding: max(20px, env(safe-area-inset-top)) 16px max(40px, env(safe-area-inset-bottom));
+}
+.wrap { max-width: 960px; margin: 0 auto; }
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #0369a1 58%, #0ea5e9 100%);
+  color: #fff;
+  border: 2.5px solid #0f172a;
+  border-radius: 22px;
+  padding: 26px 24px;
+  box-shadow: 0 5px 0 #0f172a;
+  margin-bottom: 22px;
+  text-align: center;
+}
+.pill {
+  display: inline-block;
+  background: #fcd34d;
+  color: #0f172a;
+  font-weight: 900;
+  font-size: 12px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #0f172a;
+  margin-bottom: 10px;
+}
+h1 { margin: 0 0 8px; font-size: clamp(22px, 4.5vw, 32px); font-weight: 900; }
+.hero p { margin: 0; font-size: 14px; color: #e0f2fe; line-height: 1.6; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.card {
+  background: #fff;
+  border: 2.5px solid #0f172a;
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 5px 0 #0f172a;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(252, 211, 77, 0.35);
+  transition: transform 0.12s ease;
+}
+.card:active { transform: translateY(2px); }
+.card.elite { background: linear-gradient(180deg, #fffdf6 0%, #fff1f2 100%); }
+.tag-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.badge {
+  font-size: 12px; font-weight: 900; padding: 3px 10px; border-radius: 999px;
+  border: 1.5px solid #0f172a; background: #bbf7d0;
+}
+.badge.red { background: #be123c; color: #fff; }
+.card h2 { margin: 0; font-size: 21px; font-weight: 900; }
+.card ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.65; color: #334155; font-weight: 600; }
+.cta {
+  margin-top: auto;
+  display: block;
+  text-align: center;
+  padding: 13px 18px;
+  border-radius: 999px;
+  border: 2px solid #0f172a;
+  font-weight: 900;
+  font-size: 15.5px;
+  box-shadow: 0 3px 0 #0f172a;
+  background: #fde68a;
+  color: #0f172a;
+}
+.card.elite .cta { background: #be123c; color: #fff; }
+.sub-box {
+  background: #fffdf6;
+  border: 2px solid #0f172a;
+  border-radius: 18px;
+  padding: 18px 20px;
+  box-shadow: 0 4px 0 #0f172a;
+  margin-bottom: 16px;
+}
+.sub-box h3 { margin: 0 0 10px; font-size: 16.5px; font-weight: 900; }
+.pdf-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.pdf-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 16px; border-radius: 999px; border: 2px solid #0f172a;
+  background: #fff; color: #0f172a; text-decoration: none;
+  font-weight: 800; font-size: 13.5px; box-shadow: 0 2.5px 0 #0f172a;
+  min-height: 44px;
+}
+.tips { font-size: 13.5px; color: #334155; line-height: 1.7; font-weight: 600; margin: 0; padding-left: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="pill">108 課綱・手機 / iPad / 電腦雲端開刷版</div>
+    <h1>🎓 國中教育會考五科總複習中心</h1>
+    <p>支援 4G / 5G / Wi-Fi 隨點即用・進度自動存在各裝置瀏覽器・內建涼宮春日元氣風格英語真人語音 MP3</p>
+  </div>
+
+  <div class="grid">
+    <a class="card" href="./standard.html">
+      <div class="tag-row">
+        <span class="badge">🎯 目標：打底 ～ 穩拿 A / A+</span>
+        <span style="font-weight:900;font-size:13px;color:#0369a1">140 單元・986 題</span>
+      </div>
+      <h2>📚 五科全範圍總複習館</h2>
+      <ul>
+        <li>完整涵蓋：國文 18・英語 16・數學 20・自然 38・社會 48</li>
+        <li>560 張互動翻翻卡 ＋ 280 張方格手寫筆記（點圖放大）</li>
+        <li>🎀 <b>涼宮春日風格 1200 高頻單字＋例句語音庫</b>（iPad 原生播放）</li>
+        <li>智慧錯題本＋基礎／進階／會考模擬三關漸進</li>
+      </ul>
+      <div class="cta">進入五科全範圍總複習 →</div>
+    </a>
+
+    <a class="card elite" href="./elite.html">
+      <div class="tag-row">
+        <span class="badge red">🔥 目標：精熟 A ～ 滿級分 5A++</span>
+        <span style="font-weight:900;font-size:13px;color:#be123c">32 壓軸專題・192 題</span>
+      </div>
+      <h2>🏆 A～A++ 精熟壓軸衝刺館</h2>
+      <ul>
+        <li>專攻倒數鑑別題：文言雙文對讀、長篇閱讀推論、非選 6 分</li>
+        <li>內嵌 <b>19 張專屬 SVG 幾何／電路／氣候／盒狀圖</b>實戰插圖</li>
+        <li>🎧 <b>涼宮春日聲線模擬英聽播音器</b>（可調速＋原文稿）</li>
+        <li>⏱️ 五科隨機 15 題（20 分鐘）限時壓軸模擬考</li>
+      </ul>
+      <div class="cta">直衝 A～A++ 壓軸專題 →</div>
+    </a>
+  </div>
+
+  <div class="sub-box">
+    <h3>📄 精裝 A4 重點筆記 PDF 手冊（手機／iPad 直接看或列印）</h3>
+    <div class="pdf-row">
+      <a class="pdf-btn" href="./handbooks/cap_5subjects_notes.pdf" target="_blank">📘 五科全範圍 140 單元重點筆記 (PDF)</a>
+      <a class="pdf-btn" href="./handbooks/cap_elite_a2_handbook.pdf" target="_blank">📕 A～A++ 精熟壓軸破題手冊 (PDF)</a>
+    </div>
+  </div>
+
+  <div class="sub-box">
+    <h3>📱 怎麼把這個網站變成 iPad / iPhone 桌面 App？（只需 5 秒！）</h3>
+    <ol class="tips">
+      <li>請用 iPad 或 iPhone 的 <b>Safari 瀏覽器</b>開啟這個網址。</li>
+      <li>點擊 Safari 上方（或下方）的 <b>「分享」圖示（方框＋向上箭頭 ⬆️）</b>。</li>
+      <li>往下滑點選 <b>「加入主畫面」</b> → 按「新增」，桌面立刻出現「<b>國中會考網</b>」專屬 App 圖示，在外面連上網路一點就全螢幕開刷！</li>
+    </ol>
+  </div>
+</div>
+</body>
+</html>
