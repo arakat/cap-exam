@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="國中會考網" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+<link rel="manifest" href="./manifest.json" />
+<title>國中會考近十年歷屆真題模擬考館（106～115 年）｜倒數計時・電子劃卡・逐題詳解</title>
+<style>
+:root {
+  --bg: #edf4fb;
+  --card: #ffffff;
+  --cream: #fffdf6;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --border: #0f172a;
+  --yellow: #fde68a;
+  --yellow-soft: #fef9c3;
+  --green: #bbf7d0;
+  --green-strong: #16a34a;
+  --blue: #bae6fd;
+  --blue-soft: #e0f2fe;
+  --pink: #fbcfe8;
+  --purple: #e9d5ff;
+  --orange: #fed7aa;
+  --red: #dc2626;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  padding-bottom: 48px;
+}
+button { font-family: inherit; cursor: pointer; touch-action: manipulation; }
+
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(237, 244, 251, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 2.5px solid var(--border);
+  padding: max(10px, env(safe-area-inset-top)) 14px 10px;
+}
+.top-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: #fff;
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 13.5px;
+  text-decoration: none;
+  box-shadow: 0 2.5px 0 var(--border);
+  min-height: 40px;
+}
+.pill-btn:active { transform: translateY(1.5px); box-shadow: 0 1px 0 var(--border); }
+.pill-btn.yellow { background: var(--yellow); }
+.pill-btn.blue { background: var(--blue); }
+.pill-btn.green { background: var(--green); }
+.pill-btn.pink { background: var(--pink); }
+.pill-btn.purple { background: var(--purple); }
+.pill-btn.orange { background: var(--orange); }
+.pill-btn.red { background: #be123c; color: #fff; }
+.pill-btn.dark { background: #0f172a; color: #fff; }
+
+.wrap { max-width: 1320px; margin: 0 auto; padding: 18px 14px 40px; }
+.nb-card {
+  background: var(--card);
+  border: 2.5px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 5px 0 var(--border);
+}
+
+/* Lobby Hero */
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #0284c7 100%);
+  color: #fff;
+  border: 2.5px solid var(--border);
+  border-radius: 22px;
+  padding: 24px 22px;
+  box-shadow: 0 5px 0 var(--border);
+  margin-bottom: 18px;
+}
+.hero-tag {
+  display: inline-block;
+  background: #fcd34d;
+  color: #0f172a;
+  font-weight: 900;
+  font-size: 12px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #0f172a;
+  margin-bottom: 8px;
+}
+.hero h1 { margin: 0 0 8px; font-size: clamp(21px, 3.8vw, 31px); font-weight: 900; }
+.hero p { margin: 0; font-size: 14px; color: #e0f2fe; line-height: 1.65; }
+.hero-stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.stat-chip {
+  background: rgba(255,255,255,0.14);
+  border: 1.5px solid rgba(255,255,255,0.3);
+  border-radius: 14px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.stat-chip b { font-size: 18px; color: #fde68a; margin-right: 4px; }
+
+/* View Mode & Filter Bars */
+.mode-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.mode-tab {
+  flex: 1 1 220px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 2.5px solid var(--border);
+  background: #fff;
+  font-weight: 900;
+  font-size: 15px;
+  box-shadow: 0 3.5px 0 var(--border);
+  min-height: 48px;
+}
+.mode-tab.active { background: var(--yellow); }
+
+.chip-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.chip {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: #fff;
+  font-weight: 900;
+  font-size: 13.5px;
+  min-height: 40px;
+  box-shadow: 0 2px 0 var(--border);
+}
+.chip.active { background: #0f172a; color: #fde68a; }
+
+.exam-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 14px;
+}
+.exam-card {
+  background: #fff;
+  border: 2.5px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 4px 0 var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.exam-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.subj-pill {
+  font-size: 12px;
+  font-weight: 900;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+}
+.subj-pill.pink { background: var(--pink); }
+.subj-pill.blue { background: var(--blue); }
+.subj-pill.purple { background: var(--purple); }
+.subj-pill.green { background: var(--green); }
+.subj-pill.orange { background: var(--orange); }
+
+.grade-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 12.5px;
+  border: 1.5px solid var(--border);
+  background: #e2e8f0;
+}
+.grade-badge.A { background: #fde047; color: #713f12; }
+.grade-badge.B { background: #bae6fd; color: #0c4a6e; }
+.grade-badge.C { background: #fecaca; color: #7f1d1d; }
+
+.exam-title { font-size: 18px; font-weight: 900; margin: 2px 0; }
+.exam-meta { font-size: 12.5px; color: var(--muted); font-weight: 700; line-height: 1.55; }
+.exam-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; flex-wrap: wrap; }
+
+/* Briefing Screen */
+.brief-box {
+  max-width: 760px;
+  margin: 12px auto;
+  padding: 26px 24px;
+  background: var(--cream);
+}
+.brief-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+.brief-stat {
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  text-align: center;
+}
+.brief-stat .val { font-size: 22px; font-weight: 900; color: #0369a1; }
+.brief-stat .lbl { font-size: 12px; font-weight: 800; color: var(--muted); margin-top: 2px; }
+
+/* Active Exam Split Layout */
+.timer-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: #0f172a;
+  color: #fde68a;
+  font-weight: 900;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.timer-box.urgent {
+  background: #dc2626;
+  color: #fff;
+  animation: pulseUrgent 1s infinite;
+}
+@keyframes pulseUrgent {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+.exam-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .exam-layout { grid-template-columns: 1fr; }
+}
+
+.pages-panel {
+  background: #fff;
+  border: 2.5px solid var(--border);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 4px 0 var(--border);
+}
+.pages-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1.5px dashed #cbd5e1;
+}
+.page-img-wrap {
+  position: relative;
+  margin: 0 auto 14px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+}
+.page-img-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.page-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(15, 23, 42, 0.78);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.sheet-panel {
+  position: sticky;
+  top: 76px;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  background: var(--cream);
+  border: 2.5px solid var(--border);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 4px 0 var(--border);
+}
+@media (max-width: 960px) {
+  .sheet-panel { position: static; max-height: none; }
+}
+.sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px dashed #cbd5e1;
+}
+.q-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 6px;
+  border-radius: 10px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.q-row.flagged { background: #fef3c7; }
+.q-num {
+  width: 30px;
+  font-weight: 900;
+  font-size: 13.5px;
+  color: #334155;
+  text-align: right;
+  flex-shrink: 0;
+}
+.bub-group { display: flex; gap: 5px; flex: 1; }
+.bub-btn {
+  flex: 1;
+  height: 36px;
+  border-radius: 999px;
+  border: 2px solid #94a3b8;
+  background: #fff;
+  font-weight: 900;
+  font-size: 13.5px;
+  color: #334155;
+}
+.bub-btn.picked {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #fde68a;
+}
+.flag-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  background: #fff;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.flag-btn.on { background: #fde68a; border-color: #ca8a04; }
+
+/* Review & Explanations */
+.score-hero {
+  background: linear-gradient(135deg, #fffdf6 0%, #e0f2fe 100%);
+  padding: 22px;
+  margin-bottom: 16px;
+}
+.score-main {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.big-grade {
+  width: 96px;
+  height: 96px;
+  border-radius: 22px;
+  border: 3px solid var(--border);
+  background: #fde047;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 0 var(--border);
+  flex-shrink: 0;
+}
+.big-grade .g { font-size: 32px; font-weight: 900; line-height: 1; }
+.big-grade .s { font-size: 11px; font-weight: 900; margin-top: 4px; }
+.big-grade.B { background: #bae6fd; }
+.big-grade.C { background: #fecaca; }
+
+.nonchoice-calc {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #fff;
+  border: 2px dashed #6366f1;
+}
+
+.review-card {
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 15px 18px;
+  margin-bottom: 12px;
+  box-shadow: 0 3px 0 var(--border);
+}
+.review-card.ok { border-left: 8px solid #16a34a; }
+.review-card.bad { border-left: 8px solid #dc2626; background: #fffafa; }
+.review-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.ans-compare {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 13.5px;
+  font-weight: 900;
+}
+.ans-tag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+}
+.ans-tag.ok { background: #dcfce7; color: #14532d; }
+.ans-tag.bad { background: #fee2e2; color: #7f1d1d; }
+.ans-tag.official { background: #fef9c3; color: #713f12; }
+
+.exp-body {
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: #1e293b;
+  white-space: pre-line;
+}
+.concept-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 900;
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1.5px solid #7dd3fc;
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+.audit-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1.5px solid #16a34a;
+  background: #dcfce7;
+  color: #14532d;
+}
+.audit-pill.pending {
+  border-color: #ca8a04;
+  background: #fef9c3;
+  color: #854d0e;
+}
+
+.mobile-sheet-fab {
+  display: none;
+  position: fixed;
+  right: 14px;
+  bottom: 84px;
+  z-index: 75;
+}
+@media (max-width: 960px) {
+  .mobile-sheet-fab { display: inline-flex; }
+}
+
+/* Scratchpad Integration */
+
+/* Apple Pencil & Touch Scratchpad / On-Question Annotation */
+body.pad-dock-open { padding-bottom: 48vh; padding-bottom: 48dvh; }
+body.pad-dock-tall { padding-bottom: 66vh; padding-bottom: 66dvh; }
+
+.pad-fab {
+  position: fixed;
+  right: 18px;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 96;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 2.5px solid #0f172a;
+  background: #fde047;
+  color: #0f172a;
+  font-weight: 900;
+  font-size: 14.5px;
+  box-shadow: 0 4px 0 #0f172a;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(250, 204, 21, 0.4);
+}
+.pad-fab.active {
+  background: #0f172a;
+  color: #fde047;
+}
+.pad-dock {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: 44vh;
+  height: 44dvh;
+  z-index: 92;
+  background: #fffef7;
+  border-top: 3px solid #0f172a;
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.22);
+  display: none;
+  flex-direction: column;
+}
+.pad-dock.open { display: flex; }
+.pad-dock.tall { height: 62vh; height: 62dvh; }
+
+.pad-overlay-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 89;
+  display: none;
+  pointer-events: none;
+}
+.pad-overlay-wrap.open { display: block; }
+.pad-overlay-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  pointer-events: auto;
+  cursor: crosshair;
+}
+.pad-overlay-canvas.passthrough {
+  pointer-events: none;
+}
+
+.pad-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #0f172a;
+  color: #fff;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  -webkit-overflow-scrolling: touch;
+  flex-shrink: 0;
+}
+.pad-overlay-bar {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 95;
+  max-width: calc(100vw - 24px);
+  border-radius: 16px;
+  border: 2px solid #fde047;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.4);
+  display: none;
+}
+.pad-overlay-bar.open { display: flex; }
+
+.pad-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  border: 1.5px solid rgba(255,255,255,0.28);
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 11px;
+  min-height: 36px;
+  font-size: 12.5px;
+  font-weight: 800;
+  touch-action: manipulation;
+}
+.pad-btn.on {
+  background: #fde047;
+  color: #0f172a;
+  border-color: #fde047;
+}
+.pad-btn.danger {
+  background: rgba(225, 29, 72, 0.85);
+  border-color: #fda4af;
+}
+.pad-color-dot {
+  flex-shrink: 0;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255,255,255,0.45);
+  touch-action: manipulation;
+}
+.pad-color-dot.on {
+  border-color: #fde047;
+  transform: scale(1.14);
+  box-shadow: 0 0 0 2px #0f172a inset;
+}
+.pad-size-ctrl {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.12);
+  border: 1.5px solid rgba(255,255,255,0.28);
+  border-radius: 999px;
+  padding: 3px 10px;
+  min-height: 36px;
+}
+.pad-size-step {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(255,255,255,0.14);
+  color: #fff;
+  font-weight: 900;
+  font-size: 15px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+.pad-size-range {
+  width: 82px;
+  accent-color: #fde047;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.pad-size-preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #fde047;
+  min-width: 44px;
+}
+.pad-size-dot {
+  display: inline-block;
+  border-radius: 50%;
+  background: #fde047;
+  flex-shrink: 0;
+}
+.pad-canvas-area {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background-color: #fffef7;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.pad-dock-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+.pad-hint-badge {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #64748b;
+  background: rgba(255, 254, 247, 0.86);
+  padding: 2px 8px;
+  border-radius: 8px;
+  pointer-events: none;
+}
+@media print {
+  .pad-fab, .pad-dock, .pad-overlay-wrap, .pad-overlay-bar { display: none !important; }
+}
+
+</style>
+</head>
+<body>
+
+<header class="top-bar" id="topBar"></header>
+<main class="wrap" id="app">
+  <div class="nb-card" style="padding:32px;text-align:center;font-weight:900;font-size:16px">⏳ 正在載入 106～115 年官方歷屆真題資料庫...</div>
+</main>
+
+
+<!-- Floating Apple Pencil / Scratchpad Button & Dual-Mode Drawing Canvas -->
+<button type="button" class="pad-fab no-print" id="padFab" onclick="toggleScratchpad()">✏️ 計算紙 / 手寫筆</button>
+
+<div class="pad-dock no-print" id="padDock">
+  <div class="pad-toolbar">
+    <button type="button" class="pad-btn on" id="padModeDockBtn" onclick="setPadMode('dock')">📝 方格計算紙</button>
+    <button type="button" class="pad-btn" id="padModeOverlayBtn" onclick="setPadMode('overlay')">🎯 題上畫輔助線</button>
+    <button type="button" class="pad-color-dot on" id="padColBlack" style="background:#0f172a" title="黑筆" onclick="setPadColor('#0f172a','padColBlack')"></button>
+    <button type="button" class="pad-color-dot" id="padColRed" style="background:#dc2626" title="紅筆" onclick="setPadColor('#dc2626','padColRed')"></button>
+    <button type="button" class="pad-color-dot" id="padColBlue" style="background:#2563eb" title="藍筆" onclick="setPadColor('#2563eb','padColBlue')"></button>
+    <div class="pad-size-ctrl" title="調整筆畫／橡皮擦粗細">
+      <button type="button" class="pad-size-step" onclick="nudgePadSize(-0.5)">−</button>
+      <input type="range" class="pad-size-range" id="padSizeRangeDock" min="1" max="14" step="0.5" value="2.5" oninput="setPadSize(this.value)" />
+      <button type="button" class="pad-size-step" onclick="nudgePadSize(0.5)">+</button>
+      <span class="pad-size-preview"><span class="pad-size-dot" id="padSizeDotDock"></span><span id="padSizeValDock">2.5</span></span>
+    </div>
+    <button type="button" class="pad-btn" id="padEraserBtn" onclick="togglePadEraser()">🧽 橡皮擦</button>
+    <button type="button" class="pad-btn" id="padPalmBtn" onclick="togglePadPenOnly()">✋ 筆＋手</button>
+    <button type="button" class="pad-btn" onclick="padUndo()">↩️ 復原</button>
+    <button type="button" class="pad-btn danger" onclick="padClear()">🗑️ 清空</button>
+    <button type="button" class="pad-btn" id="padTallBtn" onclick="togglePadTall()">⬆️ 加高</button>
+    <button type="button" class="pad-btn" onclick="closeScratchpad()">✕ 收合</button>
+  </div>
+  <div class="pad-canvas-area">
+    <canvas id="padDockCanvas" class="pad-dock-canvas"></canvas>
+    <div class="pad-hint-badge" id="padHintBadge">支援 Apple Pencil・上方題目可直接捲動與選答案</div>
+  </div>
+</div>
+
+<div class="pad-overlay-wrap no-print" id="padOverlayWrap">
+  <canvas id="padOverlayCanvas" class="pad-overlay-canvas"></canvas>
+</div>
+<div class="pad-toolbar pad-overlay-bar no-print" id="padOverlayBar">
+  <button type="button" class="pad-btn" onclick="setPadMode('dock')">📝 切回計算紙</button>
+  <button type="button" class="pad-btn on" id="padOvDrawToggle" onclick="toggleOverlayPassthrough()">✏️ 畫輔助線中</button>
+  <button type="button" class="pad-color-dot on" id="padOvBlack" style="background:#0f172a" onclick="setPadColor('#0f172a','padOvBlack')"></button>
+  <button type="button" class="pad-color-dot" id="padOvRed" style="background:#dc2626" onclick="setPadColor('#dc2626','padOvRed')"></button>
+  <button type="button" class="pad-color-dot" id="padOvBlue" style="background:#2563eb" onclick="setPadColor('#2563eb','padOvBlue')"></button>
+  <div class="pad-size-ctrl" title="調整筆畫／橡皮擦粗細">
+    <button type="button" class="pad-size-step" onclick="nudgePadSize(-0.5)">−</button>
+    <input type="range" class="pad-size-range" id="padSizeRangeOv" min="1" max="14" step="0.5" value="2.5" oninput="setPadSize(this.value)" />
+    <button type="button" class="pad-size-step" onclick="nudgePadSize(0.5)">+</button>
+    <span class="pad-size-preview"><span class="pad-size-dot" id="padSizeDotOv"></span><span id="padSizeValOv">2.5</span></span>
+  </div>
+  <button type="button" class="pad-btn" id="padOvEraserBtn" onclick="togglePadEraser()">🧽 擦</button>
+  <button type="button" class="pad-btn" id="padOvPalmBtn" onclick="togglePadPenOnly()">✋ 筆＋手</button>
+  <button type="button" class="pad-btn" onclick="padUndo()">↩️</button>
+  <button type="button" class="pad-btn danger" onclick="padClear()">🗑️</button>
+  <button type="button" class="pad-btn" onclick="closeScratchpad()">✕</button>
+</div>
+
+
+<script>
+const STORAGE_KEY = "cap_past_exams_v1";
+let MANIFEST = null;
+let EXP_CACHE = {};
+
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { records: {} };
+    const obj = JSON.parse(raw);
+    return Object.assign({ records: {} }, obj);
+  } catch (e) {
+    return { records: {} };
+  }
+}
+let store = loadStore();
+function saveStore() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e) {}
+}
+
+// App State
+let view = "lobby"; // lobby | brief | exam | review
+let lobbyTab = "year"; // year | subject
+let selectedYear = 115;
+let selectedSubject = "math";
+let activeExam = null;
+
+// Active Exam Session State
+let session = null; // { examId, timed, totalSec, remainSec, elapsedSec, paused, startedAt, answers:{1:'A'}, flags:{}, pageMode:'scroll', curPage:2, zoom:100 }
+let timerHandle = null;
+
+// Review State
+let reviewFilter = "all"; // all | wrong | flagged
+let reviewExpData = null;
+let reviewExpLoading = false;
+let reviewShowPages = false;
+
+function esc(s) {
+  return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function fmtClock(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+}
+function fmtDurationZh(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${m} 分 ${r} 秒`;
+}
+
+function computeGrade(exam, correctCnt, nonchoiceScore) {
+  const c = exam.cutoffs;
+  let scoreVal = correctCnt;
+  if (exam.is_weighted) {
+    const nc = typeof nonchoiceScore === "number" ? nonchoiceScore : 0;
+    scoreVal = Math.round(((correctCnt / exam.q_count) * 85 + (nc / 6) * 15) * 100) / 100;
+  }
+  let grade = "C";
+  if (scoreVal >= c["A++"]) grade = "A++";
+  else if (scoreVal >= c["A+"]) grade = "A+";
+  else if (scoreVal >= c["A"]) grade = "A";
+  else if (scoreVal >= c["B++"]) grade = "B++";
+  else if (scoreVal >= c["B+"]) grade = "B+";
+  else if (scoreVal >= c["B"]) grade = "B";
+  const tier = grade.startsWith("A") ? "A" : grade.startsWith("B") ? "B" : "C";
+  return { grade, tier, scoreVal };
+}
+
+function stopTimer() {
+  if (timerHandle) {
+    clearInterval(timerHandle);
+    timerHandle = null;
+  }
+}
+
+function startTimerLoop() {
+  stopTimer();
+  timerHandle = setInterval(() => {
+    if (!session || session.paused || view !== "exam") return;
+    session.elapsedSec += 1;
+    if (session.timed) {
+      session.remainSec = Math.max(0, session.remainSec - 1);
+      updateTimerDom();
+      if (session.remainSec <= 0) {
+        stopTimer();
+        alert("⏰ 考試時間到！系統將自動交卷並比對官方標準答案計分。");
+        submitExam(true);
+      }
+    } else {
+      updateTimerDom();
+    }
+  }, 1000);
+}
+
+function updateTimerDom() {
+  const el = document.getElementById("liveTimerBox");
+  if (!el || !session) return;
+  if (session.timed) {
+    el.textContent = (session.paused ? "⏸️ " : "⏱️ ") + fmtClock(session.remainSec);
+    el.classList.toggle("urgent", session.remainSec <= 300 && !session.paused);
+  } else {
+    el.textContent = (session.paused ? "⏸️ " : "🕒 ") + fmtClock(session.elapsedSec);
+    el.classList.remove("urgent");
+  }
+}
+
+function openBrief(examId) {
+  stopTimer();
+  activeExam = MANIFEST.exams.find(e => e.id === examId);
+  if (!activeExam) return;
+  view = "brief";
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function startExam(examId, timed) {
+  activeExam = MANIFEST.exams.find(e => e.id === examId);
+  if (!activeExam) return;
+  session = {
+    examId,
+    timed: !!timed,
+    totalSec: activeExam.minutes * 60,
+    remainSec: activeExam.minutes * 60,
+    elapsedSec: 0,
+    paused: false,
+    answers: {},
+    flags: {},
+    pageMode: "scroll", // scroll | single
+    curPage: Math.min(2, activeExam.pages),
+    zoom: 100,
+  };
+  view = "exam";
+  render();
+  startTimerLoop();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function togglePause() {
+  if (!session) return;
+  session.paused = !session.paused;
+  renderTopBar();
+  updateTimerDom();
+}
+
+function pickBubble(qNum, letter) {
+  if (!session) return;
+  if (session.answers[qNum] === letter) {
+    delete session.answers[qNum];
+  } else {
+    session.answers[qNum] = letter;
+  }
+  // 局部更新效能最好，不重繪整份圖片！
+  const row = document.getElementById("qrow_" + qNum);
+  if (row) {
+    row.querySelectorAll(".bub-btn").forEach(btn => {
+      btn.classList.toggle("picked", btn.dataset.opt === session.answers[qNum]);
+    });
+  }
+  const stat = document.getElementById("answeredProgress");
+  if (stat && activeExam) {
+    stat.textContent = `已劃卡 ${Object.keys(session.answers).length} / ${activeExam.q_count} 題`;
+  }
+  const hudStat = document.getElementById("hudAnsStat");
+  if (hudStat && activeExam) {
+    hudStat.textContent = `${Object.keys(session.answers).length}/${activeExam.q_count}`;
+  }
+}
+
+function toggleFlag(qNum) {
+  if (!session) return;
+  if (session.flags[qNum]) delete session.flags[qNum];
+  else session.flags[qNum] = true;
+  const row = document.getElementById("qrow_" + qNum);
+  if (row) {
+    row.classList.toggle("flagged", !!session.flags[qNum]);
+    const fb = row.querySelector(".flag-btn");
+    if (fb) fb.classList.toggle("on", !!session.flags[qNum]);
+  }
+}
+
+function jumpFirstUnanswered() {
+  if (!session || !activeExam) return;
+  for (let i = 1; i <= activeExam.q_count; i++) {
+    if (!session.answers[i]) {
+      const el = document.getElementById("qrow_" + i);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+  }
+  alert("🎉 全部題目都已經劃卡完成！檢查無誤後即可點擊交卷計分。");
+}
+
+function setExamPageMode(m) {
+  if (!session) return;
+  session.pageMode = m;
+  render();
+}
+function setExamZoom(z) {
+  if (!session) return;
+  session.zoom = Math.max(70, Math.min(140, z));
+  document.querySelectorAll(".page-img-wrap").forEach(el => {
+    el.style.maxWidth = `${Math.round(920 * session.zoom / 100)}px`;
+  });
+  const lbl = document.getElementById("zoomLbl");
+  if (lbl) lbl.textContent = session.zoom + "%";
+}
+function stepExamPage(delta) {
+  if (!session || !activeExam) return;
+  session.curPage = Math.max(1, Math.min(activeExam.pages, session.curPage + delta));
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function submitExam(autoTimeout) {
+  if (!session || !activeExam) return;
+  const answered = Object.keys(session.answers).length;
+  const missing = activeExam.q_count - answered;
+  if (!autoTimeout && missing > 0) {
+    if (!confirm(`尚有 ${missing} 題尚未劃卡，確定現在就要交卷並對答案嗎？`)) return;
+  }
+  stopTimer();
+  let correct = 0;
+  for (let i = 1; i <= activeExam.q_count; i++) {
+    if (session.answers[i] === activeExam.answers[i - 1]) correct++;
+  }
+  const prevRec = store.records[activeExam.id];
+  const nc1 = prevRec?.nc1 ?? 0;
+  const nc2 = prevRec?.nc2 ?? 0;
+  const gInfo = computeGrade(activeExam, correct, nc1 + nc2);
+  store.records[activeExam.id] = {
+    answers: Object.assign({}, session.answers),
+    flags: Object.assign({}, session.flags),
+    correct,
+    total: activeExam.q_count,
+    elapsedSec: session.elapsedSec,
+    timed: session.timed,
+    nc1,
+    nc2,
+    grade: gInfo.grade,
+    tier: gInfo.tier,
+    scoreVal: gInfo.scoreVal,
+    updatedAt: new Date().toISOString(),
+  };
+  saveStore();
+  openReview(activeExam.id);
+}
+
+async function openReview(examId) {
+  stopTimer();
+  activeExam = MANIFEST.exams.find(e => e.id === examId);
+  if (!activeExam) return;
+  view = "review";
+  reviewFilter = "all";
+  reviewShowPages = false;
+  reviewExpData = EXP_CACHE[examId] || null;
+  reviewExpLoading = !reviewExpData;
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  if (!reviewExpData) {
+    try {
+      const resp = await fetch(activeExam.exp_url + "?v=1");
+      if (resp.ok) {
+        reviewExpData = await resp.json();
+        EXP_CACHE[examId] = reviewExpData;
+      }
+    } catch (e) {}
+    reviewExpLoading = false;
+    if (view === "review" && activeExam?.id === examId) {
+      render();
+    }
+  }
+}
+
+function setMathNonchoice(which, val) {
+  if (!activeExam) return;
+  const rec = store.records[activeExam.id];
+  if (!rec) return;
+  rec[which] = val;
+  const gInfo = computeGrade(activeExam, rec.correct, (rec.nc1 || 0) + (rec.nc2 || 0));
+  rec.grade = gInfo.grade;
+  rec.tier = gInfo.tier;
+  rec.scoreVal = gInfo.scoreVal;
+  saveStore();
+  render();
+}
+
+function goLobby() {
+  if (view === "exam" && session && !confirm("確定離開目前的模擬考？（計時將停止，未交卷紀錄不會保存）")) return;
+  stopTimer();
+  session = null;
+  view = "lobby";
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function scrollToSheet() {
+  const el = document.getElementById("bubbleSheetPanel");
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function renderTopBar() {
+  const bar = document.getElementById("topBar");
+  if (!bar) return;
+  if (view === "exam" && activeExam && session) {
+    const ansCnt = Object.keys(session.answers).length;
+    bar.innerHTML = `
+      <div class="top-inner">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <button type="button" class="pill-btn" onclick="goLobby()">← 離開考場</button>
+          <span style="font-weight:900;font-size:15.5px">${activeExam.icon} ${activeExam.year}年 ${esc(activeExam.subject_name)}</span>
+          <span class="pill-btn blue" style="pointer-events:none;min-height:34px;padding:4px 11px;font-size:12.5px">劃卡 <b id="hudAnsStat">${ansCnt}/${activeExam.q_count}</b></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="timer-box ${session.timed && session.remainSec <= 300 ? 'urgent' : ''}" id="liveTimerBox">
+            ${session.timed ? (session.paused ? "⏸️ " : "⏱️ ") + fmtClock(session.remainSec) : (session.paused ? "⏸️ " : "🕒 ") + fmtClock(session.elapsedSec)}
+          </span>
+          <button type="button" class="pill-btn yellow" onclick="togglePause()">${session.paused ? "▶ 繼續計時" : "⏸️ 暫停"}</button>
+          <button type="button" class="pill-btn green" onclick="submitExam(false)">✅ 交卷計分</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  bar.innerHTML = `
+    <div class="top-inner">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <a class="pill-btn" href="./index.html">⬅️ 雙館首頁</a>
+        <a class="pill-btn yellow" href="./standard.html">📚 五科總複習館</a>
+        ${view !== "lobby" ? `<button type="button" class="pill-btn blue" onclick="goLobby()">🏛️ 十年歷屆總覽</button>` : ""}
+      </div>
+      <div style="font-weight:900;font-size:14.5px;color:#0369a1">🏛️ 106～115 年官方歷屆真題模擬考館</div>
+    </div>`;
+}
+
+function renderExamCard(ex) {
+  const rec = store.records[ex.id];
+  const cutoffTxt = ex.is_weighted
+    ? `A++ ≥ ${ex.cutoffs["A++"]} 分`
+    : `A++ ≥ ${ex.cutoffs["A++"]} 題`;
+  return `
+    <div class="exam-card">
+      <div class="exam-card-head">
+        <span class="subj-pill ${ex.color}">${ex.icon} ${esc(ex.subject_name)}</span>
+        ${rec ? `<span class="grade-badge ${rec.tier}">🏆 ${esc(rec.grade)} (${rec.correct}/${rec.total})</span>` : `<span class="grade-badge">尚未作答</span>`}
+      </div>
+      <div class="exam-title">${ex.year} 年國中教育會考</div>
+      <div class="exam-meta">
+        📝 選擇題 ${ex.q_count} 題${ex.has_nonchoice ? " ＋ 非選 2 題" : ""}・原卷 ${ex.pages} 頁<br/>
+        ⏱️ 正式時間 ${ex.minutes} 分鐘・${cutoffTxt}
+        ${rec ? `<br/>🕒 上次耗時：${fmtDurationZh(rec.elapsedSec)}` : ""}
+      </div>
+      <div class="exam-actions">
+        <button type="button" class="pill-btn yellow" style="flex:1" onclick="openBrief('${ex.id}')">${rec ? "🔄 再次模擬考" : "🚀 開始模擬考"}</button>
+        <button type="button" class="pill-btn blue" onclick="openReview('${ex.id}')">📖 答案與詳解</button>
+      </div>
+    </div>`;
+}
+
+function renderLobby() {
+  const doneCnt = Object.keys(store.records).length;
+  const aCnt = Object.values(store.records).filter(r => r.tier === "A").length;
+
+  let listHtml = "";
+  if (lobbyTab === "year") {
+    const yearExams = MANIFEST.exams.filter(e => e.year === selectedYear);
+    listHtml = `
+      <div class="chip-bar">
+        ${MANIFEST.years.map(yr => {
+          const yDone = MANIFEST.exams.filter(e => e.year === yr && store.records[e.id]).length;
+          return `<button type="button" class="chip ${selectedYear === yr ? 'active' : ''}" onclick="selectedYear=${yr};render();">
+            ${yr} 年${yDone ? ` (${yDone}/5)` : ""}
+          </button>`;
+        }).join("")}
+      </div>
+      <div style="font-size:15px;font-weight:900;margin:0 0 12px;color:#0f172a">
+        📅 ${selectedYear} 年國中教育會考（${selectedYear >= 111 ? "108 新課綱" : selectedYear === 109 ? "疫情年・單測英語閱讀" : "歷屆經典 99 課綱"}・全 5 科正式真題）
+      </div>
+      <div class="exam-grid">${yearExams.map(renderExamCard).join("")}</div>`;
+  } else {
+    const subjExams = MANIFEST.exams.filter(e => e.subject === selectedSubject);
+    const sm = MANIFEST.subjects.find(s => s.key === selectedSubject);
+    listHtml = `
+      <div class="chip-bar">
+        ${MANIFEST.subjects.map(s => {
+          const sDone = MANIFEST.exams.filter(e => e.subject === s.key && store.records[e.id]).length;
+          return `<button type="button" class="chip ${selectedSubject === s.key ? 'active' : ''}" onclick="selectedSubject='${s.key}';render();">
+            ${s.icon} ${esc(s.name)}${sDone ? ` (${sDone}/10)` : ""}
+          </button>`;
+        }).join("")}
+      </div>
+      <div style="font-size:15px;font-weight:900;margin:0 0 12px;color:#0f172a">
+        ${sm.icon} ${esc(sm.name)}・115 年 ～ 106 年近十年全套真題（正式時間 ${sm.minutes} 分鐘）
+      </div>
+      <div class="exam-grid">${subjExams.map(renderExamCard).join("")}</div>`;
+  }
+
+  return `
+    <div class="hero">
+      <div class="hero-tag">🏛️ 心測中心官方真題・106～115 年全收錄・50 份正式試卷</div>
+      <h1>國中教育會考・近十年分科全真模擬考館</h1>
+      <p>完整收錄 <b>106～115 年</b> 國文、英語（閱讀）、數學、自然、社會共 <b>50 份官方原版真題本（2,230 題選擇題 ＋ 20 題數學非選）</b>！開考自動倒數計時、支援 iPad <b>Apple Pencil 直接在考卷上畫線計算</b>、交卷即依該年度官方標準答案與等級表換算 <b>A++～C</b>，並附 LLM 撰寫 ＋ ChatGPT 對抗審查的逐題解題分析！</p>
+      <div class="hero-stats">
+        <div class="stat-chip"><b>50</b>份官方真題</div>
+        <div class="stat-chip"><b>2,230</b>題歷屆選擇題</div>
+        <div class="stat-chip"><b>${doneCnt} / 50</b>已完成模擬</div>
+        <div class="stat-chip"><b>${aCnt}</b>次精熟 A 以上</div>
+      </div>
+    </div>
+
+    <div class="mode-tabs">
+      <button type="button" class="mode-tab ${lobbyTab === 'year' ? 'active' : ''}" onclick="lobbyTab='year';render();">📅 依年份刷題（115 年 ～ 106 年）</button>
+      <button type="button" class="mode-tab ${lobbyTab === 'subject' ? 'active' : ''}" onclick="lobbyTab='subject';render();">📚 依學科專攻（單科十年連刷）</button>
+    </div>
+
+    ${listHtml}
+  `;
+}
+
+function renderBrief() {
+  const ex = activeExam;
+  const rec = store.records[ex.id];
+  const c = ex.cutoffs;
+  const unit = ex.is_weighted ? "分（加權）" : "題";
+  return `
+    <div class="nb-card brief-box">
+      <span class="subj-pill ${ex.color}">${ex.icon} ${ex.year} 年國中教育會考・${esc(ex.subject_name)}</span>
+      <h1 style="margin:10px 0 6px;font-size:26px;font-weight:900">${ex.year} 年 ${esc(ex.subject_name)} 全真模擬考</h1>
+      <p style="margin:0;color:var(--muted);font-weight:700;line-height:1.65">
+        按下「開始正式計時模擬考」後，系統將立刻啟動 <b>${ex.minutes} 分鐘</b> 倒數計時器，並開啟官方原版試題頁與右側電子劃卡區。iPad 使用者可隨時點擊右下角「✏️ 計算紙」在考卷上畫輔助線或列算式！
+      </p>
+
+      <div class="brief-grid">
+        <div class="brief-stat"><div class="val">${ex.minutes} 分</div><div class="lbl">正式會考時間</div></div>
+        <div class="brief-stat"><div class="val">${ex.q_count} 題</div><div class="lbl">選擇題數${ex.has_nonchoice ? "（+非選2）" : ""}</div></div>
+        <div class="brief-stat"><div class="val">${ex.pages} 頁</div><div class="lbl">官方原版試題頁</div></div>
+        <div class="brief-stat"><div class="val">${c["A++"]} ${ex.is_weighted ? "分" : "題"}</div><div class="lbl">${ex.year} 年 A++ 門檻</div></div>
+      </div>
+
+      <div style="background:#fff;border:1.5px dashed #94a3b8;border-radius:12px;padding:12px 14px;font-size:13px;font-weight:700;color:#334155;margin-bottom:18px">
+        📊 <b>${ex.year} 年官方等級標準</b>：
+        A++ ≥ ${c["A++"]}${unit} ｜ A+ ≥ ${c["A+"]}${unit} ｜ A ≥ ${c["A"]}${unit} ｜ B++ ≥ ${c["B++"]}${unit} ｜ B+ ≥ ${c["B+"]}${unit} ｜ B ≥ ${c["B"]}${unit}
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" class="pill-btn yellow" style="flex:1 1 240px;font-size:16px;min-height:50px" onclick="startExam('${ex.id}', true)">⏱️ 開始正式計時模擬考（${ex.minutes} 分鐘）</button>
+        <button type="button" class="pill-btn green" style="min-height:50px" onclick="startExam('${ex.id}', false)">🔓 自由練習（不限時）</button>
+        <button type="button" class="pill-btn blue" style="min-height:50px" onclick="openReview('${ex.id}')">${rec ? "📊 看上次成績與詳解" : "📖 直接看解答與詳解"}</button>
+      </div>
+    </div>`;
+}
+
+function renderExamRoom() {
+  const ex = activeExam;
+  const ansCnt = Object.keys(session.answers).length;
+  const maxW = Math.round(920 * session.zoom / 100);
+  const pageNums = session.pageMode === "single"
+    ? [session.curPage]
+    : Array.from({ length: ex.pages }, (_, i) => i + 1);
+
+  return `
+    <div class="exam-layout">
+      <section class="pages-panel">
+        <div class="pages-toolbar">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            <button type="button" class="pill-btn ${session.pageMode === 'scroll' ? 'yellow' : ''}" style="min-height:34px;padding:5px 11px;font-size:12.5px" onclick="setExamPageMode('scroll')">📜 全卷捲動（${ex.pages}頁）</button>
+            <button type="button" class="pill-btn ${session.pageMode === 'single' ? 'yellow' : ''}" style="min-height:34px;padding:5px 11px;font-size:12.5px" onclick="setExamPageMode('single')">📄 單頁翻閱</button>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <button type="button" class="pill-btn" style="min-height:34px;padding:4px 10px" onclick="setExamZoom(session.zoom - 10)">➖</button>
+            <span id="zoomLbl" style="font-size:12.5px;font-weight:900;min-width:40px;text-align:center">${session.zoom}%</span>
+            <button type="button" class="pill-btn" style="min-height:34px;padding:4px 10px" onclick="setExamZoom(session.zoom + 10)">➕</button>
+          </div>
+        </div>
+
+        ${session.pageMode === "single" ? `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+            <button type="button" class="pill-btn" ${session.curPage <= 1 ? 'disabled style="opacity:.4"' : ''} onclick="stepExamPage(-1)">← 上一頁</button>
+            <span style="font-weight:900;font-size:14px">第 ${session.curPage} / ${ex.pages} 頁${session.curPage === 1 ? "（試題本封面）" : ""}</span>
+            <button type="button" class="pill-btn blue" ${session.curPage >= ex.pages ? 'disabled style="opacity:.4"' : ''} onclick="stepExamPage(1)">下一頁 →</button>
+          </div>` : ""}
+
+        ${pageNums.map(p => `
+          <div class="page-img-wrap" style="max-width:${maxW}px">
+            <span class="page-badge">P.${p} / ${ex.pages}</span>
+            <img src="./past_exams_pages/${ex.id}/p${String(p).padStart(2, "0")}.jpg" alt="${ex.year}年${esc(ex.subject_name)}第${p}頁" loading="${p <= 3 ? 'eager' : 'lazy'}" />
+          </div>`).join("")}
+
+        ${session.pageMode === "single" ? `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px">
+            <button type="button" class="pill-btn" ${session.curPage <= 1 ? 'disabled style="opacity:.4"' : ''} onclick="stepExamPage(-1)">← 上一頁</button>
+            <span style="font-weight:900;font-size:14px">第 ${session.curPage} / ${ex.pages} 頁</span>
+            <button type="button" class="pill-btn blue" ${session.curPage >= ex.pages ? 'disabled style="opacity:.4"' : ''} onclick="stepExamPage(1)">下一頁 →</button>
+          </div>` : ""}
+      </section>
+
+      <aside class="sheet-panel" id="bubbleSheetPanel">
+        <div class="sheet-head">
+          <div>
+            <div style="font-weight:900;font-size:15.5px">🖍️ 電子答案卡（劃卡區）</div>
+            <div id="answeredProgress" style="font-size:12px;font-weight:800;color:#0369a1">已劃卡 ${ansCnt} / ${ex.q_count} 題</div>
+          </div>
+          <button type="button" class="pill-btn" style="min-height:32px;padding:4px 10px;font-size:12px" onclick="jumpFirstUnanswered()">🔍 查漏答</button>
+        </div>
+
+        <div>
+          ${Array.from({ length: ex.q_count }, (_, idx) => {
+            const qn = idx + 1;
+            const picked = session.answers[qn];
+            const flagged = !!session.flags[qn];
+            return `
+              <div class="q-row ${flagged ? 'flagged' : ''}" id="qrow_${qn}">
+                <span class="q-num">${qn}.</span>
+                <div class="bub-group">
+                  ${["A", "B", "C", "D"].map(opt => `
+                    <button type="button" class="bub-btn ${picked === opt ? 'picked' : ''}" data-opt="${opt}" onclick="pickBubble(${qn}, '${opt}')">${opt}</button>`).join("")}
+                </div>
+                <button type="button" class="flag-btn ${flagged ? 'on' : ''}" title="標記不確定" onclick="toggleFlag(${qn})">🚩</button>
+              </div>`;
+          }).join("")}
+        </div>
+
+        ${ex.has_nonchoice ? `
+          <div style="margin-top:12px;padding:10px 12px;border-radius:12px;background:#eef2ff;border:1.5px dashed #6366f1;font-size:12.5px;font-weight:800;color:#312e81">
+            ✍️ 數學科另含「非選擇題 2 題」在考卷最後 2 頁，請用 iPad 計算紙或紙本演算，交卷後可對照非選詳解自評 0–6 分並即時換算真實會考等級！
+          </div>` : ""}
+
+        <button type="button" class="pill-btn green" style="width:100%;margin-top:14px;min-height:46px;font-size:15.5px" onclick="submitExam(false)">✅ 完成劃卡・立即交卷計分</button>
+      </aside>
+    </div>
+
+    <button type="button" class="pill-btn yellow mobile-sheet-fab" onclick="scrollToSheet()">🖍️ 跳到劃卡區</button>
+  `;
+}
+
+function renderReview() {
+  const ex = activeExam;
+  const rec = store.records[ex.id];
+  const hasRec = !!rec;
+  const c = ex.cutoffs;
+  const pct = hasRec ? Math.round((rec.correct / ex.q_count) * 100) : 0;
+
+  const qExps = reviewExpData?.questions || {};
+  const ncExps = reviewExpData?.nonchoice || [];
+  const audited = !!reviewExpData?.codex_audited;
+
+  const qIndices = Array.from({ length: ex.q_count }, (_, i) => i + 1).filter(qn => {
+    if (!hasRec) return true;
+    const picked = rec.answers[qn];
+    const ok = picked === ex.answers[qn - 1];
+    if (reviewFilter === "wrong") return !ok;
+    if (reviewFilter === "flagged") return !!rec.flags?.[qn];
+    return true;
+  });
+
+  return `
+    <div class="nb-card score-hero">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+        <span class="subj-pill ${ex.color}">${ex.icon} ${ex.year} 年國中教育會考・${esc(ex.subject_name)}</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          ${audited
+            ? `<span class="audit-pill">🛡️ 已通過 ChatGPT（Codex）跨模型對抗性審查</span>`
+            : `<span class="audit-pill pending">${reviewExpLoading ? "⏳ 載入解題分析中..." : (reviewExpData ? "🤖 LLM 解題分析已載入" : "⚙️ 本卷詳解批次產出與審查中")}</span>`}
+          <button type="button" class="pill-btn yellow" onclick="openBrief('${ex.id}')">🔄 重新計時模擬考</button>
+        </div>
+      </div>
+
+      ${hasRec ? `
+        <div class="score-main">
+          <div class="big-grade ${rec.tier}">
+            <div class="g">${esc(rec.grade)}</div>
+            <div class="s">${rec.tier === 'A' ? '精熟' : rec.tier === 'B' ? '基礎' : '待加強'}</div>
+          </div>
+          <div style="flex:1;min-width:220px">
+            <h1 style="margin:0 0 6px;font-size:24px;font-weight:900">
+              答對 ${rec.correct} / ${ex.q_count} 題（正確率 ${pct}%）${ex.is_weighted ? `・加權 ${rec.scoreVal} 分` : ""}
+            </h1>
+            <div style="font-size:14px;font-weight:800;color:#334155;line-height:1.65">
+              ⏱️ 實際作答耗時：<b>${fmtDurationZh(rec.elapsedSec)}</b>（${rec.timed ? "正式限時模式" : "自由練習模式"}）<br/>
+              📊 ${ex.year} 年官方門檻：A++ ≥ ${c["A++"]}｜A+ ≥ ${c["A+"]}｜A ≥ ${c["A"]}｜B++ ≥ ${c["B++"]}｜B+ ≥ ${c["B+"]}｜B ≥ ${c["B"]}
+            </div>
+          </div>
+        </div>
+
+        ${ex.has_nonchoice ? `
+          <div class="nonchoice-calc">
+            <div style="font-weight:900;font-size:14.5px;margin-bottom:8px;color:#312e81">🧮 數學科非選擇題自評加權計算機（依官方公式：選擇佔 85% ＋ 非選 6 分佔 15%）</div>
+            <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+              <div>
+                <span style="font-size:13px;font-weight:800;margin-right:6px">非選第 1 題：</span>
+                ${[0,1,2,3].map(v => `<button type="button" class="pill-btn ${(rec.nc1||0) === v ? 'purple' : ''}" style="min-height:32px;padding:3px 11px" onclick="setMathNonchoice('nc1', ${v})">${v}分</button>`).join(" ")}
+              </div>
+              <div>
+                <span style="font-size:13px;font-weight:800;margin-right:6px">非選第 2 題：</span>
+                ${[0,1,2,3].map(v => `<button type="button" class="pill-btn ${(rec.nc2||0) === v ? 'purple' : ''}" style="min-height:32px;padding:3px 11px" onclick="setMathNonchoice('nc2', ${v})">${v}分</button>`).join(" ")}
+              </div>
+              <span style="font-size:13.5px;font-weight:900;color:#0369a1">目前加權：${rec.scoreVal} 分 → ${esc(rec.grade)}</span>
+            </div>
+          </div>` : ""}
+      ` : `
+        <h1 style="margin:0 0 6px;font-size:24px;font-weight:900">${ex.year} 年 ${esc(ex.subject_name)}・官方標準答案與逐題詳解</h1>
+        <p style="margin:0;font-weight:700;color:#475569">尚未留存模擬考作答紀錄，目前直接顯示全卷 ${ex.q_count} 題官方標準答案與解題分析。</p>
+      `}
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+      <div class="chip-bar" style="margin-bottom:0">
+        <button type="button" class="chip ${reviewFilter === 'all' ? 'active' : ''}" onclick="reviewFilter='all';render();">📋 全部 ${ex.q_count} 題</button>
+        ${hasRec ? `<button type="button" class="chip ${reviewFilter === 'wrong' ? 'active' : ''}" onclick="reviewFilter='wrong';render();">❌ 只看錯題與未答 (${ex.q_count - rec.correct})</button>` : ""}
+        ${hasRec ? `<button type="button" class="chip ${reviewFilter === 'flagged' ? 'active' : ''}" onclick="reviewFilter='flagged';render();">🚩 只看標記題 (${Object.keys(rec.flags||{}).length})</button>` : ""}
+      </div>
+      <button type="button" class="pill-btn blue" onclick="reviewShowPages=!reviewShowPages;render();">${reviewShowPages ? "🙈 收合原版試題頁" : "📄 展開對照官方試題本原頁"}</button>
+    </div>
+
+    ${reviewShowPages ? `
+      <div class="pages-panel" style="margin-bottom:16px">
+        <div style="font-weight:900;margin-bottom:10px">📄 ${ex.year} 年 ${esc(ex.subject_name)} 官方原版試題本（共 ${ex.pages} 頁）</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px">
+          ${Array.from({ length: ex.pages }, (_, i) => i + 1).map(p => `
+            <div class="page-img-wrap" style="margin:0">
+              <span class="page-badge">P.${p}</span>
+              <img src="./past_exams_pages/${ex.id}/p${String(p).padStart(2, "0")}.jpg" loading="lazy" />
+            </div>`).join("")}
+        </div>
+      </div>` : ""}
+
+    ${qIndices.length === 0 ? `<div class="nb-card" style="padding:28px;text-align:center;font-weight:900;color:#16a34a">🎉 此篩選分類下沒有題目（恭喜全對！）</div>` : ""}
+
+    ${qIndices.map(qn => {
+      const offAns = ex.answers[qn - 1];
+      const picked = hasRec ? rec.answers[qn] : null;
+      const isOk = hasRec ? (picked === offAns) : true;
+      const expObj = qExps[String(qn)];
+      return `
+        <div class="review-card ${hasRec ? (isOk ? 'ok' : 'bad') : ''}">
+          <div class="review-top">
+            <div style="font-size:16px;font-weight:900">第 ${qn} 題 ${hasRec && rec.flags?.[qn] ? "🚩" : ""}</div>
+            <div class="ans-compare">
+              ${hasRec ? `<span class="ans-tag ${isOk ? 'ok' : 'bad'}">你的作答：${picked || "未答"} ${isOk ? "✅" : "❌"}</span>` : ""}
+              <span class="ans-tag official">官方正解：(${offAns})</span>
+            </div>
+          </div>
+          ${expObj ? `
+            ${expObj.concept ? `<span class="concept-tag">🎯 考點：${esc(expObj.concept)}</span>` : ""}
+            <div class="exp-body">${esc(expObj.analysis)}</div>
+          ` : `
+            <div class="exp-body" style="color:#64748b">
+              官方標準答案為 <b>(${offAns})</b>。本卷 AI 逐題解題分析正在批次產出與對抗性審查中，可點擊上方「📄 展開對照官方試題本原頁」對照題目。
+            </div>
+          `}
+        </div>`;
+    }).join("")}
+
+    ${ex.has_nonchoice ? `
+      <div class="nb-card" style="padding:18px 20px;margin-top:16px;background:var(--cream)">
+        <h2 style="margin:0 0 10px;font-size:19px;font-weight:900">✍️ 數學科非選擇題（第 1 題＆第 2 題）解題分析與評分重點</h2>
+        ${ncExps.length ? ncExps.map((nc, i) => `
+          <div class="review-card" style="margin-bottom:10px">
+            <div style="font-weight:900;font-size:15.5px;margin-bottom:6px">非選擇題 第 ${nc.num || (i + 1)} 題${nc.concept ? `（${esc(nc.concept)}）` : ""}</div>
+            <div class="exp-body">${esc(nc.analysis)}</div>
+          </div>`).join("") : `<div style="font-weight:700;color:#64748b">非選擇題詳解隨本卷 AI 解題分析同步更新中。</div>`}
+      </div>` : ""}
+  `;
+}
+
+function render() {
+  renderTopBar();
+  const root = document.getElementById("app");
+  if (!MANIFEST) return;
+  if (view === "lobby") root.innerHTML = renderLobby();
+  else if (view === "brief") root.innerHTML = renderBrief();
+  else if (view === "exam") root.innerHTML = renderExamRoom();
+  else if (view === "review") root.innerHTML = renderReview();
+}
+
+async function init() {
+  try {
+    const resp = await fetch("./past_exams_data/manifest.json?v=1");
+    MANIFEST = await resp.json();
+    // 支援網址 hash 快速指定年份或科目，例如 #115 或 #math
+    const h = (window.location.hash || "").replace("#", "");
+    if (/^\d{3}$/.test(h) && MANIFEST.years.includes(parseInt(h, 10))) {
+      lobbyTab = "year";
+      selectedYear = parseInt(h, 10);
+    } else if (["chinese", "english", "math", "science", "social"].includes(h)) {
+      lobbyTab = "subject";
+      selectedSubject = h;
+    }
+    render();
+  } catch (e) {
+    document.getElementById("app").innerHTML = `<div class="nb-card" style="padding:28px;text-align:center;font-weight:900;color:#dc2626">❌ 載入歷屆真題資料庫失敗，請重新整理頁面。</div>`;
+  }
+}
+
+init();
+
+/* =====================================================================
+   Apple Pencil & Touch Dual-Mode Scratchpad (Dock Grid + On-Page Overlay)
+   ===================================================================== */
+function loadSavedPadSize() {
+  try {
+    const v = parseFloat(localStorage.getItem("cap_pad_stroke_size_v1"));
+    if (!isNaN(v) && v >= 1 && v <= 14) return v;
+  } catch (e) {}
+  return 2.5;
+}
+const padState = {
+  open: false,
+  mode: "dock", // "dock" | "overlay"
+  tall: false,
+  color: "#0f172a",
+  strokeSize: loadSavedPadSize(),
+  eraser: false,
+  penOnly: false, // Apple Pencil palm rejection mode
+  overlayPassthrough: false,
+  strokesDock: [],
+  strokesOverlay: [],
+  activeStroke: null,
+  activePointerId: null,
+};
+
+function getActivePadCanvas() {
+  return document.getElementById(padState.mode === "dock" ? "padDockCanvas" : "padOverlayCanvas");
+}
+function getActiveStrokes() {
+  return padState.mode === "dock" ? padState.strokesDock : padState.strokesOverlay;
+}
+function resizePadCanvas(canvas) {
+  if (!canvas) return;
+  const rect = canvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  const w = Math.round(rect.width * dpr);
+  const h = Math.round(rect.height * dpr);
+  if (canvas.width !== w || canvas.height !== h) {
+    canvas.width = w;
+    canvas.height = h;
+  }
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+function redrawPad(mode = padState.mode) {
+  const canvas = document.getElementById(mode === "dock" ? "padDockCanvas" : "padOverlayCanvas");
+  if (!canvas) return;
+  resizePadCanvas(canvas);
+  const ctx = canvas.getContext("2d");
+  const rect = canvas.getBoundingClientRect();
+  ctx.clearRect(0, 0, rect.width, rect.height);
+  const list = mode === "dock" ? padState.strokesDock : padState.strokesOverlay;
+  for (const st of list) drawStroke(ctx, st);
+}
+function drawStroke(ctx, st) {
+  if (!st || !st.pts.length) return;
+  ctx.save();
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  if (st.eraser) {
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.strokeStyle = "rgba(0,0,0,1)";
+    ctx.lineWidth = st.size * 5.2;
+  } else {
+    ctx.globalCompositeOperation = "source-over";
+    ctx.strokeStyle = st.color;
+    ctx.lineWidth = st.size;
+  }
+  ctx.beginPath();
+  if (st.pts.length === 1) {
+    ctx.arc(st.pts[0].x, st.pts[0].y, ctx.lineWidth / 2, 0, Math.PI * 2);
+    ctx.fillStyle = st.eraser ? "rgba(0,0,0,1)" : st.color;
+    ctx.fill();
+  } else {
+    ctx.moveTo(st.pts[0].x, st.pts[0].y);
+    for (let i = 1; i < st.pts.length - 1; i++) {
+      const mx = (st.pts[i].x + st.pts[i + 1].x) / 2;
+      const my = (st.pts[i].y + st.pts[i + 1].y) / 2;
+      ctx.quadraticCurveTo(st.pts[i].x, st.pts[i].y, mx, my);
+    }
+    const last = st.pts[st.pts.length - 1];
+    ctx.lineTo(last.x, last.y);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function bindPadCanvasEvents(canvasId, modeName) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas || canvas.dataset.padBound) return;
+  canvas.dataset.padBound = "1";
+
+  canvas.addEventListener("pointerdown", (e) => {
+    if (padState.mode !== modeName) return;
+    if (modeName === "overlay" && padState.overlayPassthrough) return;
+    // Palm rejection: when Apple Pencil is detected once or penOnly is enabled, ignore palm/finger!
+    if (padState.penOnly && e.pointerType === "touch") return;
+    if (e.pointerType === "pen" && !padState.penOnly) {
+      // Auto-hint that Apple Pencil is active (keep smooth)
+      const hint = document.getElementById("padHintBadge");
+      if (hint) hint.textContent = "✏️ 已偵測 Apple Pencil！可點「✋ 僅限筆」開啟手掌防誤觸";
+    }
+    e.preventDefault();
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    resizePadCanvas(canvas);
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const baseSize = padState.strokeSize;
+    const pressureFactor = (e.pointerType === "pen" && e.pressure > 0) ? (0.7 + e.pressure * 0.6) : 1.0;
+    const stroke = {
+      color: padState.color,
+      size: +(baseSize * pressureFactor).toFixed(2),
+      eraser: padState.eraser,
+      pts: [{ x, y }],
+    };
+    const list = modeName === "dock" ? padState.strokesDock : padState.strokesOverlay;
+    list.push(stroke);
+    padState.activeStroke = stroke;
+    padState.activePointerId = e.pointerId;
+    redrawPad(modeName);
+  }, { passive: false });
+
+  canvas.addEventListener("pointermove", (e) => {
+    if (!padState.activeStroke || e.pointerId !== padState.activePointerId) return;
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    const pts = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    for (const ev of pts) {
+      const x = ev.clientX - rect.left;
+      const y = ev.clientY - rect.top;
+      const prev = padState.activeStroke.pts[padState.activeStroke.pts.length - 1];
+      if (!prev || Math.hypot(x - prev.x, y - prev.y) >= 1.2) {
+        padState.activeStroke.pts.push({ x, y });
+      }
+    }
+    redrawPad(modeName);
+  }, { passive: false });
+
+  const endStroke = (e) => {
+    if (e.pointerId !== padState.activePointerId) return;
+    padState.activeStroke = null;
+    padState.activePointerId = null;
+  };
+  canvas.addEventListener("pointerup", endStroke);
+  canvas.addEventListener("pointercancel", endStroke);
+}
+
+function syncPadUI() {
+  const dock = document.getElementById("padDock");
+  const ovWrap = document.getElementById("padOverlayWrap");
+  const ovBar = document.getElementById("padOverlayBar");
+  const ovCanvas = document.getElementById("padOverlayCanvas");
+  const fab = document.getElementById("padFab");
+
+  document.body.classList.toggle("pad-dock-open", padState.open && padState.mode === "dock" && !padState.tall);
+  document.body.classList.toggle("pad-dock-tall", padState.open && padState.mode === "dock" && padState.tall);
+
+  if (dock) {
+    dock.classList.toggle("open", padState.open && padState.mode === "dock");
+    dock.classList.toggle("tall", padState.tall);
+  }
+  if (ovWrap) ovWrap.classList.toggle("open", padState.open && padState.mode === "overlay");
+  if (ovBar) ovBar.classList.toggle("open", padState.open && padState.mode === "overlay");
+  if (ovCanvas) ovCanvas.classList.toggle("passthrough", padState.overlayPassthrough);
+  if (fab) {
+    fab.style.display = padState.open ? "none" : "inline-flex";
+  }
+
+  const sz = padState.strokeSize;
+  const dotPx = Math.max(4, Math.min(18, Math.round(sz * 1.35)));
+  [
+    ["padSizeRangeDock", "padSizeValDock", "padSizeDotDock"],
+    ["padSizeRangeOv", "padSizeValOv", "padSizeDotOv"],
+  ].forEach(([rId, vId, dId]) => {
+    const r = document.getElementById(rId);
+    const v = document.getElementById(vId);
+    const d = document.getElementById(dId);
+    if (r) r.value = String(sz);
+    if (v) v.textContent = sz.toFixed(1).replace(/\.0$/, "");
+    if (d) {
+      d.style.width = dotPx + "px";
+      d.style.height = dotPx + "px";
+      d.style.background = padState.eraser ? "#fda4af" : "#fde047";
+    }
+  });
+
+  ["padEraserBtn", "padOvEraserBtn"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle("on", padState.eraser);
+  });
+  ["padPalmBtn", "padOvPalmBtn"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.classList.toggle("on", padState.penOnly);
+      el.textContent = padState.penOnly ? "🖊️ 僅限筆(防誤觸)" : "✋ 筆＋手";
+    }
+  });
+  const tallBtn = document.getElementById("padTallBtn");
+  if (tallBtn) tallBtn.textContent = padState.tall ? "⬇️ 恢復高度" : "⬆️ 加高";
+
+  const ovToggle = document.getElementById("padOvDrawToggle");
+  if (ovToggle) {
+    ovToggle.classList.toggle("on", !padState.overlayPassthrough);
+    ovToggle.textContent = padState.overlayPassthrough ? "👆 點答案中（點此續畫）" : "✏️ 畫輔助線中（點此選答案）";
+  }
+
+  const colorMap = { "#0f172a": ["padColBlack", "padOvBlack"], "#dc2626": ["padColRed", "padOvRed"], "#2563eb": ["padColBlue", "padOvBlue"] };
+  Object.entries(colorMap).forEach(([col, ids]) => {
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle("on", !padState.eraser && padState.color === col);
+    });
+  });
+
+  if (padState.open) {
+    requestAnimationFrame(() => redrawPad(padState.mode));
+  }
+}
+
+function toggleScratchpad() {
+  padState.open = !padState.open;
+  padState.overlayPassthrough = false;
+  syncPadUI();
+}
+function closeScratchpad() {
+  padState.open = false;
+  syncPadUI();
+}
+function setPadMode(m) {
+  padState.mode = m;
+  padState.open = true;
+  padState.overlayPassthrough = false;
+  syncPadUI();
+}
+function setPadColor(col) {
+  padState.color = col;
+  padState.eraser = false;
+  padState.overlayPassthrough = false;
+  syncPadUI();
+}
+function setPadSize(val) {
+  const v = Math.max(1, Math.min(14, Math.round(parseFloat(val) * 2) / 2));
+  if (isNaN(v)) return;
+  padState.strokeSize = v;
+  try { localStorage.setItem("cap_pad_stroke_size_v1", String(v)); } catch (e) {}
+  syncPadUI();
+}
+function nudgePadSize(delta) {
+  setPadSize(padState.strokeSize + delta);
+}
+function togglePadEraser() {
+  padState.eraser = !padState.eraser;
+  padState.overlayPassthrough = false;
+  syncPadUI();
+}
+function togglePadPenOnly() {
+  padState.penOnly = !padState.penOnly;
+  syncPadUI();
+}
+function togglePadTall() {
+  padState.tall = !padState.tall;
+  syncPadUI();
+}
+function toggleOverlayPassthrough() {
+  padState.overlayPassthrough = !padState.overlayPassthrough;
+  syncPadUI();
+}
+function padUndo() {
+  const list = getActiveStrokes();
+  if (list.length) list.pop();
+  redrawPad(padState.mode);
+}
+function padClear(both = false) {
+  if (both) {
+    padState.strokesDock = [];
+    padState.strokesOverlay = [];
+    redrawPad("dock");
+    redrawPad("overlay");
+  } else {
+    if (padState.mode === "dock") padState.strokesDock = [];
+    else padState.strokesOverlay = [];
+    redrawPad(padState.mode);
+  }
+}
+
+bindPadCanvasEvents("padDockCanvas", "dock");
+bindPadCanvasEvents("padOverlayCanvas", "overlay");
+window.addEventListener("resize", () => { if (padState.open) redrawPad(padState.mode); });
+syncPadUI();
+
+if ("serviceWorker" in navigator) { navigator.serviceWorker.register("./sw.js").catch(() => {}); }
+</script>
+</body>
+</html>
