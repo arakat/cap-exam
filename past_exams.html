@@ -219,6 +219,78 @@ button { font-family: inherit; cursor: pointer; touch-action: manipulation; }
 .exam-title { font-size: 18px; font-weight: 900; margin: 2px 0; }
 .exam-meta { font-size: 12.5px; color: var(--muted); font-weight: 700; line-height: 1.55; }
 .exam-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; flex-wrap: wrap; }
+.exam-dl-row { display: flex; gap: 6px; margin-top: 2px; }
+.exam-dl-row .pill-btn { min-height: 36px; padding: 5px 10px; font-size: 12.5px; }
+
+/* Quick Download Bar */
+.dl-bar {
+  background: var(--cream);
+  border: 2.5px solid var(--border);
+  border-radius: 18px;
+  padding: 12px 16px;
+  box-shadow: 0 4px 0 var(--border);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.dl-bar-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dl-select {
+  appearance: auto;
+  padding: 7px 12px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 14px;
+  min-height: 40px;
+  cursor: pointer;
+}
+#dlOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 16px;
+}
+#dlOverlay.show { display: flex; }
+.dl-modal {
+  background: #fff;
+  border: 2.5px solid var(--border);
+  border-radius: 20px;
+  padding: 22px 26px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 6px 0 var(--border);
+}
+.dl-prog-track {
+  height: 10px;
+  background: #e2e8f0;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+.dl-prog-fill {
+  height: 100%;
+  background: #16a34a;
+  width: 0%;
+  transition: width 0.15s ease;
+}
 
 /* Briefing Screen */
 .brief-box {
@@ -721,6 +793,15 @@ body.pad-dock-tall { padding-bottom: 66vh; padding-bottom: 66dvh; }
   <div class="nb-card" style="padding:32px;text-align:center;font-weight:900;font-size:16px">⏳ 正在載入 106～115 年官方歷屆真題資料庫...</div>
 </main>
 
+<div id="dlOverlay">
+  <div class="dl-modal">
+    <div style="font-size:32px;margin-bottom:6px">📦</div>
+    <div id="dlOverlayTitle" style="font-weight:900;font-size:17px">正在打包考卷與詳解...</div>
+    <div id="dlOverlaySub" style="font-size:13px;font-weight:700;color:#64748b;margin-top:4px">準備下載官方試題圖頁與逐題詳解</div>
+    <div class="dl-prog-track"><div class="dl-prog-fill" id="dlProgFill"></div></div>
+  </div>
+</div>
+
 
 <!-- Floating Apple Pencil / Scratchpad Button & Dual-Mode Drawing Canvas -->
 <button type="button" class="pad-fab no-print" id="padFab" onclick="toggleScratchpad()">✏️ 計算紙 / 手寫筆</button>
@@ -1039,7 +1120,7 @@ async function openReview(examId) {
 
   if (!reviewExpData) {
     try {
-      const resp = await fetch(activeExam.exp_url + "?v=1");
+      const resp = await fetch(activeExam.exp_url + "?v=2");
       if (resp.ok) {
         reviewExpData = await resp.json();
         EXP_CACHE[examId] = reviewExpData;
@@ -1050,6 +1131,380 @@ async function openReview(examId) {
       render();
     }
   }
+}
+
+/* ==================== 一鍵下載考卷試題＋詳解（離線單檔 & A4 存 PDF） ==================== */
+async function ensureExpData(ex) {
+  if (EXP_CACHE[ex.id]) return EXP_CACHE[ex.id];
+  try {
+    const resp = await fetch(ex.exp_url + "?v=2");
+    if (resp.ok) {
+      const data = await resp.json();
+      EXP_CACHE[ex.id] = data;
+      return data;
+    }
+  } catch (e) {}
+  return null;
+}
+
+function blobToDataUrl(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
+}
+
+function setDlProgress(show, title, sub, pct) {
+  const ov = document.getElementById("dlOverlay");
+  if (!ov) return;
+  ov.classList.toggle("show", !!show);
+  const t = document.getElementById("dlOverlayTitle");
+  const s = document.getElementById("dlOverlaySub");
+  const f = document.getElementById("dlProgFill");
+  if (t && title) t.textContent = title;
+  if (s && sub) s.textContent = sub;
+  if (f && typeof pct === "number") f.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+}
+
+function buildPrintableBundleHtml(ex, expData, imgSrcList, autoPrint) {
+  const c = ex.cutoffs;
+  const unit = ex.is_weighted ? "分（加權）" : "題";
+  const qExps = expData?.questions || {};
+  const ncExps = expData?.nonchoice || [];
+  const audited = !!expData?.codex_audited;
+  const safeSubj = ex.subject_name.replace(/[（()）]/g, "");
+
+  // 標準答案一覽表（每列 10 題）
+  const ansRows = [];
+  for (let start = 0; start < ex.q_count; start += 10) {
+    const end = Math.min(start + 10, ex.q_count);
+    let hdr = "";
+    let val = "";
+    for (let i = start; i < end; i++) {
+      hdr += `<th>${i + 1}</th>`;
+      val += `<td>${esc(ex.answers[i])}</td>`;
+    }
+    ansRows.push(`<tr><th class="row-lbl">題號</th>${hdr}</tr><tr><th class="row-lbl">正解</th>${val}</tr>`);
+  }
+
+  const pagesHtml = imgSrcList.map((src, idx) => `
+    <div class="exam-page">
+      <div class="page-head no-print">📄 官方原版試題本・第 ${idx + 1} / ${imgSrcList.length} 頁</div>
+      <img src="${src}" alt="${ex.year}年${esc(ex.subject_name)}第${idx + 1}頁" />
+    </div>`).join("");
+
+  const expCardsHtml = Array.from({ length: ex.q_count }, (_, idx) => {
+    const qn = idx + 1;
+    const offAns = ex.answers[idx];
+    const item = qExps[String(qn)];
+    return `
+      <div class="exp-item">
+        <div class="exp-head">
+          <span class="exp-q">第 ${qn} 題</span>
+          ${item?.concept ? `<span class="exp-tag">🎯 ${esc(item.concept)}</span>` : ""}
+          <span class="exp-ans">官方正解：(${esc(offAns)})</span>
+        </div>
+        <div class="exp-txt">${esc(item?.analysis || `官方標準答案為 (${offAns})。`)}</div>
+      </div>`;
+  }).join("");
+
+  const ncHtml = (ex.has_nonchoice && ncExps.length) ? `
+    <h2 class="sec-title">✍️ 數學科非選擇題（第 1 題＆第 2 題）解題分析與評分重點</h2>
+    ${ncExps.map((nc, i) => `
+      <div class="exp-item">
+        <div class="exp-head">
+          <span class="exp-q">非選擇題 第 ${nc.num || (i + 1)} 題</span>
+          ${nc.concept ? `<span class="exp-tag">🎯 ${esc(nc.concept)}</span>` : ""}
+        </div>
+        <div class="exp-txt">${esc(nc.analysis)}</div>
+      </div>`).join("")}
+  ` : "";
+
+  const autoPrintScript = autoPrint
+    ? `window.addEventListener("load", () => { setTimeout(() => window.print(), 450); });`
+    : "";
+
+  return `<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>${ex.year}年國中教育會考_${esc(safeSubj)}_試題與詳解</title>
+<style>
+@page { size: A4 portrait; margin: 10mm; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, sans-serif;
+  background: #f1f5f9;
+  color: #0f172a;
+}
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #0f172a;
+  color: #fff;
+  padding: 10px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tb-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.tb-btn {
+  border: 2px solid #fff;
+  background: #1e293b;
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+}
+.tb-btn.active { background: #fde68a; color: #0f172a; border-color: #fde68a; }
+.tb-btn.print { background: #22c55e; color: #fff; border-color: #22c55e; }
+.container { max-width: 920px; margin: 18px auto 48px; padding: 0 12px; }
+.cover-banner {
+  background: #fff;
+  border: 2.5px solid #0f172a;
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+.cover-banner h1 { margin: 0 0 6px; font-size: 22px; }
+.cover-meta { font-size: 13.5px; color: #334155; font-weight: 700; line-height: 1.65; }
+.exam-page {
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 8px;
+  margin-bottom: 14px;
+  text-align: center;
+  page-break-after: always;
+  break-after: page;
+}
+.page-head { font-size: 12px; font-weight: 800; color: #64748b; margin-bottom: 6px; text-align: right; }
+.exam-page img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+}
+.sec-title {
+  margin: 20px 0 10px;
+  font-size: 19px;
+  font-weight: 900;
+  padding: 8px 14px;
+  background: #e0f2fe;
+  border-left: 6px solid #0284c7;
+  border-radius: 8px;
+}
+.ans-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  margin-bottom: 14px;
+  font-size: 13.5px;
+}
+.ans-table th, .ans-table td {
+  border: 1.5px solid #0f172a;
+  padding: 6px 4px;
+  text-align: center;
+  font-weight: 800;
+}
+.ans-table th { background: #f8fafc; }
+.ans-table .row-lbl { background: #fef9c3; width: 52px; }
+.cutoff-box {
+  background: #fffdf6;
+  border: 1.5px dashed #64748b;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+.exp-item {
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-left: 5px solid #0f172a;
+  border-radius: 10px;
+  padding: 11px 14px;
+  margin-bottom: 10px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.exp-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.exp-q { font-weight: 900; font-size: 15px; }
+.exp-tag {
+  font-size: 12px;
+  font-weight: 800;
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.exp-ans {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 900;
+  background: #fef9c3;
+  border: 1.5px solid #0f172a;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+.exp-txt { font-size: 13.5px; line-height: 1.75; color: #1e293b; white-space: pre-line; }
+body.only-exam #answerSection { display: none; }
+body.only-ans #examSection { display: none; }
+@media print {
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  .container { max-width: 100%; margin: 0; padding: 0; }
+  .cover-banner { border: 1.5px solid #0f172a; margin-bottom: 10px; }
+  .exam-page { border: none; padding: 0; margin: 0; }
+  .exam-page img { max-height: 272mm; width: auto; max-width: 100%; }
+  #answerSection { page-break-before: always; break-before: page; }
+}
+</style>
+</head>
+<body>
+<div class="toolbar no-print">
+  <div style="font-weight:900;font-size:14.5px">📚 ${ex.year} 年國中教育會考・${esc(ex.subject_name)}（試題＋詳解離線完整版）</div>
+  <div class="tb-group">
+    <button type="button" class="tb-btn active" id="mAll" onclick="setMode('all')">📚 試題＋詳解全顯</button>
+    <button type="button" class="tb-btn" id="mExam" onclick="setMode('exam')">📄 只看／只印試題</button>
+    <button type="button" class="tb-btn" id="mAns" onclick="setMode('ans')">📖 只看／只印詳解</button>
+    <button type="button" class="tb-btn print" onclick="window.print()">🖨️ 列印 / 另存 A4 PDF</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="cover-banner">
+    <h1>${ex.year} 年國中教育會考・${esc(ex.subject_name)} 完整試題與詳解</h1>
+    <div class="cover-meta">
+      📝 題數：選擇題 ${ex.q_count} 題${ex.has_nonchoice ? " ＋ 非選擇題 2 題" : ""}（原卷共 ${ex.pages} 頁）｜⏱️ 正式考試時間：${ex.minutes} 分鐘<br/>
+      🛡️ 詳解狀態：${audited ? "已通過 ChatGPT（OpenAI Codex）跨模型對抗性審查與官方標準答案零誤差核對" : "已核對心測中心官方標準答案"}
+    </div>
+  </div>
+
+  <section id="examSection">
+    ${pagesHtml}
+  </section>
+
+  <section id="answerSection">
+    <h2 class="sec-title">✅ ${ex.year} 年 ${esc(ex.subject_name)} 官方標準答案一覽表</h2>
+    <table class="ans-table">${ansRows.join("")}</table>
+    <div class="cutoff-box">
+      📊 ${ex.year} 年官方等級門檻：
+      A++ ≥ ${c["A++"]}${unit} ｜ A+ ≥ ${c["A+"]}${unit} ｜ A ≥ ${c["A"]}${unit} ｜
+      B++ ≥ ${c["B++"]}${unit} ｜ B+ ≥ ${c["B+"]}${unit} ｜ B ≥ ${c["B"]}${unit}
+    </div>
+
+    <h2 class="sec-title">💡 全卷逐題解題分析（第 1～${ex.q_count} 題）</h2>
+    ${expCardsHtml}
+    ${ncHtml}
+  </section>
+</div>
+<script>
+function setMode(m) {
+  document.body.classList.remove("only-exam", "only-ans");
+  if (m === "exam") document.body.classList.add("only-exam");
+  if (m === "ans") document.body.classList.add("only-ans");
+  ["mAll", "mExam", "mAns"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove("active");
+  });
+  const activeId = m === "exam" ? "mExam" : m === "ans" ? "mAns" : "mAll";
+  const act = document.getElementById(activeId);
+  if (act) act.classList.add("active");
+}
+${autoPrintScript}
+<\/script>
+</body>
+</html>`;
+}
+
+async function downloadExamPack(examId) {
+  const ex = MANIFEST?.exams.find(e => e.id === examId);
+  if (!ex) return;
+  setDlProgress(true, `正在打包 ${ex.year} 年 ${ex.subject_name}...`, "載入逐題詳解與官方原版試題圖頁（可完全離線開啟）", 5);
+  try {
+    const expData = await ensureExpData(ex);
+    const total = ex.pages;
+    const dataUrls = new Array(total);
+    let loaded = 0;
+    const basePaths = Array.from({ length: total }, (_, i) => `./past_exams_pages/${ex.id}/p${String(i + 1).padStart(2, "0")}.jpg`);
+    // 並行抓取並轉成 Base64 內嵌，確保離線單檔完全免網路！
+    await Promise.all(basePaths.map(async (url, idx) => {
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error(`無法載入第 ${idx + 1} 頁試題圖`);
+      const blob = await resp.blob();
+      dataUrls[idx] = await blobToDataUrl(blob);
+      loaded++;
+      setDlProgress(
+        true,
+        `正在打包 ${ex.year} 年 ${ex.subject_name}...`,
+        `已內嵌試題圖頁 ${loaded} / ${total} 頁`,
+        10 + Math.round((loaded / total) * 85)
+      );
+    }));
+
+    setDlProgress(true, `正在產生離線檔案...`, "整合官方解答與逐題詳解中", 98);
+    const htmlStr = buildPrintableBundleHtml(ex, expData, dataUrls, false);
+    const safeSubj = ex.subject_name.replace(/[（()）]/g, "");
+    const fname = `${ex.year}年國中教育會考_${safeSubj}_試題與詳解.html`;
+    const blob = new Blob([htmlStr], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    setDlProgress(false);
+  } catch (err) {
+    setDlProgress(false);
+    alert("❌ 下載打包失敗，請確認網路連線正常後再試一次：" + (err?.message || err));
+  }
+}
+
+async function openPrintExamPack(examId) {
+  const ex = MANIFEST?.exams.find(e => e.id === examId);
+  if (!ex) return;
+  const win = window.open("", "_blank");
+  if (!win) {
+    alert("⚠️ 瀏覽器封鎖了彈出視窗，請允許彈出視窗，或改按「📥 下載試題＋詳解」離線檔再按列印！");
+    return;
+  }
+  win.document.write('<div style="font-family:sans-serif;padding:32px;font-weight:900;text-align:center">⏳ 正在準備 A4 列印／存 PDF 版面，請稍候...</div>');
+  const expData = await ensureExpData(ex);
+  const absBase = new URL("./", window.location.href).href;
+  const imgUrls = Array.from({ length: ex.pages }, (_, i) => `${absBase}past_exams_pages/${ex.id}/p${String(i + 1).padStart(2, "0")}.jpg`);
+  const htmlStr = buildPrintableBundleHtml(ex, expData, imgUrls, true);
+  win.document.open();
+  win.document.write(htmlStr);
+  win.document.close();
+}
+
+function downloadSelectedPack(mode) {
+  const yrEl = document.getElementById("dlYearSelect");
+  const sjEl = document.getElementById("dlSubjSelect");
+  const yr = yrEl ? parseInt(yrEl.value, 10) : selectedYear;
+  const sj = sjEl ? sjEl.value : selectedSubject;
+  const eid = `${yr}_${sj}`;
+  if (mode === "print") openPrintExamPack(eid);
+  else downloadExamPack(eid);
 }
 
 function setMathNonchoice(which, val) {
@@ -1134,6 +1589,30 @@ function renderExamCard(ex) {
         <button type="button" class="pill-btn yellow" style="flex:1" onclick="openBrief('${ex.id}')">${rec ? "🔄 再次模擬考" : "🚀 開始模擬考"}</button>
         <button type="button" class="pill-btn blue" onclick="openReview('${ex.id}')">📖 答案與詳解</button>
       </div>
+      <div class="exam-dl-row">
+        <button type="button" class="pill-btn green" style="flex:1" onclick="downloadExamPack('${ex.id}')">📥 下載試題＋詳解</button>
+        <button type="button" class="pill-btn" title="開啟 A4 排版列印或另存 PDF" onclick="openPrintExamPack('${ex.id}')">🖨️ 存 PDF</button>
+      </div>
+    </div>`;
+}
+
+function renderQuickDownloadBar() {
+  const curSubjObj = MANIFEST.subjects.find(s => s.key === selectedSubject) || MANIFEST.subjects[0];
+  return `
+    <div class="dl-bar">
+      <div class="dl-bar-controls">
+        <span style="font-weight:900;font-size:14.5px">📦 一鍵下載選中考卷（含全卷原圖試題＋官方正解＋逐題詳解）：</span>
+        <select id="dlYearSelect" class="dl-select" onchange="selectedYear=parseInt(this.value,10); render();">
+          ${MANIFEST.years.map(yr => `<option value="${yr}" ${yr === selectedYear ? "selected" : ""}>${yr} 年</option>`).join("")}
+        </select>
+        <select id="dlSubjSelect" class="dl-select" onchange="selectedSubject=this.value; render();">
+          ${MANIFEST.subjects.map(s => `<option value="${s.key}" ${s.key === selectedSubject ? "selected" : ""}>${s.icon} ${esc(s.name)}</option>`).join("")}
+        </select>
+      </div>
+      <div class="dl-bar-controls">
+        <button type="button" class="pill-btn green" onclick="downloadSelectedPack('download')">📥 下載 ${selectedYear} 年${esc(curSubjObj.name)}（試題＋詳解）</button>
+        <button type="button" class="pill-btn purple" onclick="downloadSelectedPack('print')">🖨️ 列印 / 另存 A4 PDF</button>
+      </div>
     </div>`;
 }
 
@@ -1193,6 +1672,8 @@ function renderLobby() {
       <button type="button" class="mode-tab ${lobbyTab === 'subject' ? 'active' : ''}" onclick="lobbyTab='subject';render();">📚 依學科專攻（單科十年連刷）</button>
     </div>
 
+    ${renderQuickDownloadBar()}
+
     ${listHtml}
   `;
 }
@@ -1226,6 +1707,8 @@ function renderBrief() {
         <button type="button" class="pill-btn yellow" style="flex:1 1 240px;font-size:16px;min-height:50px" onclick="startExam('${ex.id}', true)">⏱️ 開始正式計時模擬考（${ex.minutes} 分鐘）</button>
         <button type="button" class="pill-btn green" style="min-height:50px" onclick="startExam('${ex.id}', false)">🔓 自由練習（不限時）</button>
         <button type="button" class="pill-btn blue" style="min-height:50px" onclick="openReview('${ex.id}')">${rec ? "📊 看上次成績與詳解" : "📖 直接看解答與詳解"}</button>
+        <button type="button" class="pill-btn purple" style="min-height:50px" onclick="downloadExamPack('${ex.id}')">📥 下載本卷試題＋詳解</button>
+        <button type="button" class="pill-btn" style="min-height:50px" onclick="openPrintExamPack('${ex.id}')">🖨️ 存 A4 PDF</button>
       </div>
     </div>`;
 }
@@ -1342,6 +1825,8 @@ function renderReview() {
             ? `<span class="audit-pill">🛡️ 已通過 ChatGPT（Codex）跨模型對抗性審查</span>`
             : `<span class="audit-pill pending">${reviewExpLoading ? "⏳ 載入解題分析中..." : (reviewExpData ? "🤖 LLM 解題分析已載入" : "⚙️ 本卷詳解批次產出與審查中")}</span>`}
           <button type="button" class="pill-btn yellow" onclick="openBrief('${ex.id}')">🔄 重新計時模擬考</button>
+          <button type="button" class="pill-btn green" onclick="downloadExamPack('${ex.id}')">📥 下載試題＋詳解</button>
+          <button type="button" class="pill-btn purple" onclick="openPrintExamPack('${ex.id}')">🖨️ 存 A4 PDF</button>
         </div>
       </div>
 
