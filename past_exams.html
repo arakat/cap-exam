@@ -1001,11 +1001,14 @@ let reviewExpLoading = false;
 let reviewShowPages = false;
 
 // Encrypted Publisher Vault State (南一・康軒・翰林)
-const PUB_SESSION_PW_KEY = "cap_pub_vault_pw_sess";
+const PUB_AUTH_STORAGE_KEY = "cap_pub_vault_auth_v1";
+const PUB_IDLE_LIMIT_MS = 24 * 60 * 60 * 1000; // 超過 1 天（24 小時）無動作自動重新上鎖
 let PUB_AES_KEY = null;
 let PUB_CATALOG = null;
 let PUB_BY_ID = {};
 let PUB_BLOB_CACHE = {}; // id -> { blob, url, mime }
+let pubLastActiveAt = 0;
+let pubLastTouchSync = 0;
 let pubUnlockError = "";
 let pubUnlocking = false;
 let pubShowPw = false;
@@ -1631,7 +1634,19 @@ function downloadSelectedPack(mode) {
   else downloadExamPack(eid);
 }
 
-/* ==================== 出版社 AES-256-GCM 加密金庫（南一・康軒・翰林） ==================== */
+/* ==================== 出版社 AES-256-GCM 加密金庫（南一・康軒・翰林・24 小時無動作自動上鎖） ==================== */
+function bytesToB64(u8) {
+  let bin = "";
+  for (let i = 0; i < u8.length; i++) bin += String.fromCharCode(u8[i]);
+  return btoa(bin);
+}
+function b64ToBytes(str) {
+  const bin = atob(str);
+  const u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  return u8;
+}
+
 async function deriveVaultKey(password, saltBytes) {
   const enc = new TextEncoder();
   const baseKey = await window.crypto.subtle.importKey(
@@ -1641,9 +1656,103 @@ async function deriveVaultKey(password, saltBytes) {
     { name: "PBKDF2", salt: saltBytes, iterations: 200000, hash: "SHA-256" },
     baseKey,
     { name: "AES-GCM", length: 256 },
-    false,
+    true, // 僅用於匯出衍生金鑰暫存本機（不存明文密碼）
     ["decrypt"]
   );
+}
+
+function touchPublisherActivity(forceWrite) {
+  if (!PUB_AES_KEY) return;
+  const now = Date.now();
+  // 若已超過 24 小時無動作，立刻上鎖而非續期！
+  if (pubLastActiveAt > 0 && now - pubLastActiveAt > PUB_IDLE_LIMIT_MS) {
+    lockPublisherVault("⏰ 距離上次操作已超過 24 小時，系統已自動重新上鎖，請重新輸入存取密碼。");
+    return;
+  }
+  pubLastActiveAt = now;
+  if (!forceWrite && now - pubLastTouchSync < 30000) return;
+  pubLastTouchSync = now;
+  try {
+    const raw = localStorage.getItem(PUB_AUTH_STORAGE_KEY);
+    if (raw) {
+      const obj = JSON.parse(raw);
+      obj.lastActive = now;
+      localStorage.setItem(PUB_AUTH_STORAGE_KEY, JSON.stringify(obj));
+    }
+  } catch (e) {}
+}
+
+function checkPublisherIdleExpiry() {
+  if (!PUB_AES_KEY) return false;
+  const now = Date.now();
+  let last = pubLastActiveAt;
+  try {
+    const raw = localStorage.getItem(PUB_AUTH_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed.lastActive === "number") {
+        last = Math.max(last, parsed.lastActive);
+      }
+    }
+  } catch (e) {}
+  if (last > 0 && now - last > PUB_IDLE_LIMIT_MS) {
+    lockPublisherVault("⏰ 距離上次操作已超過 24 小時，系統已自動重新上鎖，請重新輸入存取密碼。");
+    return true;
+  }
+  return false;
+}
+
+async function restorePublisherVaultFromStorage() {
+  let saved = null;
+  try {
+    const raw = localStorage.getItem(PUB_AUTH_STORAGE_KEY);
+    if (!raw) return;
+    saved = JSON.parse(raw);
+  } catch (e) {
+    try { localStorage.removeItem(PUB_AUTH_STORAGE_KEY); } catch (_) {}
+    return;
+  }
+  if (!saved || !saved.keyB64 || !saved.lastActive) {
+    try { localStorage.removeItem(PUB_AUTH_STORAGE_KEY); } catch (_) {}
+    return;
+  }
+  const now = Date.now();
+  if (now - saved.lastActive > PUB_IDLE_LIMIT_MS) {
+    try { localStorage.removeItem(PUB_AUTH_STORAGE_KEY); } catch (_) {}
+    pubUnlockError = "⏰ 距離上次操作已超過 24 小時，系統已自動重新上鎖，請重新輸入存取密碼。";
+    return;
+  }
+  try {
+    const resp = await fetch("./publishers_vault/catalog.enc?v=1");
+    if (!resp.ok) return;
+    const buf = new Uint8Array(await resp.arrayBuffer());
+    const salt = buf.slice(0, 16);
+    if (saved.saltB64 && bytesToB64(salt) !== saved.saltB64) {
+      // 密碼或加密目錄已更換，強制重新輸入
+      localStorage.removeItem(PUB_AUTH_STORAGE_KEY);
+      return;
+    }
+    const iv = buf.slice(16, 28);
+    const ct = buf.slice(28);
+    const rawKey = b64ToBytes(saved.keyB64);
+    const aesKey = await window.crypto.subtle.importKey(
+      "raw", rawKey, { name: "AES-GCM", length: 256 }, false, ["decrypt"]
+    );
+    const plainBuf = await window.crypto.subtle.decrypt({ name: "AES-GCM", iv }, aesKey, ct);
+    const cat = JSON.parse(new TextDecoder("utf-8").decode(plainBuf));
+    PUB_AES_KEY = aesKey;
+    PUB_CATALOG = cat;
+    PUB_BY_ID = {};
+    (cat.items || []).forEach(it => { PUB_BY_ID[it.id] = it; });
+    pubLastActiveAt = now;
+    pubLastTouchSync = now;
+    saved.lastActive = now;
+    try { localStorage.setItem(PUB_AUTH_STORAGE_KEY, JSON.stringify(saved)); } catch (_) {}
+    pubUnlockError = "";
+    render();
+  } catch (e) {
+    try { localStorage.removeItem(PUB_AUTH_STORAGE_KEY); } catch (_) {}
+  }
 }
 
 async function unlockPublisherVault(pwOverride) {
@@ -1669,12 +1778,24 @@ async function unlockPublisherVault(pwOverride) {
     const plainBuf = await window.crypto.subtle.decrypt({ name: "AES-GCM", iv }, aesKey, ct);
     const text = new TextDecoder("utf-8").decode(plainBuf);
     const cat = JSON.parse(text);
+    const now = Date.now();
     PUB_AES_KEY = aesKey;
     PUB_CATALOG = cat;
     PUB_BY_ID = {};
     (cat.items || []).forEach(it => { PUB_BY_ID[it.id] = it; });
+    pubLastActiveAt = now;
+    pubLastTouchSync = now;
     if (!keepEl || keepEl.checked) {
-      try { sessionStorage.setItem(PUB_SESSION_PW_KEY, password); } catch (e) {}
+      try {
+        const rawKeyBuf = new Uint8Array(await window.crypto.subtle.exportKey("raw", aesKey));
+        localStorage.setItem(PUB_AUTH_STORAGE_KEY, JSON.stringify({
+          saltB64: bytesToB64(salt),
+          keyB64: bytesToB64(rawKeyBuf),
+          lastActive: now,
+        }));
+      } catch (e) {}
+    } else {
+      try { localStorage.removeItem(PUB_AUTH_STORAGE_KEY); } catch (e) {}
     }
     pubUnlocking = false;
     pubUnlockError = "";
@@ -1683,27 +1804,37 @@ async function unlockPublisherVault(pwOverride) {
     pubUnlocking = false;
     PUB_AES_KEY = null;
     PUB_CATALOG = null;
+    pubLastActiveAt = 0;
     pubUnlockError = "❌ 密碼錯誤或解密失敗，請重新確認存取密碼！";
-    try { sessionStorage.removeItem(PUB_SESSION_PW_KEY); } catch (e) {}
+    try { localStorage.removeItem(PUB_AUTH_STORAGE_KEY); } catch (e) {}
     render();
   }
 }
 
-function lockPublisherVault() {
+function lockPublisherVault(reasonMsg) {
   stopTimer();
   Object.values(PUB_BLOB_CACHE).forEach(x => { try { URL.revokeObjectURL(x.url); } catch (e) {} });
   PUB_BLOB_CACHE = {};
   PUB_AES_KEY = null;
   PUB_CATALOG = null;
   PUB_BY_ID = {};
+  pubLastActiveAt = 0;
+  pubLastTouchSync = 0;
   pubAudioState = null;
   pubSession = null;
-  try { sessionStorage.removeItem(PUB_SESSION_PW_KEY); } catch (e) {}
-  if (view === "pub_exam") view = "lobby";
+  pubUnlockError = typeof reasonMsg === "string" ? reasonMsg : "";
+  try { localStorage.removeItem(PUB_AUTH_STORAGE_KEY); } catch (e) {}
+  try { sessionStorage.removeItem("cap_pub_vault_pw_sess"); } catch (e) {}
+  if (view === "pub_exam") {
+    view = "lobby";
+    lobbyTab = "publishers";
+  }
   render();
 }
 
 async function fetchDecryptedVaultItem(itemId) {
+  if (checkPublisherIdleExpiry()) throw new Error("已超過 24 小時未操作，請重新輸入存取密碼");
+  touchPublisherActivity(false);
   if (PUB_BLOB_CACHE[itemId]) return PUB_BLOB_CACHE[itemId];
   const item = PUB_BY_ID[itemId];
   if (!item || !PUB_AES_KEY || !PUB_CATALOG) throw new Error("尚未解鎖加密金庫");
@@ -1935,7 +2066,7 @@ function renderPublisherHall() {
           <button type="button" class="pill-btn" onclick="pubShowPw=!pubShowPw; render();">${pubShowPw ? "🙈" : "👁️"}</button>
         </div>
         <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:#334155;margin-bottom:12px;cursor:pointer">
-          <input type="checkbox" id="pubKeepSess" checked /> 本次瀏覽保持解鎖（關閉分頁即自動上鎖）
+          <input type="checkbox" id="pubKeepSess" checked /> 保持解鎖狀態（超過 24 小時無動作自動重新上鎖）
         </label>
         ${pubUnlockError ? `<div style="color:#dc2626;font-weight:900;font-size:13.5px;margin-bottom:10px">${esc(pubUnlockError)}</div>` : ""}
         <div>
@@ -1988,7 +2119,7 @@ function renderPublisherHall() {
     <div class="nb-card" style="padding:14px 18px;margin-bottom:14px;background:var(--cream)">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px">
         <div style="font-weight:900;font-size:15px;color:#14532d">
-          🔓 已解鎖 AES-256 加密金庫｜共 ${allItems.length} 份（南一・康軒・翰林全收錄）
+          🔓 已解鎖 AES-256 加密金庫｜共 ${allItems.length} 份（超過 24 小時無動作自動上鎖）
         </div>
         <button type="button" class="pill-btn red" style="min-height:36px;padding:5px 12px;font-size:12.5px" onclick="lockPublisherVault()">🔒 立即重新上鎖</button>
       </div>
@@ -2639,16 +2770,22 @@ async function init() {
     } else if (h === "publishers") {
       lobbyTab = "publishers";
     }
-    // 若同分頁已輸入過密碼，自動靜默解鎖
-    try {
-      const savedPw = sessionStorage.getItem(PUB_SESSION_PW_KEY);
-      if (savedPw) unlockPublisherVault(savedPw);
-    } catch (e) {}
+    // 若距上次操作在 24 小時內，自動靜默恢復解鎖；超過 1 天則自動上鎖要求重輸密碼
+    restorePublisherVaultFromStorage();
     render();
   } catch (e) {
     document.getElementById("app").innerHTML = `<div class="nb-card" style="padding:28px;text-align:center;font-weight:900;color:#dc2626">❌ 載入歷屆真題資料庫失敗，請重新整理頁面。</div>`;
   }
 }
+
+// 監聽使用者動作（點擊、鍵盤、觸控、捲動）自動續期，並在切回頁面或定時檢查 24 小時逾時上鎖
+["pointerdown", "keydown", "touchstart", "scroll"].forEach(ev => {
+  window.addEventListener(ev, () => touchPublisherActivity(false), { passive: true });
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") checkPublisherIdleExpiry();
+});
+setInterval(checkPublisherIdleExpiry, 60000);
 
 init();
 
