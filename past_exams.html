@@ -292,6 +292,114 @@ button { font-family: inherit; cursor: pointer; touch-action: manipulation; }
   transition: width 0.15s ease;
 }
 
+/* Encrypted Publisher Vault (南一・康軒・翰林) */
+.pub-lock-card {
+  max-width: 520px;
+  margin: 16px auto;
+  padding: 28px 24px;
+  background: var(--cream);
+  text-align: center;
+}
+.pub-pw-row {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0 10px;
+}
+.pub-pw-input {
+  flex: 1;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 2.5px solid var(--border);
+  font-size: 16px;
+  font-weight: 800;
+  font-family: inherit;
+  min-height: 46px;
+}
+.pub-search {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  font-size: 14.5px;
+  font-weight: 700;
+  font-family: inherit;
+  margin-bottom: 14px;
+  background: #fff;
+}
+.pub-series {
+  background: #fff;
+  border: 2.2px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 3.5px 0 var(--border);
+  overflow: hidden;
+}
+.pub-series summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 13px 16px;
+  background: var(--cream);
+  font-weight: 900;
+  font-size: 15.5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1.5px solid #e2e8f0;
+}
+.pub-series summary::-webkit-details-marker { display: none; }
+.pub-item-list { padding: 8px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+.pub-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+}
+.kind-badge {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  margin-right: 6px;
+}
+.kind-badge.student { background: #fef9c3; color: #713f12; }
+.kind-badge.teacher { background: #dcfce7; color: #14532d; }
+.kind-badge.answer { background: #e0f2fe; color: #0369a1; }
+.kind-badge.audio { background: #f3e8ff; color: #6b21a8; }
+.kind-badge.other { background: #e2e8f0; color: #334155; }
+.pub-audio-dock {
+  position: sticky;
+  bottom: 12px;
+  z-index: 65;
+  background: #0f172a;
+  color: #fff;
+  border: 2.5px solid #fde68a;
+  border-radius: 16px;
+  padding: 10px 14px;
+  margin-top: 14px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pub-pdf-frame {
+  width: 100%;
+  height: 78vh;
+  min-height: 520px;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  background: #fff;
+}
+
 /* Briefing Screen */
 .brief-box {
   max-width: 760px;
@@ -891,6 +999,22 @@ let reviewFilter = "all"; // all | wrong | flagged
 let reviewExpData = null;
 let reviewExpLoading = false;
 let reviewShowPages = false;
+
+// Encrypted Publisher Vault State (南一・康軒・翰林)
+const PUB_SESSION_PW_KEY = "cap_pub_vault_pw_sess";
+let PUB_AES_KEY = null;
+let PUB_CATALOG = null;
+let PUB_BY_ID = {};
+let PUB_BLOB_CACHE = {}; // id -> { blob, url, mime }
+let pubUnlockError = "";
+let pubUnlocking = false;
+let pubShowPw = false;
+let pubSelectedPub = "nani";
+let pubSelectedSubj = "chinese";
+let pubKindFilter = "all"; // all | student | teacher | answer | audio
+let pubSearchQuery = "";
+let pubAudioState = null; // { id, name, url, speed }
+let pubSession = null; // { item, activeId, activeKindLabel, activeUrl, loading, timed, remainSec, elapsedSec, paused, qCount, answers, flags }
 
 function esc(s) {
   return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -1507,6 +1631,547 @@ function downloadSelectedPack(mode) {
   else downloadExamPack(eid);
 }
 
+/* ==================== 出版社 AES-256-GCM 加密金庫（南一・康軒・翰林） ==================== */
+async function deriveVaultKey(password, saltBytes) {
+  const enc = new TextEncoder();
+  const baseKey = await window.crypto.subtle.importKey(
+    "raw", enc.encode(password), "PBKDF2", false, ["deriveKey"]
+  );
+  return await window.crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt: saltBytes, iterations: 200000, hash: "SHA-256" },
+    baseKey,
+    { name: "AES-GCM", length: 256 },
+    false,
+    ["decrypt"]
+  );
+}
+
+async function unlockPublisherVault(pwOverride) {
+  const inp = document.getElementById("pubPwInput");
+  const keepEl = document.getElementById("pubKeepSess");
+  const password = typeof pwOverride === "string" ? pwOverride : (inp ? inp.value.trim() : "");
+  if (!password) {
+    pubUnlockError = "請輸入存取密碼！";
+    render();
+    return;
+  }
+  pubUnlocking = true;
+  pubUnlockError = "";
+  render();
+  try {
+    const resp = await fetch("./publishers_vault/catalog.enc?v=1");
+    if (!resp.ok) throw new Error("無法載入加密目錄，請確認網路連線");
+    const buf = new Uint8Array(await resp.arrayBuffer());
+    const salt = buf.slice(0, 16);
+    const iv = buf.slice(16, 28);
+    const ct = buf.slice(28);
+    const aesKey = await deriveVaultKey(password, salt);
+    const plainBuf = await window.crypto.subtle.decrypt({ name: "AES-GCM", iv }, aesKey, ct);
+    const text = new TextDecoder("utf-8").decode(plainBuf);
+    const cat = JSON.parse(text);
+    PUB_AES_KEY = aesKey;
+    PUB_CATALOG = cat;
+    PUB_BY_ID = {};
+    (cat.items || []).forEach(it => { PUB_BY_ID[it.id] = it; });
+    if (!keepEl || keepEl.checked) {
+      try { sessionStorage.setItem(PUB_SESSION_PW_KEY, password); } catch (e) {}
+    }
+    pubUnlocking = false;
+    pubUnlockError = "";
+    render();
+  } catch (err) {
+    pubUnlocking = false;
+    PUB_AES_KEY = null;
+    PUB_CATALOG = null;
+    pubUnlockError = "❌ 密碼錯誤或解密失敗，請重新確認存取密碼！";
+    try { sessionStorage.removeItem(PUB_SESSION_PW_KEY); } catch (e) {}
+    render();
+  }
+}
+
+function lockPublisherVault() {
+  stopTimer();
+  Object.values(PUB_BLOB_CACHE).forEach(x => { try { URL.revokeObjectURL(x.url); } catch (e) {} });
+  PUB_BLOB_CACHE = {};
+  PUB_AES_KEY = null;
+  PUB_CATALOG = null;
+  PUB_BY_ID = {};
+  pubAudioState = null;
+  pubSession = null;
+  try { sessionStorage.removeItem(PUB_SESSION_PW_KEY); } catch (e) {}
+  if (view === "pub_exam") view = "lobby";
+  render();
+}
+
+async function fetchDecryptedVaultItem(itemId) {
+  if (PUB_BLOB_CACHE[itemId]) return PUB_BLOB_CACHE[itemId];
+  const item = PUB_BY_ID[itemId];
+  if (!item || !PUB_AES_KEY || !PUB_CATALOG) throw new Error("尚未解鎖加密金庫");
+  const pubMeta = PUB_CATALOG.publishers.find(p => p.key === item.pub);
+  const url = `${pubMeta.base_url}${item.id}.enc`;
+  const resp = await fetch(url);
+  if (!resp.ok) throw new Error(`無法下載加密檔（HTTP ${resp.status}）`);
+  const buf = new Uint8Array(await resp.arrayBuffer());
+  const iv = buf.slice(0, 12);
+  const ct = buf.slice(12);
+  const plainBuf = await window.crypto.subtle.decrypt({ name: "AES-GCM", iv }, PUB_AES_KEY, ct);
+  const mime = item.ext === "mp3" ? "audio/mpeg" : "application/pdf";
+  const blob = new Blob([plainBuf], { type: mime });
+  const blobUrl = URL.createObjectURL(blob);
+  const entry = { blob, url: blobUrl, mime, item };
+  PUB_BLOB_CACHE[itemId] = entry;
+  return entry;
+}
+
+async function downloadPublisherFile(itemId) {
+  const item = PUB_BY_ID[itemId];
+  if (!item) return;
+  setDlProgress(true, `正在解密下載 ${item.name}...`, "AES-256-GCM 瀏覽器本機即時解密中", 45);
+  try {
+    const entry = await fetchDecryptedVaultItem(itemId);
+    setDlProgress(true, `解密完成，開始存檔...`, `${item.name}.${item.ext}`, 100);
+    const a = document.createElement("a");
+    a.href = entry.url;
+    a.download = `${item.name}.${item.ext}`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => setDlProgress(false), 300);
+  } catch (err) {
+    setDlProgress(false);
+    alert("❌ 解密下載失敗：" + (err?.message || err));
+  }
+}
+
+async function openPublisherPdfDirect(itemId) {
+  const item = PUB_BY_ID[itemId];
+  if (!item) return;
+  setDlProgress(true, `正在解密 ${item.name}...`, "解密完成後將以新視窗開啟完整 PDF", 50);
+  try {
+    const entry = await fetchDecryptedVaultItem(itemId);
+    setDlProgress(false);
+    const w = window.open(entry.url, "_blank");
+    if (!w) {
+      // 若瀏覽器封鎖彈窗，直接觸發下載
+      const a = document.createElement("a");
+      a.href = entry.url;
+      a.download = `${item.name}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+  } catch (err) {
+    setDlProgress(false);
+    alert("❌ 解密開啟失敗：" + (err?.message || err));
+  }
+}
+
+async function playPublisherAudio(itemId) {
+  const item = PUB_BY_ID[itemId];
+  if (!item) return;
+  setDlProgress(true, `正在解密英聽音檔...`, item.name, 50);
+  try {
+    const entry = await fetchDecryptedVaultItem(itemId);
+    setDlProgress(false);
+    pubAudioState = { id: itemId, name: item.name, url: entry.url, speed: 1.0 };
+    render();
+    setTimeout(() => {
+      const el = document.getElementById("pubAudioPlayer");
+      if (el) { el.playbackRate = 1.0; el.play().catch(() => {}); }
+    }, 80);
+  } catch (err) {
+    setDlProgress(false);
+    alert("❌ 音檔解密播放失敗：" + (err?.message || err));
+  }
+}
+
+function setPubAudioSpeed(spd) {
+  if (!pubAudioState) return;
+  pubAudioState.speed = spd;
+  const el = document.getElementById("pubAudioPlayer");
+  if (el) el.playbackRate = spd;
+  render();
+}
+
+function startPubTimerLoop() {
+  stopTimer();
+  timerHandle = setInterval(() => {
+    if (!pubSession || pubSession.paused || view !== "pub_exam") return;
+    pubSession.elapsedSec += 1;
+    if (pubSession.timed) {
+      pubSession.remainSec = Math.max(0, pubSession.remainSec - 1);
+      updatePubTimerDom();
+      if (pubSession.remainSec <= 0) {
+        stopTimer();
+        alert("⏰ 模擬練習時間到！可以點上方「🔑 切換教用詳解」核對答案囉！");
+      }
+    } else {
+      updatePubTimerDom();
+    }
+  }, 1000);
+}
+
+function updatePubTimerDom() {
+  const el = document.getElementById("pubTimerBox");
+  if (!el || !pubSession) return;
+  if (pubSession.timed) {
+    el.textContent = (pubSession.paused ? "⏸️ " : "⏱️ ") + fmtClock(pubSession.remainSec);
+    el.classList.toggle("urgent", pubSession.remainSec <= 300 && !pubSession.paused);
+  } else {
+    el.textContent = (pubSession.paused ? "⏸️ " : "🕒 ") + fmtClock(pubSession.elapsedSec);
+    el.classList.remove("urgent");
+  }
+}
+
+async function startPublisherExam(itemId, minutes) {
+  const item = PUB_BY_ID[itemId];
+  if (!item) return;
+  const defMins = typeof minutes === "number" ? minutes : (item.subj === "math" ? 80 : item.subj === "english" ? 60 : 70);
+  pubSession = {
+    item,
+    activeId: itemId,
+    activeUrl: null,
+    loading: true,
+    timed: defMins > 0,
+    remainSec: defMins * 60,
+    elapsedSec: 0,
+    paused: false,
+    qCount: item.subj === "math" ? 28 : 45,
+    answers: {},
+    flags: {},
+  };
+  view = "pub_exam";
+  render();
+  startPubTimerLoop();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  try {
+    const entry = await fetchDecryptedVaultItem(itemId);
+    if (pubSession && pubSession.activeId === itemId) {
+      pubSession.activeUrl = entry.url;
+      pubSession.loading = false;
+      render();
+    }
+  } catch (err) {
+    if (pubSession) {
+      pubSession.loading = false;
+      render();
+    }
+    alert("❌ 無法解密載入此份試卷：" + (err?.message || err));
+  }
+}
+
+async function switchPubExamDoc(targetId) {
+  if (!pubSession || !PUB_BY_ID[targetId]) return;
+  pubSession.activeId = targetId;
+  pubSession.activeUrl = null;
+  pubSession.loading = true;
+  render();
+  try {
+    const entry = await fetchDecryptedVaultItem(targetId);
+    if (pubSession && pubSession.activeId === targetId) {
+      pubSession.activeUrl = entry.url;
+      pubSession.loading = false;
+      render();
+    }
+  } catch (err) {
+    if (pubSession) { pubSession.loading = false; render(); }
+    alert("❌ 切換解密失敗：" + (err?.message || err));
+  }
+}
+
+function setPubExamMinutes(mins) {
+  if (!pubSession) return;
+  pubSession.timed = mins > 0;
+  pubSession.remainSec = mins * 60;
+  pubSession.elapsedSec = 0;
+  pubSession.paused = false;
+  renderTopBar();
+  updatePubTimerDom();
+}
+
+function togglePubPause() {
+  if (!pubSession) return;
+  pubSession.paused = !pubSession.paused;
+  renderTopBar();
+  updatePubTimerDom();
+}
+
+function pickPubBubble(qn, opt) {
+  if (!pubSession) return;
+  if (pubSession.answers[qn] === opt) delete pubSession.answers[qn];
+  else pubSession.answers[qn] = opt;
+  const row = document.getElementById("pqrow_" + qn);
+  if (row) {
+    row.querySelectorAll(".bub-btn").forEach(b => b.classList.toggle("picked", b.dataset.opt === pubSession.answers[qn]));
+  }
+  const st = document.getElementById("pubAnsProg");
+  if (st) st.textContent = `已劃卡 ${Object.keys(pubSession.answers).length} / ${pubSession.qCount} 題`;
+}
+
+function togglePubFlag(qn) {
+  if (!pubSession) return;
+  if (pubSession.flags[qn]) delete pubSession.flags[qn];
+  else pubSession.flags[qn] = true;
+  const row = document.getElementById("pqrow_" + qn);
+  if (row) {
+    row.classList.toggle("flagged", !!pubSession.flags[qn]);
+    const fb = row.querySelector(".flag-btn");
+    if (fb) fb.classList.toggle("on", !!pubSession.flags[qn]);
+  }
+}
+
+function renderPublisherHall() {
+  if (!PUB_AES_KEY || !PUB_CATALOG) {
+    return `
+      <div class="nb-card pub-lock-card">
+        <div style="font-size:44px;margin-bottom:6px">🔐</div>
+        <h2 style="margin:0 0 8px;font-size:22px;font-weight:900">出版社模擬考加密專區（南一・康軒・翰林）</h2>
+        <p style="margin:0;font-size:13.5px;color:var(--muted);font-weight:700;line-height:1.65">
+          本區收錄 <b>南一、康軒、翰林</b> 完整 <b>987 份 PDF 試卷與教用詳解 ＋ 273 支英聽 MP3</b>，全數採用 <b>AES-256-GCM 瀏覽器端真實加密</b>保護。請輸入存取密碼解鎖！
+        </p>
+        <div class="pub-pw-row">
+          <input id="pubPwInput" class="pub-pw-input" type="${pubShowPw ? 'text' : 'password'}" placeholder="請輸入存取密碼..." autocomplete="off"
+            onkeydown="if(event.key==='Enter') unlockPublisherVault()" />
+          <button type="button" class="pill-btn" onclick="pubShowPw=!pubShowPw; render();">${pubShowPw ? "🙈" : "👁️"}</button>
+        </div>
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:#334155;margin-bottom:12px;cursor:pointer">
+          <input type="checkbox" id="pubKeepSess" checked /> 本次瀏覽保持解鎖（關閉分頁即自動上鎖）
+        </label>
+        ${pubUnlockError ? `<div style="color:#dc2626;font-weight:900;font-size:13.5px;margin-bottom:10px">${esc(pubUnlockError)}</div>` : ""}
+        <div>
+          <button type="button" class="pill-btn yellow" style="width:100%;min-height:48px;font-size:16px" ${pubUnlocking ? "disabled" : ""} onclick="unlockPublisherVault()">
+            ${pubUnlocking ? "⏳ 正在執行 AES-256 解密驗證..." : "🔓 解鎖南一・康軒・翰林專區"}
+          </button>
+        </div>
+      </div>`;
+  }
+
+  const allItems = PUB_CATALOG.items || [];
+  const pubMetaList = [
+    { key: "nani", name: "📘 南一", color: "blue" },
+    { key: "kanghsuan", name: "📗 康軒", color: "green" },
+    { key: "hanlin", name: "📕 翰林", color: "pink" },
+  ];
+  const subjList = [
+    { key: "chinese", name: "📖 國文" },
+    { key: "english", name: "🔤 英語" },
+    { key: "math", name: "📐 數學" },
+    { key: "science", name: "🌿 自然" },
+    { key: "social", name: "🌍 社會" },
+  ];
+  const kindLabels = {
+    student: "📝 學用試題",
+    teacher: "🔑 教用詳解",
+    answer: "✅ 簡答卷",
+    audio: "🎧 英聽 MP3",
+    other: "📄 試題／講義",
+  };
+
+  const kw = (pubSearchQuery || "").trim().toLowerCase();
+  const inPub = allItems.filter(it => it.pub === pubSelectedPub);
+  const filtered = inPub.filter(it => {
+    if (it.subj !== pubSelectedSubj) return false;
+    if (pubKindFilter !== "all" && it.kind !== pubKindFilter) return false;
+    if (kw && !(`${it.series} ${it.sub} ${it.name}`).toLowerCase().includes(kw)) return false;
+    return true;
+  });
+
+  // 依系列分組
+  const groups = new Map();
+  filtered.forEach(it => {
+    const gk = it.sub ? `${it.series} ／ ${it.sub}` : it.series;
+    if (!groups.has(gk)) groups.set(gk, []);
+    groups.get(gk).push(it);
+  });
+
+  return `
+    <div class="nb-card" style="padding:14px 18px;margin-bottom:14px;background:var(--cream)">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        <div style="font-weight:900;font-size:15px;color:#14532d">
+          🔓 已解鎖 AES-256 加密金庫｜共 ${allItems.length} 份（南一・康軒・翰林全收錄）
+        </div>
+        <button type="button" class="pill-btn red" style="min-height:36px;padding:5px 12px;font-size:12.5px" onclick="lockPublisherVault()">🔒 立即重新上鎖</button>
+      </div>
+
+      <div class="chip-bar" style="margin-bottom:10px">
+        ${pubMetaList.map(pm => {
+          const cnt = allItems.filter(x => x.pub === pm.key).length;
+          return `<button type="button" class="chip ${pubSelectedPub === pm.key ? 'active' : ''}" onclick="pubSelectedPub='${pm.key}';render();">${pm.name} (${cnt})</button>`;
+        }).join("")}
+      </div>
+
+      <div class="chip-bar" style="margin-bottom:10px">
+        ${subjList.map(sj => {
+          const cnt = inPub.filter(x => x.subj === sj.key).length;
+          return `<button type="button" class="chip ${pubSelectedSubj === sj.key ? 'active' : ''}" onclick="pubSelectedSubj='${sj.key}';render();">${sj.name} (${cnt})</button>`;
+        }).join("")}
+      </div>
+
+      <div class="chip-bar" style="margin-bottom:10px">
+        ${[
+          ["all", "📋 全部類型"],
+          ["student", "📝 學用試題"],
+          ["teacher", "🔑 教用詳解"],
+          ["answer", "✅ 簡答卷"],
+          ["audio", "🎧 英聽 MP3"],
+        ].map(([k, lbl]) => `
+          <button type="button" class="pill-btn ${pubKindFilter === k ? 'yellow' : ''}" style="min-height:34px;padding:4px 12px;font-size:12.5px" onclick="pubKindFilter='${k}';render();">${lbl}</button>
+        `).join("")}
+      </div>
+
+      <input class="pub-search" type="search" value="${esc(pubSearchQuery)}"
+        placeholder="🔍 搜尋此出版社此科目的卷名、冊別或單元（例如：第一回、第三冊、模擬、增B減C、非選...）"
+        oninput="pubSearchQuery=this.value; renderPublisherListOnly();" />
+    </div>
+
+    <div id="pubListMount">${renderPublisherGroupsMarkup(groups, kindLabels)}</div>
+
+    ${pubAudioState ? `
+      <div class="pub-audio-dock">
+        <div style="font-weight:900;font-size:13.5px">🎧 正在播放：${esc(pubAudioState.name)}</div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1;justify-content:flex-end">
+          <audio id="pubAudioPlayer" controls src="${pubAudioState.url}" style="height:36px;max-width:280px"></audio>
+          ${[0.85, 1.0, 1.15].map(sp => `<button type="button" class="pill-btn ${pubAudioState.speed === sp ? 'yellow' : ''}" style="min-height:32px;padding:3px 9px;font-size:12px" onclick="setPubAudioSpeed(${sp})">${sp}x</button>`).join("")}
+          <button type="button" class="pill-btn red" style="min-height:32px;padding:3px 10px;font-size:12px" onclick="pubAudioState=null;render();">✕</button>
+        </div>
+      </div>` : ""}
+  `;
+}
+
+function renderPublisherGroupsMarkup(groups, kindLabels) {
+  if (!groups.size) {
+    return `<div class="nb-card" style="padding:28px;text-align:center;font-weight:900;color:var(--muted)">找不到符合條件的試卷，請切換類型或清除搜尋關鍵字！</div>`;
+  }
+  let idx = 0;
+  let html = "";
+  for (const [gName, items] of groups.entries()) {
+    const openAttr = idx < 3 || pubSearchQuery.trim() ? "open" : "";
+    idx++;
+    html += `
+      <details class="pub-series" ${openAttr}>
+        <summary>
+          <span>📂 ${esc(gName)}</span>
+          <span class="grade-badge">${items.length} 份</span>
+        </summary>
+        <div class="pub-item-list">
+          ${items.map(it => {
+            const kb = it.size >= 1048576 ? `${(it.size / 1048576).toFixed(1)} MB` : `${Math.round(it.size / 1024)} KB`;
+            const hasPair = !!(it.tid || it.aid);
+            return `
+              <div class="pub-item-row">
+                <div style="min-width:200px;flex:1">
+                  <span class="kind-badge ${it.kind}">${kindLabels[it.kind] || "📄 檔案"}</span>
+                  <span style="font-weight:900;font-size:14.5px">${esc(it.name)}</span>
+                  <span style="font-size:12px;color:var(--muted);font-weight:700;margin-left:6px">(${it.ext.toUpperCase()}・${kb}${hasPair ? "・已配對詳解" : ""})</span>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  ${it.ext === "pdf" ? `
+                    <button type="button" class="pill-btn yellow" style="min-height:34px;padding:4px 11px;font-size:12.5px" onclick="startPublisherExam('${it.id}')">⏱️ 線上開考</button>
+                    <button type="button" class="pill-btn blue" style="min-height:34px;padding:4px 11px;font-size:12.5px" onclick="openPublisherPdfDirect('${it.id}')">📖 直接看</button>
+                    ${it.tid ? `<button type="button" class="pill-btn purple" style="min-height:34px;padding:4px 11px;font-size:12.5px" onclick="openPublisherPdfDirect('${it.tid}')">🔑 教用詳解</button>` : ""}
+                    <button type="button" class="pill-btn green" style="min-height:34px;padding:4px 11px;font-size:12.5px" onclick="downloadPublisherFile('${it.id}')">📥 下載</button>
+                  ` : `
+                    <button type="button" class="pill-btn purple" style="min-height:34px;padding:4px 11px;font-size:12.5px" onclick="playPublisherAudio('${it.id}')">▶ 線上播放</button>
+                    <button type="button" class="pill-btn green" style="min-height:34px;padding:4px 11px;font-size:12.5px" onclick="downloadPublisherFile('${it.id}')">📥 下載 MP3</button>
+                  `}
+                </div>
+              </div>`;
+          }).join("")}
+        </div>
+      </details>`;
+  }
+  return html;
+}
+
+function renderPublisherListOnly() {
+  const mount = document.getElementById("pubListMount");
+  if (!mount || !PUB_CATALOG) return;
+  const kindLabels = {
+    student: "📝 學用試題",
+    teacher: "🔑 教用詳解",
+    answer: "✅ 簡答卷",
+    audio: "🎧 英聽 MP3",
+    other: "📄 試題／講義",
+  };
+  const kw = (pubSearchQuery || "").trim().toLowerCase();
+  const filtered = (PUB_CATALOG.items || []).filter(it => {
+    if (it.pub !== pubSelectedPub || it.subj !== pubSelectedSubj) return false;
+    if (pubKindFilter !== "all" && it.kind !== pubKindFilter) return false;
+    if (kw && !(`${it.series} ${it.sub} ${it.name}`).toLowerCase().includes(kw)) return false;
+    return true;
+  });
+  const groups = new Map();
+  filtered.forEach(it => {
+    const gk = it.sub ? `${it.series} ／ ${it.sub}` : it.series;
+    if (!groups.has(gk)) groups.set(gk, []);
+    groups.get(gk).push(it);
+  });
+  mount.innerHTML = renderPublisherGroupsMarkup(groups, kindLabels);
+}
+
+function renderPublisherExamRoom() {
+  if (!pubSession) return renderLobby();
+  const base = pubSession.item;
+  const curItem = PUB_BY_ID[pubSession.activeId] || base;
+  const ansCnt = Object.keys(pubSession.answers).length;
+  return `
+    <div class="exam-layout">
+      <section class="pages-panel">
+        <div class="pages-toolbar">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            <button type="button" class="pill-btn ${pubSession.activeId === base.id ? 'yellow' : ''}" style="min-height:34px;padding:4px 11px;font-size:12.5px" onclick="switchPubExamDoc('${base.id}')">📄 主試卷</button>
+            ${base.tid ? `<button type="button" class="pill-btn ${pubSession.activeId === base.tid ? 'green' : ''}" style="min-height:34px;padding:4px 11px;font-size:12.5px" onclick="switchPubExamDoc('${base.tid}')">🔑 切換教用詳解</button>` : ""}
+            ${base.aid ? `<button type="button" class="pill-btn ${pubSession.activeId === base.aid ? 'blue' : ''}" style="min-height:34px;padding:4px 11px;font-size:12.5px" onclick="switchPubExamDoc('${base.aid}')">✅ 簡答卷</button>` : ""}
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            ${pubSession.activeUrl ? `<a class="pill-btn blue" style="min-height:34px;padding:4px 11px;font-size:12.5px" href="${pubSession.activeUrl}" target="_blank">📱 全螢幕看 PDF（iPad 推薦）</a>` : ""}
+            <button type="button" class="pill-btn green" style="min-height:34px;padding:4px 11px;font-size:12.5px" onclick="downloadPublisherFile('${curItem.id}')">📥 下載此 PDF</button>
+          </div>
+        </div>
+        <div style="font-size:13px;font-weight:800;color:#475569;margin-bottom:8px">
+          📌 目前檢視：<b>${esc(curItem.name)}.pdf</b>（iPad / iPhone 若內嵌只顯示第 1 頁，請點上方「📱 全螢幕看 PDF」即可流暢捲動全卷並用 Apple Pencil 標記！）
+        </div>
+        ${pubSession.loading ? `<div style="padding:60px 20px;text-align:center;font-weight:900;font-size:16px">🔐 正在進行 AES-256-GCM 即時解密載入 PDF...</div>`
+          : (pubSession.activeUrl ? `<iframe class="pub-pdf-frame" src="${pubSession.activeUrl}"></iframe>`
+            : `<div style="padding:40px;text-align:center;font-weight:900;color:#dc2626">❌ PDF 載入失敗，請點擊右上角「📥 下載此 PDF」。</div>`)}
+      </section>
+
+      <aside class="sheet-panel" id="bubbleSheetPanel">
+        <div class="sheet-head">
+          <div>
+            <div style="font-weight:900;font-size:15.5px">🖍️ 通用電子劃卡區</div>
+            <div id="pubAnsProg" style="font-size:12px;font-weight:800;color:#0369a1">已劃卡 ${ansCnt} / ${pubSession.qCount} 題</div>
+          </div>
+          <button type="button" class="pill-btn" style="min-height:30px;padding:3px 9px;font-size:12px" onclick="if(confirm('清空目前劃卡紀錄？')){pubSession.answers={};pubSession.flags={};render();}">🔄 清空</button>
+        </div>
+
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;align-items:center">
+          <span style="font-size:12px;font-weight:800;color:var(--muted)">題數：</span>
+          ${[25, 35, 45, 55, 65].map(n => `<button type="button" class="pill-btn ${pubSession.qCount === n ? 'yellow' : ''}" style="min-height:28px;padding:2px 8px;font-size:12px" onclick="pubSession.qCount=${n};render();">${n}題</button>`).join("")}
+        </div>
+
+        <div>
+          ${Array.from({ length: pubSession.qCount }, (_, idx) => {
+            const qn = idx + 1;
+            const picked = pubSession.answers[qn];
+            const flagged = !!pubSession.flags[qn];
+            return `
+              <div class="q-row ${flagged ? 'flagged' : ''}" id="pqrow_${qn}">
+                <span class="q-num">${qn}.</span>
+                <div class="bub-group">
+                  ${["A", "B", "C", "D"].map(opt => `
+                    <button type="button" class="bub-btn ${picked === opt ? 'picked' : ''}" data-opt="${opt}" onclick="pickPubBubble(${qn}, '${opt}')">${opt}</button>`).join("")}
+                </div>
+                <button type="button" class="flag-btn ${flagged ? 'on' : ''}" onclick="togglePubFlag(${qn})">🚩</button>
+              </div>`;
+          }).join("")}
+        </div>
+      </aside>
+    </div>
+    <button type="button" class="pill-btn yellow mobile-sheet-fab" onclick="scrollToSheet()">🖍️ 跳到劃卡區</button>
+  `;
+}
+
 function setMathNonchoice(which, val) {
   if (!activeExam) return;
   const rec = store.records[activeExam.id];
@@ -1524,6 +2189,7 @@ function goLobby() {
   if (view === "exam" && session && !confirm("確定離開目前的模擬考？（計時將停止，未交卷紀錄不會保存）")) return;
   stopTimer();
   session = null;
+  pubSession = null;
   view = "lobby";
   render();
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1552,6 +2218,26 @@ function renderTopBar() {
           </span>
           <button type="button" class="pill-btn yellow" onclick="togglePause()">${session.paused ? "▶ 繼續計時" : "⏸️ 暫停"}</button>
           <button type="button" class="pill-btn green" onclick="submitExam(false)">✅ 交卷計分</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  if (view === "pub_exam" && pubSession) {
+    bar.innerHTML = `
+      <div class="top-inner">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <button type="button" class="pill-btn" onclick="lobbyTab='publishers'; goLobby();">← 回出版社專區</button>
+          <span style="font-weight:900;font-size:15px">🔐 ${esc(pubSession.item.name)}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <span class="timer-box ${pubSession.timed && pubSession.remainSec <= 300 ? 'urgent' : ''}" id="pubTimerBox">
+            ${pubSession.timed ? (pubSession.paused ? "⏸️ " : "⏱️ ") + fmtClock(pubSession.remainSec) : (pubSession.paused ? "⏸️ " : "🕒 ") + fmtClock(pubSession.elapsedSec)}
+          </span>
+          <button type="button" class="pill-btn yellow" style="min-height:34px;padding:4px 10px;font-size:12.5px" onclick="togglePubPause()">${pubSession.paused ? "▶ 繼續" : "⏸️ 暫停"}</button>
+          <button type="button" class="pill-btn" style="min-height:34px;padding:4px 10px;font-size:12px" onclick="setPubExamMinutes(45)">45分</button>
+          <button type="button" class="pill-btn" style="min-height:34px;padding:4px 10px;font-size:12px" onclick="setPubExamMinutes(70)">70分</button>
+          <button type="button" class="pill-btn" style="min-height:34px;padding:4px 10px;font-size:12px" onclick="setPubExamMinutes(0)">不限時</button>
         </div>
       </div>`;
     return;
@@ -1670,11 +2356,10 @@ function renderLobby() {
     <div class="mode-tabs">
       <button type="button" class="mode-tab ${lobbyTab === 'year' ? 'active' : ''}" onclick="lobbyTab='year';render();">📅 依年份刷題（115 年 ～ 106 年）</button>
       <button type="button" class="mode-tab ${lobbyTab === 'subject' ? 'active' : ''}" onclick="lobbyTab='subject';render();">📚 依學科專攻（單科十年連刷）</button>
+      <button type="button" class="mode-tab ${lobbyTab === 'publishers' ? 'active' : ''}" onclick="lobbyTab='publishers';render();">${PUB_AES_KEY ? '🔓' : '🔐'} 出版社專區（南一・康軒・翰林）</button>
     </div>
 
-    ${renderQuickDownloadBar()}
-
-    ${listHtml}
+    ${lobbyTab === 'publishers' ? renderPublisherHall() : `${renderQuickDownloadBar()}${listHtml}`}
   `;
 }
 
@@ -1936,13 +2621,14 @@ function render() {
   else if (view === "brief") root.innerHTML = renderBrief();
   else if (view === "exam") root.innerHTML = renderExamRoom();
   else if (view === "review") root.innerHTML = renderReview();
+  else if (view === "pub_exam") root.innerHTML = renderPublisherExamRoom();
 }
 
 async function init() {
   try {
     const resp = await fetch("./past_exams_data/manifest.json?v=1");
     MANIFEST = await resp.json();
-    // 支援網址 hash 快速指定年份或科目，例如 #115 或 #math
+    // 支援網址 hash 快速指定年份、科目或出版社專區
     const h = (window.location.hash || "").replace("#", "");
     if (/^\d{3}$/.test(h) && MANIFEST.years.includes(parseInt(h, 10))) {
       lobbyTab = "year";
@@ -1950,7 +2636,14 @@ async function init() {
     } else if (["chinese", "english", "math", "science", "social"].includes(h)) {
       lobbyTab = "subject";
       selectedSubject = h;
+    } else if (h === "publishers") {
+      lobbyTab = "publishers";
     }
+    // 若同分頁已輸入過密碼，自動靜默解鎖
+    try {
+      const savedPw = sessionStorage.getItem(PUB_SESSION_PW_KEY);
+      if (savedPw) unlockPublisherVault(savedPw);
+    } catch (e) {}
     render();
   } catch (e) {
     document.getElementById("app").innerHTML = `<div class="nb-card" style="padding:28px;text-align:center;font-weight:900;color:#dc2626">❌ 載入歷屆真題資料庫失敗，請重新整理頁面。</div>`;
